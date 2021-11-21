@@ -1,10 +1,12 @@
-[![Release](https://jitpack.io/v/umjammer/fuse-jna.svg)](https://jitpack.io/#umjammer/fuse-jna)  [![Java CI with Maven](https://github.com/umjammer/fuse-jna/workflows/Java%20CI%20with%20Maven/badge.svg)](https://github.com/umjammer/fuse-jna/actions) [![Parent](https://img.shields.io/badge/Parent-vavi--apps--fuse-pink)](https://github.com/umjammer/vavi-apps-fuse)
+[![Release](https://jitpack.io/v/umjammer/fuse-jna.svg)](https://jitpack.io/#umjammer/fuse-jna)
+[![CodeQL](https://github.com/umjammer/fuse-jna/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/umjammer/fuse-jna/actions/workflows/codeql-analysis.yml)
+[![Parent](https://img.shields.io/badge/Parent-vavi--apps--fuse-pink)](https://github.com/umjammer/vavi-apps-fuse)
 
 # fuse-jna
 
 ## Grab it
 
-    https://jitpack.io/#umjammer/fuse-jna
+https://jitpack.io/#umjammer/fuse-jna
 
 ## Make your own filesystem
 
