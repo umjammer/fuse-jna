@@ -3,7 +3,7 @@
 
   <groupId>net.fuse-jna</groupId>
   <artifactId>fuse-jna</artifactId>
-  <version>1.0.3v</version>
+  <version>1.0.4v</version>
 
   <name>javafs</name>
   <url>https://github.com/umjammer/fuse-jna</url>
@@ -44,7 +44,7 @@
     <dependency>
       <groupId>net.java.dev.jna</groupId>
       <artifactId>jna</artifactId>
-      <version>4.1.0</version>
+      <version>5.9.0</version>
     </dependency>
 
     <dependency>
