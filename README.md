@@ -1,4 +1,5 @@
 [![Release](https://jitpack.io/v/umjammer/fuse-jna.svg)](https://jitpack.io/#umjammer/fuse-jna)
+[![Java CI](https://github.com/umjammer/fuse-jna/actions/workflows/maven.yml/badge.svg)](https://github.com/umjammer/fuse-jna/actions/workflows/maven.yml)
 [![CodeQL](https://github.com/umjammer/fuse-jna/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/umjammer/fuse-jna/actions/workflows/codeql-analysis.yml)
 [![Parent](https://img.shields.io/badge/Parent-vavi--apps--fuse-pink)](https://github.com/umjammer/vavi-apps-fuse)
 
