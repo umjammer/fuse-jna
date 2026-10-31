@@ -14,398 +14,361 @@ import net.fusejna.types.TypeMode.ModeWrapper;
 import net.fusejna.types.TypeMode.NodeType;
 import net.fusejna.util.FuseFilesystemAdapterAssumeImplemented;
 
-public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
-{
-	private final class MemoryDirectory extends MemoryPath
-	{
-		private final List<MemoryPath> contents = new ArrayList<>();
 
-		private MemoryDirectory(String name)
-		{
-			super(name);
-		}
+public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented {
 
-		private MemoryDirectory(String name, MemoryDirectory parent)
-		{
-			super(name, parent);
-		}
+    private final class MemoryDirectory extends MemoryPath {
 
-		public synchronized void add(MemoryPath p)
-		{
-			contents.add(p);
-			p.parent = this;
-		}
+        private final List<MemoryPath> contents = new ArrayList<>();
 
-		private synchronized void deleteChild(MemoryPath child)
-		{
-			contents.remove(child);
-		}
+        private MemoryDirectory(String name) {
+            super(name);
+        }
 
-		@Override
-		protected MemoryPath find(String path)
-		{
-			if (super.find(path) != null) {
-				return super.find(path);
-			}
-			while (path.startsWith("/")) {
-				path = path.substring(1);
-			}
-			synchronized (this) {
-				if (!path.contains("/")) {
-					for (MemoryPath p : contents) {
-						if (p.name.equals(path)) {
-							return p;
-						}
-					}
-					return null;
-				}
-				String nextName = path.substring(0, path.indexOf("/"));
-				String rest = path.substring(path.indexOf("/"));
-				for (MemoryPath p : contents) {
-					if (p.name.equals(nextName)) {
-						return p.find(rest);
-					}
-				}
-			}
-			return null;
-		}
+        private MemoryDirectory(String name, MemoryDirectory parent) {
+            super(name, parent);
+        }
 
-		@Override
-		protected void getattr(StatWrapper stat)
-		{
-			stat.setMode(NodeType.DIRECTORY);
-		}
+        public synchronized void add(MemoryPath p) {
+            contents.add(p);
+            p.parent = this;
+        }
 
-		private synchronized void mkdir(String lastComponent)
-		{
-			contents.add(new MemoryDirectory(lastComponent, this));
-		}
+        private synchronized void deleteChild(MemoryPath child) {
+            contents.remove(child);
+        }
 
-		public synchronized void mkfile(String lastComponent)
-		{
-			contents.add(new MemoryFile(lastComponent, this));
-		}
+        @Override
+        protected MemoryPath find(String path) {
+            if (super.find(path) != null) {
+                return super.find(path);
+            }
+            while (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            synchronized (this) {
+                if (!path.contains("/")) {
+                    for (MemoryPath p : contents) {
+                        if (p.name.equals(path)) {
+                            return p;
+                        }
+                    }
+                    return null;
+                }
+                String nextName = path.substring(0, path.indexOf("/"));
+                String rest = path.substring(path.indexOf("/"));
+                for (MemoryPath p : contents) {
+                    if (p.name.equals(nextName)) {
+                        return p.find(rest);
+                    }
+                }
+            }
+            return null;
+        }
 
-		public synchronized void read(DirectoryFiller filler)
-		{
-			for (MemoryPath p : contents) {
-				filler.add(p.name);
-			}
-		}
-	}
+        @Override
+        protected void getattr(StatWrapper stat) {
+            stat.setMode(NodeType.DIRECTORY);
+        }
 
-	private final class MemoryFile extends MemoryPath
-	{
-		private ByteBuffer contents = ByteBuffer.allocate(0);
+        private synchronized void mkdir(String lastComponent) {
+            contents.add(new MemoryDirectory(lastComponent, this));
+        }
 
-		private MemoryFile(String name)
-		{
-			super(name);
-		}
+        public synchronized void mkfile(String lastComponent) {
+            contents.add(new MemoryFile(lastComponent, this));
+        }
 
-		private MemoryFile(String name, MemoryDirectory parent)
-		{
-			super(name, parent);
-		}
+        public synchronized void read(DirectoryFiller filler) {
+            for (MemoryPath p : contents) {
+                filler.add(p.name);
+            }
+        }
+    }
 
-		public MemoryFile(String name, String text)
-		{
-			super(name);
+    private final class MemoryFile extends MemoryPath {
+
+        private ByteBuffer contents = ByteBuffer.allocate(0);
+
+        private MemoryFile(String name) {
+            super(name);
+        }
+
+        private MemoryFile(String name, MemoryDirectory parent) {
+            super(name, parent);
+        }
+
+        public MemoryFile(String name, String text) {
+            super(name);
             final byte[] contentBytes = text.getBytes(StandardCharsets.UTF_8);
             contents = ByteBuffer.wrap(contentBytes);
         }
 
-		@Override
-		protected void getattr(StatWrapper stat)
-		{
-			stat.setMode(NodeType.FILE).size(contents.capacity());
-		}
+        @Override
+        protected void getattr(StatWrapper stat) {
+            stat.setMode(NodeType.FILE).size(contents.capacity());
+        }
 
-		private int read(ByteBuffer buffer, long size, long offset)
-		{
-			int bytesToRead = (int) Math.min(contents.capacity() - offset, size);
-			byte[] bytesRead = new byte[bytesToRead];
-			synchronized (this) {
-				contents.position((int) offset);
-				contents.get(bytesRead, 0, bytesToRead);
-				buffer.put(bytesRead);
-				contents.position(0); // Rewind
-			}
-			return bytesToRead;
-		}
+        private int read(ByteBuffer buffer, long size, long offset) {
+            int bytesToRead = (int) Math.min(contents.capacity() - offset, size);
+            byte[] bytesRead = new byte[bytesToRead];
+            synchronized (this) {
+                contents.position((int) offset);
+                contents.get(bytesRead, 0, bytesToRead);
+                buffer.put(bytesRead);
+                contents.position(0); // Rewind
+            }
+            return bytesToRead;
+        }
 
-		private synchronized void truncate(long size)
-		{
-			if (size < contents.capacity()) {
-				// Need to create a new, smaller buffer
-				ByteBuffer newContents = ByteBuffer.allocate((int) size);
-				byte[] bytesRead = new byte[(int) size];
-				contents.get(bytesRead);
-				newContents.put(bytesRead);
-				contents = newContents;
-			}
-		}
+        private synchronized void truncate(long size) {
+            if (size < contents.capacity()) {
+                // Need to create a new, smaller buffer
+                ByteBuffer newContents = ByteBuffer.allocate((int) size);
+                byte[] bytesRead = new byte[(int) size];
+                contents.get(bytesRead);
+                newContents.put(bytesRead);
+                contents = newContents;
+            }
+        }
 
-		private int write(ByteBuffer buffer, long bufSize, long writeOffset)
-		{
-			int maxWriteIndex = (int) (writeOffset + bufSize);
-			byte[] bytesToWrite = new byte[(int) bufSize];
-			synchronized (this) {
-				if (maxWriteIndex > contents.capacity()) {
-					// Need to create a new, larger buffer
-					ByteBuffer newContents = ByteBuffer.allocate(maxWriteIndex);
-					newContents.put(contents);
-					contents = newContents;
-				}
-				buffer.get(bytesToWrite, 0, (int) bufSize);
-				contents.position((int) writeOffset);
-				contents.put(bytesToWrite);
-				contents.position(0); // Rewind
-			}
-			return (int) bufSize;
-		}
-	}
+        private int write(ByteBuffer buffer, long bufSize, long writeOffset) {
+            int maxWriteIndex = (int) (writeOffset + bufSize);
+            byte[] bytesToWrite = new byte[(int) bufSize];
+            synchronized (this) {
+                if (maxWriteIndex > contents.capacity()) {
+                    // Need to create a new, larger buffer
+                    ByteBuffer newContents = ByteBuffer.allocate(maxWriteIndex);
+                    newContents.put(contents);
+                    contents = newContents;
+                }
+                buffer.get(bytesToWrite, 0, (int) bufSize);
+                contents.position((int) writeOffset);
+                contents.put(bytesToWrite);
+                contents.position(0); // Rewind
+            }
+            return (int) bufSize;
+        }
+    }
 
-	private abstract class MemoryPath
-	{
-		private String name;
-		private MemoryDirectory parent;
+    private abstract class MemoryPath {
 
-		private MemoryPath(String name)
-		{
-			this(name, null);
-		}
+        private String name;
+        private MemoryDirectory parent;
 
-		private MemoryPath(String name, MemoryDirectory parent)
-		{
-			this.name = name;
-			this.parent = parent;
-		}
+        private MemoryPath(String name) {
+            this(name, null);
+        }
 
-		private synchronized void delete()
-		{
-			if (parent != null) {
-				parent.deleteChild(this);
-				parent = null;
-			}
-		}
+        private MemoryPath(String name, MemoryDirectory parent) {
+            this.name = name;
+            this.parent = parent;
+        }
 
-		protected MemoryPath find(String path)
-		{
-			while (path.startsWith("/")) {
-				path = path.substring(1);
-			}
-			if (path.equals(name) || path.isEmpty()) {
-				return this;
-			}
-			return null;
-		}
+        private synchronized void delete() {
+            if (parent != null) {
+                parent.deleteChild(this);
+                parent = null;
+            }
+        }
 
-		protected abstract void getattr(StatWrapper stat);
+        protected MemoryPath find(String path) {
+            while (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            if (path.equals(name) || path.isEmpty()) {
+                return this;
+            }
+            return null;
+        }
 
-		private void rename(String newName)
-		{
-			while (newName.startsWith("/")) {
-				newName = newName.substring(1);
-			}
-			name = newName;
-		}
-	}
+        protected abstract void getattr(StatWrapper stat);
 
-	public static void main(String... args) throws FuseException
-	{
-		if (args.length != 1) {
-			System.err.println("Usage: MemoryFS <mountpoint>");
-			System.exit(1);
-		}
-		new MemoryFS().log(true).mount(args[0]);
-	}
+        private void rename(String newName) {
+            while (newName.startsWith("/")) {
+                newName = newName.substring(1);
+            }
+            name = newName;
+        }
+    }
 
-	private final MemoryDirectory rootDirectory = new MemoryDirectory("");
+    public static void main(String... args) throws FuseException {
+        if (args.length != 1) {
+            System.err.println("Usage: MemoryFS <mountpoint>");
+            System.exit(1);
+        }
+        new MemoryFS().log(true).mount(args[0]);
+    }
 
-	public MemoryFS()
-	{
-		// Sprinkle some files around
-		rootDirectory.add(new MemoryFile("Sample file.txt", "Hello there, feel free to look around.\n"));
-		rootDirectory.add(new MemoryDirectory("Sample directory"));
-		MemoryDirectory dirWithFiles = new MemoryDirectory("Directory with files");
-		rootDirectory.add(dirWithFiles);
-		dirWithFiles.add(new MemoryFile("hello.txt", "This is some sample text.\n"));
-		dirWithFiles.add(new MemoryFile("hello again.txt", "This another file with text in it! Oh my!\n"));
-		MemoryDirectory nestedDirectory = new MemoryDirectory("Sample nested directory");
-		dirWithFiles.add(nestedDirectory);
-		nestedDirectory.add(new MemoryFile("So deep.txt", "Man, I'm like, so deep in this here file structure.\n"));
-	}
+    private final MemoryDirectory rootDirectory = new MemoryDirectory("");
 
-	@Override
-	public int access(String path, int access)
-	{
-		return 0;
-	}
+    public MemoryFS() {
+        // Sprinkle some files around
+        rootDirectory.add(new MemoryFile("Sample file.txt", "Hello there, feel free to look around.\n"));
+        rootDirectory.add(new MemoryDirectory("Sample directory"));
+        MemoryDirectory dirWithFiles = new MemoryDirectory("Directory with files");
+        rootDirectory.add(dirWithFiles);
+        dirWithFiles.add(new MemoryFile("hello.txt", "This is some sample text.\n"));
+        dirWithFiles.add(new MemoryFile("hello again.txt", "This another file with text in it! Oh my!\n"));
+        MemoryDirectory nestedDirectory = new MemoryDirectory("Sample nested directory");
+        dirWithFiles.add(nestedDirectory);
+        nestedDirectory.add(new MemoryFile("So deep.txt", "Man, I'm like, so deep in this here file structure.\n"));
+    }
 
-	@Override
-	public int create(String path, ModeWrapper mode, FileInfoWrapper info)
-	{
-		if (getPath(path) != null) {
-			return -ErrorCodes.EEXIST();
-		}
-		MemoryPath parent = getParentPath(path);
-		if (parent instanceof MemoryDirectory) {
-			((MemoryDirectory) parent).mkfile(getLastComponent(path));
-			return 0;
-		}
-		return -ErrorCodes.ENOENT();
-	}
+    @Override
+    public int access(String path, int access) {
+        return 0;
+    }
 
-	@Override
-	public int getattr(String path, StatWrapper stat)
-	{
-		MemoryPath p = getPath(path);
-		if (p != null) {
-			p.getattr(stat);
-			return 0;
-		}
-		return -ErrorCodes.ENOENT();
-	}
+    @Override
+    public int create(String path, ModeWrapper mode, FileInfoWrapper info) {
+        if (getPath(path) != null) {
+            return -ErrorCodes.EEXIST();
+        }
+        MemoryPath parent = getParentPath(path);
+        if (parent instanceof MemoryDirectory) {
+            ((MemoryDirectory) parent).mkfile(getLastComponent(path));
+            return 0;
+        }
+        return -ErrorCodes.ENOENT();
+    }
 
-	private static String getLastComponent(String path)
-	{
-		while (path.endsWith("/")) {
-			path = path.substring(0, path.length() - 1);
-		}
-		if (path.isEmpty()) {
-			return "";
-		}
-		return path.substring(path.lastIndexOf("/") + 1);
-	}
+    @Override
+    public int getattr(String path, StatWrapper stat) {
+        MemoryPath p = getPath(path);
+        if (p != null) {
+            p.getattr(stat);
+            return 0;
+        }
+        return -ErrorCodes.ENOENT();
+    }
 
-	private MemoryPath getParentPath(String path)
-	{
-		return rootDirectory.find(path.substring(0, path.lastIndexOf("/")));
-	}
+    private static String getLastComponent(String path) {
+        while (path.endsWith("/")) {
+            path = path.substring(0, path.length() - 1);
+        }
+        if (path.isEmpty()) {
+            return "";
+        }
+        return path.substring(path.lastIndexOf("/") + 1);
+    }
 
-	private MemoryPath getPath(String path)
-	{
-		return rootDirectory.find(path);
-	}
+    private MemoryPath getParentPath(String path) {
+        return rootDirectory.find(path.substring(0, path.lastIndexOf("/")));
+    }
 
-	@Override
-	public int mkdir(String path, ModeWrapper mode)
-	{
-		if (getPath(path) != null) {
-			return -ErrorCodes.EEXIST();
-		}
-		MemoryPath parent = getParentPath(path);
-		if (parent instanceof MemoryDirectory) {
-			((MemoryDirectory) parent).mkdir(getLastComponent(path));
-			return 0;
-		}
-		return -ErrorCodes.ENOENT();
-	}
+    private MemoryPath getPath(String path) {
+        return rootDirectory.find(path);
+    }
 
-	@Override
-	public int open(String path, FileInfoWrapper info)
-	{
-		return 0;
-	}
+    @Override
+    public int mkdir(String path, ModeWrapper mode) {
+        if (getPath(path) != null) {
+            return -ErrorCodes.EEXIST();
+        }
+        MemoryPath parent = getParentPath(path);
+        if (parent instanceof MemoryDirectory) {
+            ((MemoryDirectory) parent).mkdir(getLastComponent(path));
+            return 0;
+        }
+        return -ErrorCodes.ENOENT();
+    }
 
-	@Override
-	public int read(String path, ByteBuffer buffer, long size, long offset, FileInfoWrapper info)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		if (!(p instanceof MemoryFile)) {
-			return -ErrorCodes.EISDIR();
-		}
-		return ((MemoryFile) p).read(buffer, size, offset);
-	}
+    @Override
+    public int open(String path, FileInfoWrapper info) {
+        return 0;
+    }
 
-	@Override
-	public int readdir(String path, DirectoryFiller filler)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		if (!(p instanceof MemoryDirectory)) {
-			return -ErrorCodes.ENOTDIR();
-		}
-		((MemoryDirectory) p).read(filler);
-		return 0;
-	}
+    @Override
+    public int read(String path, ByteBuffer buffer, long size, long offset, FileInfoWrapper info) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        if (!(p instanceof MemoryFile)) {
+            return -ErrorCodes.EISDIR();
+        }
+        return ((MemoryFile) p).read(buffer, size, offset);
+    }
 
-	@Override
-	public int rename(String path, String newName)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		MemoryPath newParent = getParentPath(newName);
-		if (newParent == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		if (!(newParent instanceof MemoryDirectory)) {
-			return -ErrorCodes.ENOTDIR();
-		}
-		p.delete();
-		p.rename(newName.substring(newName.lastIndexOf("/")));
-		((MemoryDirectory) newParent).add(p);
-		return 0;
-	}
+    @Override
+    public int readdir(String path, DirectoryFiller filler) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        if (!(p instanceof MemoryDirectory)) {
+            return -ErrorCodes.ENOTDIR();
+        }
+        ((MemoryDirectory) p).read(filler);
+        return 0;
+    }
 
-	@Override
-	public int rmdir(String path)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		if (!(p instanceof MemoryDirectory)) {
-			return -ErrorCodes.ENOTDIR();
-		}
-		p.delete();
-		return 0;
-	}
+    @Override
+    public int rename(String path, String newName) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        MemoryPath newParent = getParentPath(newName);
+        if (newParent == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        if (!(newParent instanceof MemoryDirectory)) {
+            return -ErrorCodes.ENOTDIR();
+        }
+        p.delete();
+        p.rename(newName.substring(newName.lastIndexOf("/")));
+        ((MemoryDirectory) newParent).add(p);
+        return 0;
+    }
 
-	@Override
-	public int truncate(String path, long offset)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		if (!(p instanceof MemoryFile)) {
-			return -ErrorCodes.EISDIR();
-		}
-		((MemoryFile) p).truncate(offset);
-		return 0;
-	}
+    @Override
+    public int rmdir(String path) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        if (!(p instanceof MemoryDirectory)) {
+            return -ErrorCodes.ENOTDIR();
+        }
+        p.delete();
+        return 0;
+    }
 
-	@Override
-	public int unlink(String path)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		p.delete();
-		return 0;
-	}
+    @Override
+    public int truncate(String path, long offset) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        if (!(p instanceof MemoryFile)) {
+            return -ErrorCodes.EISDIR();
+        }
+        ((MemoryFile) p).truncate(offset);
+        return 0;
+    }
 
-	@Override
-	public int write(String path, ByteBuffer buf, long bufSize, long writeOffset,
-                     FileInfoWrapper wrapper)
-	{
-		MemoryPath p = getPath(path);
-		if (p == null) {
-			return -ErrorCodes.ENOENT();
-		}
-		if (!(p instanceof MemoryFile)) {
-			return -ErrorCodes.EISDIR();
-		}
-		return ((MemoryFile) p).write(buf, bufSize, writeOffset);
-	}
+    @Override
+    public int unlink(String path) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        p.delete();
+        return 0;
+    }
+
+    @Override
+    public int write(String path, ByteBuffer buf, long bufSize, long writeOffset,
+                     FileInfoWrapper wrapper) {
+        MemoryPath p = getPath(path);
+        if (p == null) {
+            return -ErrorCodes.ENOENT();
+        }
+        if (!(p instanceof MemoryFile)) {
+            return -ErrorCodes.EISDIR();
+        }
+        return ((MemoryFile) p).write(buf, bufSize, writeOffset);
+    }
 }

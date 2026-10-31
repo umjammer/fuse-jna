@@ -5,71 +5,67 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
-public final class XattrListFiller
-{
-	private final ByteBuffer buffer;
-	private final long maxSize;
-	private long currentSize = 0;
-	private final Set<String> addedXattrs = new HashSet<>();
 
-	XattrListFiller(ByteBuffer buffer, long size)
-	{
-		this.buffer = buffer;
-		maxSize = size;
-	}
+public final class XattrListFiller {
 
-	public boolean add(Iterable<String> xattrs)
-	{
-		byte[] bytes;
-		int size;
-		boolean hasNullByte;
-		for (String xattr : xattrs) {
-			if (addedXattrs.contains(xattr)) {
-				continue;
-			}
-			if (currentSize >= maxSize && buffer != null) {
-				return false;
-			}
-			bytes = xattr.getBytes();
-			hasNullByte = bytes[bytes.length - 1] == 0;
-			size = bytes.length + (hasNullByte ? 0 : 1);
-			if (currentSize + size > maxSize && buffer != null) {
-				return false;
-			}
-			addedXattrs.add(xattr);
-			if (buffer != null) {
-				buffer.put(bytes);
-				if (!hasNullByte) {
-					buffer.put((byte) 0);
-				}
-			}
-			currentSize += size;
-		}
-		return true;
-	}
+    private final ByteBuffer buffer;
+    private final long maxSize;
+    private long currentSize = 0;
+    private final Set<String> addedXattrs = new HashSet<>();
 
-	public boolean add(String... xattrs)
-	{
-		return add(Arrays.asList(xattrs));
-	}
+    XattrListFiller(ByteBuffer buffer, long size) {
+        this.buffer = buffer;
+        maxSize = size;
+    }
 
-	public long requiredSize()
-	{
-		return currentSize;
-	}
+    public boolean add(Iterable<String> xattrs) {
+        byte[] bytes;
+        int size;
+        boolean hasNullByte;
+        for (String xattr : xattrs) {
+            if (addedXattrs.contains(xattr)) {
+                continue;
+            }
+            if (currentSize >= maxSize && buffer != null) {
+                return false;
+            }
+            bytes = xattr.getBytes();
+            hasNullByte = bytes[bytes.length - 1] == 0;
+            size = bytes.length + (hasNullByte ? 0 : 1);
+            if (currentSize + size > maxSize && buffer != null) {
+                return false;
+            }
+            addedXattrs.add(xattr);
+            if (buffer != null) {
+                buffer.put(bytes);
+                if (!hasNullByte) {
+                    buffer.put((byte) 0);
+                }
+            }
+            currentSize += size;
+        }
+        return true;
+    }
 
-	@Override
-	public String toString()
-	{
-		StringBuilder output = new StringBuilder();
-		int count = 0;
-		for (String xattr : addedXattrs) {
-			output.append(xattr);
-			if (count < addedXattrs.size() - 1) {
-				output.append(", ");
-			}
-			count++;
-		}
-		return output.toString();
-	}
+    public boolean add(String... xattrs) {
+        return add(Arrays.asList(xattrs));
+    }
+
+    public long requiredSize() {
+        return currentSize;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder output = new StringBuilder();
+        int count = 0;
+        for (String xattr : addedXattrs) {
+            output.append(xattr);
+            if (count < addedXattrs.size() - 1) {
+                output.append(", ");
+            }
+            count++;
+        }
+        return output.toString();
+    }
 }

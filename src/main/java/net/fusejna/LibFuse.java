@@ -1,22 +1,23 @@
 package net.fusejna;
 
-import net.fusejna.types.TypeSize;
-
 import com.sun.jna.Library;
 import com.sun.jna.Pointer;
 
-interface LibFuse extends Library
-{
-	interface LibFuseProbe extends Library
-	{
-	}
+import net.fusejna.types.TypeSize;
 
-	interface LibMacFuseProbe extends LibFuseProbe
-	{
-		String macfuse_version();
-	}
 
-	StructFuseContext.ByReference fuse_get_context();
+interface LibFuse extends Library {
 
-	int fuse_main_real(int argc, String[] argv, StructFuseOperations op, TypeSize size, Pointer user_data);
+    interface LibFuseProbe extends Library {
+
+    }
+
+    interface LibMacFuseProbe extends LibFuseProbe {
+
+        String macfuse_version();
+    }
+
+    StructFuseContext.ByReference fuse_get_context();
+
+    int fuse_main_real(int argc, String[] argv, StructFuseOperations op, TypeSize size, Pointer user_data);
 }

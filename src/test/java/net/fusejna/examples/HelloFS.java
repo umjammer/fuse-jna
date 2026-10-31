@@ -11,48 +11,45 @@ import net.fusejna.StructStat.StatWrapper;
 import net.fusejna.types.TypeMode.NodeType;
 import net.fusejna.util.FuseFilesystemAdapterFull;
 
-public class HelloFS extends FuseFilesystemAdapterFull
-{
-	public static void main(String... args) throws FuseException
-	{
-		if (args.length != 1) {
-			System.err.println("Usage: HelloFS <mountpoint>");
-			System.exit(1);
-		}
-		new HelloFS().log(true).mount(args[0]);
-	}
 
-	static final String filename = "/hello.txt";
-	static final String contents = "Hello World!\n";
+public class HelloFS extends FuseFilesystemAdapterFull {
 
-	@Override
-	public int getattr(String path, StatWrapper stat)
-	{
-		if (path.equals(File.separator)) { // Root directory
-			stat.setMode(NodeType.DIRECTORY);
-			return 0;
-		}
-		if (path.equals(filename)) { // hello.txt
-			stat.setMode(NodeType.FILE).size(contents.length());
-			return 0;
-		}
-		return -ErrorCodes.ENOENT();
-	}
+    public static void main(String... args) throws FuseException {
+        if (args.length != 1) {
+            System.err.println("Usage: HelloFS <mountpoint>");
+            System.exit(1);
+        }
+        new HelloFS().log(true).mount(args[0]);
+    }
 
-	@Override
-	public int read(String path, ByteBuffer buffer, long size, long offset, FileInfoWrapper info)
-	{
-		// Compute substring that we are being asked to read
-		String s = contents.substring((int) offset,
-				(int) Math.max(offset, Math.min(contents.length() - offset, offset + size)));
-		buffer.put(s.getBytes());
-		return s.getBytes().length;
-	}
+    static final String filename = "/hello.txt";
+    static final String contents = "Hello World!\n";
 
-	@Override
-	public int readdir(String path, DirectoryFiller filler)
-	{
-		filler.add(filename);
-		return 0;
-	}
+    @Override
+    public int getattr(String path, StatWrapper stat) {
+        if (path.equals(File.separator)) { // Root directory
+            stat.setMode(NodeType.DIRECTORY);
+            return 0;
+        }
+        if (path.equals(filename)) { // hello.txt
+            stat.setMode(NodeType.FILE).size(contents.length());
+            return 0;
+        }
+        return -ErrorCodes.ENOENT();
+    }
+
+    @Override
+    public int read(String path, ByteBuffer buffer, long size, long offset, FileInfoWrapper info) {
+        // Compute substring that we are being asked to read
+        String s = contents.substring((int) offset,
+                (int) Math.max(offset, Math.min(contents.length() - offset, offset + size)));
+        buffer.put(s.getBytes());
+        return s.getBytes().length;
+    }
+
+    @Override
+    public int readdir(String path, DirectoryFiller filler) {
+        filler.add(filename);
+        return 0;
+    }
 }

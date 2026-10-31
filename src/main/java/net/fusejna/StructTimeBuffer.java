@@ -5,140 +5,121 @@ import java.util.List;
 
 import com.sun.jna.Structure;
 
-public class StructTimeBuffer extends Structure
-{
-	public static final class ByReference extends StructTimeBuffer implements Structure.ByReference
-	{
-	}
 
-	public static final class ByValue extends StructTimeBuffer implements Structure.ByValue
-	{
-	}
+public class StructTimeBuffer extends Structure {
 
-	public static final class TimeBufferWrapper
-	{
-		private final StructTimeBuffer timeBuffer;
+    public static final class ByReference extends StructTimeBuffer implements Structure.ByReference {
 
-		TimeBufferWrapper(StructTimeBuffer timeBuffer)
-		{
-			this.timeBuffer = timeBuffer;
-		}
+    }
 
-		public long ac_nsec()
-		{
-			return timeBuffer.actime.nsec();
-		}
+    public static final class ByValue extends StructTimeBuffer implements Structure.ByValue {
 
-		public long ac_sec()
-		{
-			return timeBuffer.actime.sec();
-		}
+    }
 
-		public TimeBufferWrapper ac_set(double time)
-		{
-			timeBuffer.actime.set(time);
-			return this;
-		}
+    public static final class TimeBufferWrapper {
 
-		public TimeBufferWrapper ac_set(long sec, long nsec)
-		{
-			timeBuffer.actime.set(sec, nsec);
-			return this;
-		}
+        private final StructTimeBuffer timeBuffer;
 
-		public TimeBufferWrapper ac_setMillis(long millis)
-		{
-			timeBuffer.actime.setMillis(millis);
-			return this;
-		}
+        TimeBufferWrapper(StructTimeBuffer timeBuffer) {
+            this.timeBuffer = timeBuffer;
+        }
 
-		public TimeBufferWrapper ac_setSeconds(long seconds)
-		{
-			timeBuffer.actime.setSeconds(seconds);
-			return this;
-		}
+        public long ac_nsec() {
+            return timeBuffer.actime.nsec();
+        }
 
-		public TimeBufferWrapper both_set(double time)
-		{
-			ac_set(time);
-			mod_set(time);
-			return this;
-		}
+        public long ac_sec() {
+            return timeBuffer.actime.sec();
+        }
 
-		public TimeBufferWrapper both_set(long sec, long nsec)
-		{
-			ac_set(sec, nsec);
-			mod_set(sec, nsec);
-			return this;
-		}
+        public TimeBufferWrapper ac_set(double time) {
+            timeBuffer.actime.set(time);
+            return this;
+        }
 
-		public TimeBufferWrapper both_setMillis(long millis)
-		{
-			ac_setMillis(millis);
-			mod_setMillis(millis);
-			return this;
-		}
+        public TimeBufferWrapper ac_set(long sec, long nsec) {
+            timeBuffer.actime.set(sec, nsec);
+            return this;
+        }
 
-		public TimeBufferWrapper both_setSeconds(long seconds)
-		{
-			ac_setSeconds(seconds);
-			mod_setSeconds(seconds);
-			return this;
-		}
+        public TimeBufferWrapper ac_setMillis(long millis) {
+            timeBuffer.actime.setMillis(millis);
+            return this;
+        }
 
-		public long mod_nsec()
-		{
-			return timeBuffer.modtime.nsec();
-		}
+        public TimeBufferWrapper ac_setSeconds(long seconds) {
+            timeBuffer.actime.setSeconds(seconds);
+            return this;
+        }
 
-		public long mod_sec()
-		{
-			return timeBuffer.modtime.sec();
-		}
+        public TimeBufferWrapper both_set(double time) {
+            ac_set(time);
+            mod_set(time);
+            return this;
+        }
 
-		public TimeBufferWrapper mod_set(double time)
-		{
-			timeBuffer.modtime.set(time);
-			return this;
-		}
+        public TimeBufferWrapper both_set(long sec, long nsec) {
+            ac_set(sec, nsec);
+            mod_set(sec, nsec);
+            return this;
+        }
 
-		public TimeBufferWrapper mod_set(long sec, long nsec)
-		{
-			timeBuffer.modtime.set(sec, nsec);
-			return this;
-		}
+        public TimeBufferWrapper both_setMillis(long millis) {
+            ac_setMillis(millis);
+            mod_setMillis(millis);
+            return this;
+        }
 
-		public TimeBufferWrapper mod_setMillis(long millis)
-		{
-			timeBuffer.modtime.setMillis(millis);
-			return this;
-		}
+        public TimeBufferWrapper both_setSeconds(long seconds) {
+            ac_setSeconds(seconds);
+            mod_setSeconds(seconds);
+            return this;
+        }
 
-		public TimeBufferWrapper mod_setSeconds(long seconds)
-		{
-			timeBuffer.modtime.setSeconds(seconds);
-			return this;
-		}
+        public long mod_nsec() {
+            return timeBuffer.modtime.nsec();
+        }
 
-		@Override
-		public String toString()
-		{
-			return timeBuffer.toString();
-		}
+        public long mod_sec() {
+            return timeBuffer.modtime.sec();
+        }
 
-		void write()
-		{
-			timeBuffer.write();
-		}
-	}
+        public TimeBufferWrapper mod_set(double time) {
+            timeBuffer.modtime.set(time);
+            return this;
+        }
 
-	public static final List<String> FIELD_ORDER = Arrays.asList("actime", "modtime");
-	public StructTimespec.ByValue actime;
-	public StructTimespec.ByValue modtime;
+        public TimeBufferWrapper mod_set(long sec, long nsec) {
+            timeBuffer.modtime.set(sec, nsec);
+            return this;
+        }
 
-	@Override
-	protected List<String> getFieldOrder()
-	{
-		return FIELD_ORDER;
-	}
+        public TimeBufferWrapper mod_setMillis(long millis) {
+            timeBuffer.modtime.setMillis(millis);
+            return this;
+        }
+
+        public TimeBufferWrapper mod_setSeconds(long seconds) {
+            timeBuffer.modtime.setSeconds(seconds);
+            return this;
+        }
+
+        @Override
+        public String toString() {
+            return timeBuffer.toString();
+        }
+
+        void write() {
+            timeBuffer.write();
+        }
+    }
+
+    public static final List<String> FIELD_ORDER = Arrays.asList("actime", "modtime");
+    public StructTimespec.ByValue actime;
+    public StructTimespec.ByValue modtime;
+
+    @Override
+    protected List<String> getFieldOrder() {
+        return FIELD_ORDER;
+    }
 }

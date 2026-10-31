@@ -2,18 +2,17 @@ package net.fusejna.types;
 
 import com.sun.jna.IntegerType;
 
+
 @SuppressWarnings("serial")
-public class TypeLspare extends IntegerType
-{
-	private static final int size = 4;
+public class TypeLspare extends IntegerType {
 
-	public TypeLspare()
-	{
-		super(size);
-	}
+    private static final int size = 4;
 
-	public TypeLspare(long value)
-	{
-		super(size, value);
-	}
+    public TypeLspare() {
+        super(size);
+    }
+
+    public TypeLspare(long value) {
+        super(size, value);
+    }
 }

@@ -4,14 +4,13 @@ import java.io.File;
 import java.io.Serial;
 
 
-public final class NotADirectoryMountpointException extends InvalidMountpointException
-{
-	@Serial
-    private static final long serialVersionUID = -4570986376552747630L;
-	private static final String errorString = "Not a directory";
+public final class NotADirectoryMountpointException extends InvalidMountpointException {
 
-	NotADirectoryMountpointException(File mountpoint)
-	{
-		super(errorString, mountpoint);
-	}
+    @Serial
+    private static final long serialVersionUID = -4570986376552747630L;
+    private static final String errorString = "Not a directory";
+
+    NotADirectoryMountpointException(File mountpoint) {
+        super(errorString, mountpoint);
+    }
 }
