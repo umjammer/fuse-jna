@@ -34,7 +34,7 @@ public class TypeBlkCnt extends IntegerType
 		super(size);
 	}
 
-	public TypeBlkCnt(final long value)
+	public TypeBlkCnt(long value)
 	{
 		super(size, value);
 	}

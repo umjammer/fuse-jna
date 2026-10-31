@@ -12,7 +12,7 @@ public class TypeLspare extends IntegerType
 		super(size);
 	}
 
-	public TypeLspare(final long value)
+	public TypeLspare(long value)
 	{
 		super(size, value);
 	}

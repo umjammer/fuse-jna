@@ -11,7 +11,7 @@ public final class XattrFiller
 	private byte[] value = null;
 	private boolean isSet = false;
 
-	XattrFiller(final ByteBuffer buffer, final long size, final int position)
+	XattrFiller(ByteBuffer buffer, long size, int position)
 	{
 		this.buffer = buffer;
 		maxSize = size;
@@ -23,7 +23,7 @@ public final class XattrFiller
 		return value == null ? 0 : value.length;
 	}
 
-	public final void set(byte[] value)
+	public void set(byte[] value)
 	{
 		if (buffer != null && value != null) {
 			if (isSet) {

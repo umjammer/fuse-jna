@@ -10,34 +10,27 @@ import com.sun.jna.Structure;
 
 public abstract class StructFlock extends Structure
 {
-	public static enum FlockType
+	public enum FlockType
 	{
 		READ_LOCK, WRITE_LOCK, NO_LOCK;
-		public static FlockType fromBits(final long bits)
+		public static FlockType fromBits(long bits)
 		{
-			switch ((int) bits) {
-				case F_RDLCK:
-					return READ_LOCK;
-				case F_WRLCK:
-					return WRITE_LOCK;
-				case F_UNLCK:
-					return NO_LOCK;
-			}
-			return null;
-		}
+            return switch ((int) bits) {
+                case F_RDLCK -> READ_LOCK;
+                case F_WRLCK -> WRITE_LOCK;
+                case F_UNLCK -> NO_LOCK;
+                default -> null;
+            };
+        }
 
 		public long getBits()
 		{
-			switch (this) {
-				case READ_LOCK:
-					return F_RDLCK;
-				case WRITE_LOCK:
-					return F_WRLCK;
-				case NO_LOCK:
-					return F_UNLCK;
-			}
-			return -1;
-		}
+            return switch (this) {
+                case READ_LOCK -> F_RDLCK;
+                case WRITE_LOCK -> F_WRLCK;
+                case NO_LOCK -> F_UNLCK;
+            };
+        }
 	}
 
 	public static final class FlockWrapper
@@ -45,73 +38,73 @@ public abstract class StructFlock extends Structure
 		private final StructFlock structFlock;
 		private final String path;
 
-		FlockWrapper(final String path, final StructFlock structFlock)
+		FlockWrapper(String path, StructFlock structFlock)
 		{
 			this.path = path;
 			this.structFlock = structFlock;
 		}
 
-		FlockWrapper(final StructFlock structFlock)
+		FlockWrapper(StructFlock structFlock)
 		{
 			this(null, structFlock);
 		}
 
-		public final FlockType flockType()
+		public FlockType flockType()
 		{
 			return FlockType.fromBits(type());
 		}
 
-		public final FlockWrapper flockType(final FlockType type)
+		public FlockWrapper flockType(FlockType type)
 		{
 			return type(type.getBits());
 		}
 
-		public final long len()
+		public long len()
 		{
 			return structFlock.l_len();
 		}
 
-		public final FlockWrapper len(final long l_len)
+		public FlockWrapper len(long l_len)
 		{
 			structFlock.l_len(l_len);
 			return this;
 		}
 
-		public final long pid()
+		public long pid()
 		{
 			return structFlock.l_pid();
 		}
 
-		public final FlockWrapper pid(final long l_pid)
+		public FlockWrapper pid(long l_pid)
 		{
 			structFlock.l_pid(l_pid);
 			return this;
 		}
 
-		public final long start()
+		public long start()
 		{
 			return structFlock.l_start();
 		}
 
-		public final FlockWrapper start(final long l_start)
+		public FlockWrapper start(long l_start)
 		{
 			structFlock.l_start(l_start);
 			return this;
 		}
 
-		public final long sysid()
+		public long sysid()
 		{
 			return structFlock.l_sysid();
 		}
 
-		public final FlockWrapper sysid(final long l_sysid)
+		public FlockWrapper sysid(long l_sysid)
 		{
 			structFlock.l_sysid(l_sysid);
 			return this;
 		}
 
 		@Override
-		public final String toString()
+		public String toString()
 		{
 			if (path != null) {
 				return path + "\n" + structFlock;
@@ -119,29 +112,29 @@ public abstract class StructFlock extends Structure
 			return structFlock.toString();
 		}
 
-		public final long type()
+		public long type()
 		{
 			return structFlock.l_type();
 		}
 
-		public final FlockWrapper type(final long l_type)
+		public FlockWrapper type(long l_type)
 		{
 			structFlock.l_type(l_type);
 			return this;
 		}
 
-		public final long whence()
+		public long whence()
 		{
 			return structFlock.l_whence();
 		}
 
-		public final FlockWrapper whence(final long l_whence)
+		public FlockWrapper whence(long l_whence)
 		{
 			structFlock.l_whence(l_whence);
 			return this;
 		}
 
-		final void write()
+		void write()
 		{
 			structFlock.write();
 		}
@@ -179,7 +172,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_len(final long l_len)
+		final void l_len(long l_len)
 		{
 			this.l_len.setValue(l_len);
 		}
@@ -191,7 +184,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_pid(final long l_pid)
+		final void l_pid(long l_pid)
 		{
 			this.l_pid.setValue(l_pid);
 		}
@@ -203,7 +196,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_start(final long l_start)
+		final void l_start(long l_start)
 		{
 			this.l_start.setValue(l_start);
 		}
@@ -215,7 +208,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_sysid(final long l_sysid)
+		final void l_sysid(long l_sysid)
 		{
 			this.l_sysid = (int) l_sysid;
 		}
@@ -227,7 +220,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_type(final long l_type)
+		final void l_type(long l_type)
 		{
 			this.l_type = (short) l_type;
 		}
@@ -239,7 +232,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_whence(final long l_whence)
+		final void l_whence(long l_whence)
 		{
 			this.l_whence = (short) l_whence;
 		}
@@ -275,7 +268,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_len(final long l_len)
+		final void l_len(long l_len)
 		{
 			this.l_len.setValue(l_len);
 		}
@@ -287,7 +280,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_pid(final long l_pid)
+		final void l_pid(long l_pid)
 		{
 			this.l_pid.setValue(l_pid);
 		}
@@ -299,7 +292,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_start(final long l_start)
+		final void l_start(long l_start)
 		{
 			this.l_start.setValue(l_start);
 		}
@@ -311,7 +304,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_sysid(final long l_sysid)
+		final void l_sysid(long l_sysid)
 		{
 			// Not implemented
 		}
@@ -323,7 +316,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_type(final long l_type)
+		final void l_type(long l_type)
 		{
 			this.l_type = (short) l_type;
 		}
@@ -335,7 +328,7 @@ public abstract class StructFlock extends Structure
 		}
 
 		@Override
-		final void l_whence(final long l_whence)
+		final void l_whence(long l_whence)
 		{
 			this.l_whence = (short) l_whence;
 		}

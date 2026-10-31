@@ -7,70 +7,70 @@ import com.sun.jna.IntegerType;
 @SuppressWarnings("serial")
 public class TypeMode extends IntegerType
 {
-	public static interface IModeWrapper
+	public interface IModeWrapper
 	{
-		public long mode();
+		long mode();
 
-		public IModeWrapper mode(final long bits);
+		IModeWrapper mode(long bits);
 
-		public IModeWrapper setMode(final NodeType type);
+		IModeWrapper setMode(NodeType type);
 
-		public IModeWrapper setMode(final NodeType type, final boolean readable, final boolean writable,
-				final boolean executable);
+		IModeWrapper setMode(NodeType type, boolean readable, boolean writable,
+                             boolean executable);
 
-		public IModeWrapper setMode(final NodeType type, final boolean ownerReadable, final boolean ownerWritable,
-				final boolean ownerExecutable, final boolean groupReadable, final boolean groupWritable,
-				final boolean groupExecutable, final boolean otherReadable, final boolean otherWritable,
-				final boolean otherExecutable);
+		IModeWrapper setMode(NodeType type, boolean ownerReadable, boolean ownerWritable,
+                             boolean ownerExecutable, boolean groupReadable, boolean groupWritable,
+                             boolean groupExecutable, boolean otherReadable, boolean otherWritable,
+                             boolean otherExecutable);
 
-		public NodeType type();
+		NodeType type();
 	}
 
 	public static final class ModeWrapper implements IModeWrapper
 	{
 		private long bits;
 
-		public ModeWrapper(final long bits)
+		public ModeWrapper(long bits)
 		{
 			this.bits = bits;
 		}
 
-		public ModeWrapper(final TypeMode mode)
+		public ModeWrapper(TypeMode mode)
 		{
 			this(mode.longValue());
 		}
 
 		@Override
-		public final long mode()
+		public long mode()
 		{
 			return bits;
 		}
 
 		@Override
-		public final ModeWrapper mode(final long bits)
+		public ModeWrapper mode(long bits)
 		{
 			this.bits = bits;
 			return this;
 		}
 
 		@Override
-		public final ModeWrapper setMode(final NodeType type)
+		public ModeWrapper setMode(NodeType type)
 		{
 			return setMode(type, true, true, true, true, true, true, true, true, true);
 		}
 
 		@Override
-		public final ModeWrapper setMode(final NodeType type, final boolean readable, final boolean writable,
-				final boolean executable)
+		public ModeWrapper setMode(NodeType type, boolean readable, boolean writable,
+                                   boolean executable)
 		{
 			return setMode(type, readable, writable, executable, readable, writable, executable, readable, writable, executable);
 		}
 
 		@Override
-		public final ModeWrapper setMode(final NodeType type, final boolean ownerReadable, final boolean ownerWritable,
-				final boolean ownerExecutable, final boolean groupReadable, final boolean groupWritable,
-				final boolean groupExecutable, final boolean otherReadable, final boolean otherWritable,
-				final boolean otherExecutable)
+		public ModeWrapper setMode(NodeType type, boolean ownerReadable, boolean ownerWritable,
+                                   boolean ownerExecutable, boolean groupReadable, boolean groupWritable,
+                                   boolean groupExecutable, boolean otherReadable, boolean otherWritable,
+                                   boolean otherExecutable)
 		{
 			long mode = (type == null ? NodeType.FILE : type).getBits();
 			mode |= (ownerReadable ? S_IRUSR : 0L) | (ownerWritable ? S_IWUSR : 0L) | (ownerExecutable ? S_IXUSR : 0L);
@@ -80,59 +80,46 @@ public class TypeMode extends IntegerType
 		}
 
 		@Override
-		public final String toString()
+		public String toString()
 		{
 			return type() + String.format("(%o)", bits);
 		}
 
 		@Override
-		public final NodeType type()
+		public NodeType type()
 		{
 			return NodeType.fromBits(bits);
 		}
 	}
 
-	public static enum NodeType
+	public enum NodeType
 	{
 		FILE, DIRECTORY, SYMBOLIC_LINK, SOCKET, FIFO, BLOCK_DEVICE;
-		public static final NodeType fromBits(final long bits)
+		public static final NodeType fromBits(long bits)
 		{
-			final int intBits = (int) (bits & maskNodeType);
-			switch (intBits) {
-				case (int) S_IFREG:
-					return FILE;
-				case (int) S_IFDIR:
-					return DIRECTORY;
-				case (int) S_IFLNK:
-					return SYMBOLIC_LINK;
-				case (int) S_IFSOCK:
-					return SOCKET;
-				case (int) S_IFIFO:
-					return FIFO;
-				case (int) S_IFBLK:
-					return BLOCK_DEVICE;
-			}
-			return null;
-		}
+			int intBits = (int) (bits & maskNodeType);
+            return switch (intBits) {
+                case (int) S_IFREG -> FILE;
+                case (int) S_IFDIR -> DIRECTORY;
+                case (int) S_IFLNK -> SYMBOLIC_LINK;
+                case (int) S_IFSOCK -> SOCKET;
+                case (int) S_IFIFO -> FIFO;
+                case (int) S_IFBLK -> BLOCK_DEVICE;
+                default -> null;
+            };
+        }
 
 		public final long getBits()
 		{
-			switch (this) {
-				case FILE:
-					return S_IFREG;
-				case DIRECTORY:
-					return S_IFDIR;
-				case SYMBOLIC_LINK:
-					return S_IFLNK;
-				case SOCKET:
-					return S_IFSOCK;
-				case FIFO:
-					return S_IFIFO;
-				case BLOCK_DEVICE:
-					return S_IFBLK;
-			}
-			return -1L;
-		}
+            return switch (this) {
+                case FILE -> S_IFREG;
+                case DIRECTORY -> S_IFDIR;
+                case SYMBOLIC_LINK -> S_IFLNK;
+                case SOCKET -> S_IFSOCK;
+                case FIFO -> S_IFIFO;
+                case BLOCK_DEVICE -> S_IFBLK;
+            };
+        }
 	}
 
 	public static final long maskNodeType = 0170000;
@@ -179,7 +166,7 @@ public class TypeMode extends IntegerType
 		super(size);
 	}
 
-	public TypeMode(final long value)
+	public TypeMode(long value)
 	{
 		super(size, value);
 	}

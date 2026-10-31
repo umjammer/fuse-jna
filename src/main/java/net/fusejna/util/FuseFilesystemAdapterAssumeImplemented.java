@@ -17,56 +17,56 @@ import net.fusejna.types.TypeMode.ModeWrapper;
 public abstract class FuseFilesystemAdapterAssumeImplemented extends FuseFilesystemAdapterFull
 {
 	@Override
-	public int access(final String path, final int access)
+	public int access(String path, int access)
 	{
 		return 0;
 	}
 
 	@Override
-	public int create(final String path, final ModeWrapper mode, final FileInfoWrapper info)
+	public int create(String path, ModeWrapper mode, FileInfoWrapper info)
 	{
 		return 0;
 	}
 
 	@Override
-	public int getattr(final String path, final StatWrapper stat)
+	public int getattr(String path, StatWrapper stat)
 	{
 		return 0;
 	}
 
 	@Override
-	public int getxattr(final String path, final String xattr, final XattrFiller filler, final long size, final long position)
+	public int getxattr(String path, String xattr, XattrFiller filler, long size, long position)
 	{
 		return 0;
 	}
 
 	@Override
-	public int listxattr(final String path, final XattrListFiller filler)
+	public int listxattr(String path, XattrListFiller filler)
 	{
 		return 0;
 	}
 
 	@Override
-	public int lock(final String path, final FileInfoWrapper info, final FlockCommand command, final FlockWrapper flock)
+	public int lock(String path, FileInfoWrapper info, FlockCommand command, FlockWrapper flock)
 	{
 		return 0;
 	}
 
 	@Override
-	public int removexattr(final String path, final String xattr)
+	public int removexattr(String path, String xattr)
 	{
 		return 0;
 	}
 
 	@Override
-	public int setxattr(final String path, final String name, final ByteBuffer buf, final long size, final int flags,
-			final int position)
+	public int setxattr(String path, String name, ByteBuffer buf, long size, int flags,
+                        int position)
 	{
 		return 0;
 	}
 
 	@Override
-	public int utimens(final String path, final TimeBufferWrapper wrapper)
+	public int utimens(String path, TimeBufferWrapper wrapper)
 	{
 		return 0;
 	}

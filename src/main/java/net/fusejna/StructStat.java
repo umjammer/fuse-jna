@@ -57,7 +57,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_atime(final long sec, final long nsec)
+		final void st_atime(long sec, long nsec)
 		{
 			st_atime.set(sec, nsec);
 		}
@@ -75,7 +75,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_birthtime(final long sec, final long nsec)
+		final void st_birthtime(long sec, long nsec)
 		{
 			// Not implemented
 		}
@@ -99,7 +99,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blksize(final long st_blksize)
+		final void st_blksize(long st_blksize)
 		{
 			this.st_blksize.setValue(st_blksize);
 		}
@@ -111,13 +111,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blocks(final long st_blocks)
+		final void st_blocks(long st_blocks)
 		{
 			this.st_blocks.setValue(st_blocks);
 		}
 
 		@Override
-		final void st_ctime(final long sec, final long nsec)
+		final void st_ctime(long sec, long nsec)
 		{
 			st_ctime.set(sec, nsec);
 		}
@@ -141,7 +141,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_dev(final long st_dev)
+		final void st_dev(long st_dev)
 		{
 			this.st_dev.setValue(st_dev);
 		}
@@ -153,7 +153,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gen(final long st_gen)
+		final void st_gen(long st_gen)
 		{
 			// Not implemented
 		}
@@ -165,7 +165,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gid(final long st_gid)
+		final void st_gid(long st_gid)
 		{
 			this.st_gid.setValue(st_gid);
 		}
@@ -177,7 +177,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_ino(final long st_ino)
+		final void st_ino(long st_ino)
 		{
 			this.st_ino.setValue(st_ino);
 		}
@@ -189,7 +189,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_lspare(final long st_lspare)
+		final void st_lspare(long st_lspare)
 		{
 			// Not implemented
 		}
@@ -201,13 +201,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_mode(final long st_mode)
+		final void st_mode(long st_mode)
 		{
 			this.st_mode.setValue(st_mode);
 		}
 
 		@Override
-		final void st_mtime(final long sec, final long nsec)
+		final void st_mtime(long sec, long nsec)
 		{
 			st_mtime.set(sec, nsec);
 		}
@@ -231,7 +231,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_nlink(final long st_nlink)
+		final void st_nlink(long st_nlink)
 		{
 			this.st_nlink.setValue(st_nlink);
 		}
@@ -243,7 +243,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_qspare(final long st_qspare)
+		final void st_qspare(long st_qspare)
 		{
 			// Not implemented
 		}
@@ -255,7 +255,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_rdev(final long st_rdev)
+		final void st_rdev(long st_rdev)
 		{
 			this.st_rdev.setValue(st_rdev);
 		}
@@ -267,7 +267,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_size(final long st_size)
+		final void st_size(long st_size)
 		{
 			this.st_size.setValue(st_size);
 		}
@@ -279,7 +279,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_uid(final long st_uid)
+		final void st_uid(long st_uid)
 		{
 			this.st_uid.setValue(st_uid);
 		}
@@ -322,7 +322,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_atime(final long sec, final long nsec)
+		final void st_atime(long sec, long nsec)
 		{
 			st_atime.set(sec, nsec);
 		}
@@ -340,7 +340,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_birthtime(final long sec, final long nsec)
+		final void st_birthtime(long sec, long nsec)
 		{
 			// Not implemented
 		}
@@ -364,7 +364,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blksize(final long st_blksize)
+		final void st_blksize(long st_blksize)
 		{
 			this.st_blksize.setValue(st_blksize);
 		}
@@ -376,13 +376,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blocks(final long st_blocks)
+		final void st_blocks(long st_blocks)
 		{
 			this.st_blocks.setValue(st_blocks);
 		}
 
 		@Override
-		final void st_ctime(final long sec, final long nsec)
+		final void st_ctime(long sec, long nsec)
 		{
 			st_ctime.set(sec, nsec);
 		}
@@ -406,7 +406,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_dev(final long st_dev)
+		final void st_dev(long st_dev)
 		{
 			this.st_dev.setValue(st_dev);
 		}
@@ -418,7 +418,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gen(final long st_gen)
+		final void st_gen(long st_gen)
 		{
 			// Not implemented
 		}
@@ -430,7 +430,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gid(final long st_gid)
+		final void st_gid(long st_gid)
 		{
 			this.st_gid.setValue(st_gid);
 		}
@@ -442,7 +442,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_ino(final long st_ino)
+		final void st_ino(long st_ino)
 		{
 			this.st_ino.setValue(st_ino);
 		}
@@ -454,7 +454,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_lspare(final long st_lspare)
+		final void st_lspare(long st_lspare)
 		{
 			// Not implemented
 		}
@@ -466,13 +466,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_mode(final long st_mode)
+		final void st_mode(long st_mode)
 		{
 			this.st_mode.setValue(st_mode);
 		}
 
 		@Override
-		final void st_mtime(final long sec, final long nsec)
+		final void st_mtime(long sec, long nsec)
 		{
 			st_mtime.set(sec, nsec);
 		}
@@ -496,7 +496,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_nlink(final long st_nlink)
+		final void st_nlink(long st_nlink)
 		{
 			this.st_nlink.setValue(st_nlink);
 		}
@@ -508,7 +508,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_qspare(final long st_qspare)
+		final void st_qspare(long st_qspare)
 		{
 			// Not implemented
 		}
@@ -520,7 +520,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_rdev(final long st_rdev)
+		final void st_rdev(long st_rdev)
 		{
 			this.st_rdev.setValue(st_rdev);
 		}
@@ -532,7 +532,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_size(final long st_size)
+		final void st_size(long st_size)
 		{
 			this.st_size.setValue(st_size);
 		}
@@ -544,7 +544,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_uid(final long st_uid)
+		final void st_uid(long st_uid)
 		{
 			this.st_uid.setValue(st_uid);
 		}
@@ -588,7 +588,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_atime(final long sec, final long nsec)
+		final void st_atime(long sec, long nsec)
 		{
 			st_atime.set(sec, nsec);
 		}
@@ -606,7 +606,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_birthtime(final long sec, final long nsec)
+		final void st_birthtime(long sec, long nsec)
 		{
 			st_birthtime.set(sec, nsec);
 		}
@@ -630,7 +630,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blksize(final long st_blksize)
+		final void st_blksize(long st_blksize)
 		{
 			this.st_blksize.setValue(st_blksize);
 		}
@@ -642,13 +642,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blocks(final long st_blocks)
+		final void st_blocks(long st_blocks)
 		{
 			this.st_blocks.setValue(st_blocks);
 		}
 
 		@Override
-		final void st_ctime(final long sec, final long nsec)
+		final void st_ctime(long sec, long nsec)
 		{
 			st_ctime.set(sec, nsec);
 		}
@@ -672,7 +672,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_dev(final long st_dev)
+		final void st_dev(long st_dev)
 		{
 			this.st_dev.setValue(st_dev);
 		}
@@ -684,7 +684,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gen(final long st_gen)
+		final void st_gen(long st_gen)
 		{
 			this.st_gen.setValue(st_gen);
 		}
@@ -696,7 +696,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gid(final long st_gid)
+		final void st_gid(long st_gid)
 		{
 			this.st_gid.setValue(st_gid);
 		}
@@ -708,7 +708,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_ino(final long st_ino)
+		final void st_ino(long st_ino)
 		{
 			this.st_ino.setValue(st_ino);
 		}
@@ -720,7 +720,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_lspare(final long st_lspare)
+		final void st_lspare(long st_lspare)
 		{
 			this.st_lspare.setValue(st_lspare);
 		}
@@ -732,13 +732,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_mode(final long st_mode)
+		final void st_mode(long st_mode)
 		{
 			this.st_mode.setValue(st_mode);
 		}
 
 		@Override
-		final void st_mtime(final long sec, final long nsec)
+		final void st_mtime(long sec, long nsec)
 		{
 			st_mtime.set(sec, nsec);
 		}
@@ -762,7 +762,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_nlink(final long st_nlink)
+		final void st_nlink(long st_nlink)
 		{
 			this.st_nlink.setValue(st_nlink);
 		}
@@ -774,7 +774,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_qspare(final long st_qspare)
+		final void st_qspare(long st_qspare)
 		{
 			this.st_qspare.setValue(st_qspare);
 		}
@@ -786,7 +786,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_rdev(final long st_rdev)
+		final void st_rdev(long st_rdev)
 		{
 			this.st_rdev.setValue(st_rdev);
 		}
@@ -798,7 +798,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_size(final long st_size)
+		final void st_size(long st_size)
 		{
 			this.st_size.setValue(st_size);
 		}
@@ -810,7 +810,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_uid(final long st_uid)
+		final void st_uid(long st_uid)
 		{
 			this.st_uid.setValue(st_uid);
 		}
@@ -850,7 +850,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_atime(final long sec, final long nsec)
+		final void st_atime(long sec, long nsec)
 		{
 			st_atime.set(sec, nsec);
 		}
@@ -868,7 +868,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_birthtime(final long sec, final long nsec)
+		final void st_birthtime(long sec, long nsec)
 		{
 			// Not implemented
 		}
@@ -892,7 +892,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blksize(final long st_blksize)
+		final void st_blksize(long st_blksize)
 		{
 			this.st_blksize.setValue(st_blksize);
 		}
@@ -904,13 +904,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blocks(final long st_blocks)
+		final void st_blocks(long st_blocks)
 		{
 			this.st_blocks.setValue(st_blocks);
 		}
 
 		@Override
-		final void st_ctime(final long sec, final long nsec)
+		final void st_ctime(long sec, long nsec)
 		{
 			st_ctime.set(sec, nsec);
 		}
@@ -934,7 +934,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_dev(final long st_dev)
+		final void st_dev(long st_dev)
 		{
 			this.st_dev.setValue(st_dev);
 		}
@@ -946,7 +946,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gen(final long st_gen)
+		final void st_gen(long st_gen)
 		{
 			// Not implemented
 		}
@@ -958,7 +958,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gid(final long st_gid)
+		final void st_gid(long st_gid)
 		{
 			this.st_gid.setValue(st_gid);
 		}
@@ -970,7 +970,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_ino(final long st_ino)
+		final void st_ino(long st_ino)
 		{
 			this.st_ino.setValue(st_ino);
 		}
@@ -982,7 +982,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_lspare(final long st_lspare)
+		final void st_lspare(long st_lspare)
 		{
 			// Not implemented
 		}
@@ -994,13 +994,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_mode(final long st_mode)
+		final void st_mode(long st_mode)
 		{
 			this.st_mode.setValue(st_mode);
 		}
 
 		@Override
-		final void st_mtime(final long sec, final long nsec)
+		final void st_mtime(long sec, long nsec)
 		{
 			st_mtime.set(sec, nsec);
 		}
@@ -1024,7 +1024,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_nlink(final long st_nlink)
+		final void st_nlink(long st_nlink)
 		{
 			this.st_nlink.setValue(st_nlink);
 		}
@@ -1036,7 +1036,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_qspare(final long st_qspare)
+		final void st_qspare(long st_qspare)
 		{
 			// Not implemented
 		}
@@ -1048,7 +1048,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_rdev(final long st_rdev)
+		final void st_rdev(long st_rdev)
 		{
 			this.st_rdev.setValue(st_rdev);
 		}
@@ -1060,7 +1060,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_size(final long st_size)
+		final void st_size(long st_size)
 		{
 			this.st_size.setValue(st_size);
 		}
@@ -1072,7 +1072,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_uid(final long st_uid)
+		final void st_uid(long st_uid)
 		{
 			this.st_uid.setValue(st_uid);
 		}
@@ -1084,77 +1084,77 @@ public abstract class StructStat extends Structure
 		private final String path;
 		private final ModeWrapper modeWrapper;
 
-		StatWrapper(final String path, final StructStat structStat)
+		StatWrapper(String path, StructStat structStat)
 		{
 			this.path = path;
 			this.structStat = structStat;
 			modeWrapper = new ModeWrapper(structStat.st_mode());
 		}
 
-		StatWrapper(final StructStat structStat)
+		StatWrapper(StructStat structStat)
 		{
 			this(null, structStat);
 		}
 
-		public final StatWrapper atime(final long sec)
+		public StatWrapper atime(long sec)
 		{
 			return atime(sec, 0);
 		}
 
-		public final StatWrapper atime(final long sec, final long nsec)
+		public StatWrapper atime(long sec, long nsec)
 		{
 			structStat.st_atime(sec, nsec);
 			return this;
 		}
 
-		public final StatWrapper blksize(final long blksize)
+		public StatWrapper blksize(long blksize)
 		{
 			structStat.st_blksize(blksize);
 			return this;
 		}
 
-		public final StatWrapper blocks(final long blocks)
+		public StatWrapper blocks(long blocks)
 		{
 			structStat.st_blocks(blocks);
 			return this;
 		}
 
-		public final StatWrapper ctime(final long sec)
+		public StatWrapper ctime(long sec)
 		{
 			return ctime(sec, 0);
 		}
 
-		public final StatWrapper ctime(final long sec, final long nsec)
+		public StatWrapper ctime(long sec, long nsec)
 		{
 			structStat.st_ctime(sec, nsec);
 			return this;
 		}
 
-		public final StatWrapper dev(final long dev)
+		public StatWrapper dev(long dev)
 		{
 			structStat.st_dev(dev);
 			return this;
 		}
 
-		public final StatWrapper gen(final long gen)
+		public StatWrapper gen(long gen)
 		{
 			structStat.st_gen(gen);
 			return this;
 		}
 
-		public final StatWrapper gid(final long gid)
+		public StatWrapper gid(long gid)
 		{
 			structStat.st_gid(gid);
 			return this;
 		}
 
-		public final StatWrapper ino(final long ino)
+		public StatWrapper ino(long ino)
 		{
 			structStat.st_ino(ino);
 			return this;
 		}
 
-		public final StatWrapper lspare(final long lspare)
+		public StatWrapper lspare(long lspare)
 		{
 			structStat.st_lspare(lspare);
 			return this;
@@ -1167,102 +1167,102 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		public StatWrapper mode(final long bits)
+		public StatWrapper mode(long bits)
 		{
 			modeWrapper.mode(bits);
 			return this;
 		}
 
-		public final StatWrapper mtime(final long sec)
+		public StatWrapper mtime(long sec)
 		{
 			return mtime(sec, 0);
 		}
 
-		public final StatWrapper mtime(final long sec, final long nsec)
+		public StatWrapper mtime(long sec, long nsec)
 		{
 			structStat.st_mtime(sec, nsec);
 			return this;
 		}
 
-		public final StatWrapper nlink(final long nlink)
+		public StatWrapper nlink(long nlink)
 		{
 			structStat.st_nlink(nlink);
 			return this;
 		}
 
-		public final StatWrapper qspare(final long qspare)
+		public StatWrapper qspare(long qspare)
 		{
 			structStat.st_qspare(qspare);
 			return this;
 		}
 
-		public final StatWrapper rdev(final long rdev)
+		public StatWrapper rdev(long rdev)
 		{
 			structStat.st_rdev(rdev);
 			return this;
 		}
 
-		public final StatWrapper setAllTimes(final long sec, final long nsec)
+		public StatWrapper setAllTimes(long sec, long nsec)
 		{
 			return setTimes(sec, nsec, sec, nsec, sec, nsec);
 		}
 
-		public final StatWrapper setAllTimesMillis(final long millis)
+		public StatWrapper setAllTimesMillis(long millis)
 		{
-			final long sec = millis / 1000L;
-			final long nsec = (millis % 1000L) * 1000000L;
+			long sec = millis / 1000L;
+			long nsec = (millis % 1000L) * 1000000L;
 			return setAllTimes(sec, nsec);
 		}
 
-		public final StatWrapper setAllTimesSec(final long sec)
+		public StatWrapper setAllTimesSec(long sec)
 		{
 			return setAllTimesSec(sec, sec, sec);
 		}
 
-		public final StatWrapper setAllTimesSec(final long atime, final long mtime, final long ctime)
+		public StatWrapper setAllTimesSec(long atime, long mtime, long ctime)
 		{
 			return setAllTimesSec(atime, mtime, ctime, ctime);
 		}
 
-		public final StatWrapper setAllTimesSec(final long atime, final long mtime, final long ctime, final long birthtime)
+		public StatWrapper setAllTimesSec(long atime, long mtime, long ctime, long birthtime)
 		{
 			return setTimes(atime, 0, mtime, 0, ctime, 0);
 		}
 
 		@Override
-		public StatWrapper setMode(final NodeType type)
+		public StatWrapper setMode(NodeType type)
 		{
 			modeWrapper.setMode(type);
 			return this;
 		}
 
 		@Override
-		public StatWrapper setMode(final NodeType type, final boolean readable, final boolean writable, final boolean executable)
+		public StatWrapper setMode(NodeType type, boolean readable, boolean writable, boolean executable)
 		{
 			modeWrapper.setMode(type, readable, writable, executable);
 			return this;
 		}
 
 		@Override
-		public StatWrapper setMode(final NodeType type, final boolean ownerReadable, final boolean ownerWritable,
-				final boolean ownerExecutable, final boolean groupReadable, final boolean groupWritable,
-				final boolean groupExecutable, final boolean otherReadable, final boolean otherWritable,
-				final boolean otherExecutable)
+		public StatWrapper setMode(NodeType type, boolean ownerReadable, boolean ownerWritable,
+                                   boolean ownerExecutable, boolean groupReadable, boolean groupWritable,
+                                   boolean groupExecutable, boolean otherReadable, boolean otherWritable,
+                                   boolean otherExecutable)
 		{
 			modeWrapper.setMode(type, ownerReadable, ownerWritable, ownerExecutable, groupReadable, groupWritable,
 					groupExecutable, otherReadable, otherWritable, otherExecutable);
 			return this;
 		}
 
-		public final StatWrapper setTimes(final long atime_sec, final long atime_nsec, final long mtime_sec,
-				final long mtime_nsec, final long ctime_sec, final long ctime_nsec)
+		public StatWrapper setTimes(long atime_sec, long atime_nsec, long mtime_sec,
+                                    long mtime_nsec, long ctime_sec, long ctime_nsec)
 		{
 			return setTimes(atime_sec, atime_nsec, mtime_sec, mtime_nsec, ctime_sec, ctime_nsec, ctime_sec, ctime_nsec);
 		}
 
-		public final StatWrapper setTimes(final long atime_sec, final long atime_nsec, final long mtime_sec,
-				final long mtime_nsec, final long ctime_sec, final long ctime_nsec, final long birthtime_sec,
-				final long birthtime_nsec)
+		public StatWrapper setTimes(long atime_sec, long atime_nsec, long mtime_sec,
+                                    long mtime_nsec, long ctime_sec, long ctime_nsec, long birthtime_sec,
+                                    long birthtime_nsec)
 		{
 			structStat.st_atime(atime_sec, atime_nsec);
 			structStat.st_mtime(mtime_sec, mtime_nsec);
@@ -1271,14 +1271,14 @@ public abstract class StructStat extends Structure
 			return this;
 		}
 
-		public final StatWrapper size(final long size)
+		public StatWrapper size(long size)
 		{
 			structStat.st_size(size);
 			return this;
 		}
 
 		@Override
-		public final String toString()
+		public String toString()
 		{
 			// Sync mode wrapper with struct before printing it
 			structStat.st_mode(modeWrapper.mode());
@@ -1294,13 +1294,13 @@ public abstract class StructStat extends Structure
 			return modeWrapper.type();
 		}
 
-		public final StatWrapper uid(final long uid)
+		public StatWrapper uid(long uid)
 		{
 			structStat.st_uid(uid);
 			return this;
 		}
 
-		final void write()
+		void write()
 		{
 			structStat.st_mode(modeWrapper.mode());
 			structStat.write();
@@ -1341,7 +1341,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_atime(final long sec, final long nsec)
+		final void st_atime(long sec, long nsec)
 		{
 			st_atime.set(sec, nsec);
 		}
@@ -1359,7 +1359,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_birthtime(final long sec, final long nsec)
+		final void st_birthtime(long sec, long nsec)
 		{
 			// Not implemented
 		}
@@ -1383,7 +1383,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blksize(final long st_blksize)
+		final void st_blksize(long st_blksize)
 		{
 			this.st_blksize.setValue(st_blksize);
 		}
@@ -1395,13 +1395,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_blocks(final long st_blocks)
+		final void st_blocks(long st_blocks)
 		{
 			this.st_blocks.setValue(st_blocks);
 		}
 
 		@Override
-		final void st_ctime(final long sec, final long nsec)
+		final void st_ctime(long sec, long nsec)
 		{
 			st_ctime.set(sec, nsec);
 		}
@@ -1425,7 +1425,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_dev(final long st_dev)
+		final void st_dev(long st_dev)
 		{
 			this.st_dev.setValue(st_dev);
 		}
@@ -1437,7 +1437,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gen(final long st_gen)
+		final void st_gen(long st_gen)
 		{
 			// Not implemented
 		}
@@ -1449,7 +1449,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_gid(final long st_gid)
+		final void st_gid(long st_gid)
 		{
 			this.st_gid.setValue(st_gid);
 		}
@@ -1461,7 +1461,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_ino(final long st_ino)
+		final void st_ino(long st_ino)
 		{
 			this.st_ino.setValue(st_ino);
 		}
@@ -1473,7 +1473,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_lspare(final long st_lspare)
+		final void st_lspare(long st_lspare)
 		{
 			// Not implemented
 		}
@@ -1485,13 +1485,13 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_mode(final long st_mode)
+		final void st_mode(long st_mode)
 		{
 			this.st_mode.setValue(st_mode);
 		}
 
 		@Override
-		final void st_mtime(final long sec, final long nsec)
+		final void st_mtime(long sec, long nsec)
 		{
 			st_mtime.set(sec, nsec);
 		}
@@ -1515,7 +1515,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_nlink(final long st_nlink)
+		final void st_nlink(long st_nlink)
 		{
 			this.st_nlink.setValue(st_nlink);
 		}
@@ -1527,7 +1527,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_qspare(final long st_qspare)
+		final void st_qspare(long st_qspare)
 		{
 			// Not implemented
 		}
@@ -1539,7 +1539,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_rdev(final long st_rdev)
+		final void st_rdev(long st_rdev)
 		{
 			this.st_rdev.setValue(st_rdev);
 		}
@@ -1551,7 +1551,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_size(final long st_size)
+		final void st_size(long st_size)
 		{
 			this.st_size.setValue(st_size);
 		}
@@ -1563,7 +1563,7 @@ public abstract class StructStat extends Structure
 		}
 
 		@Override
-		final void st_uid(final long st_uid)
+		final void st_uid(long st_uid)
 		{
 			this.st_uid.setValue(st_uid);
 		}
@@ -1601,7 +1601,7 @@ public abstract class StructStat extends Structure
 
 	abstract long st_gen();
 
-	abstract void st_gen(final long st_gen);
+	abstract void st_gen(long st_gen);
 
 	abstract long st_gid();
 
@@ -1613,7 +1613,7 @@ public abstract class StructStat extends Structure
 
 	abstract long st_lspare();
 
-	abstract void st_lspare(final long st_lspare);
+	abstract void st_lspare(long st_lspare);
 
 	abstract long st_mode();
 
@@ -1631,7 +1631,7 @@ public abstract class StructStat extends Structure
 
 	abstract long st_qspare();
 
-	abstract void st_qspare(final long st_qspare);
+	abstract void st_qspare(long st_qspare);
 
 	abstract long st_rdev();
 

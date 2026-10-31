@@ -20,36 +20,28 @@ public class StructFuseFileInfo extends Structure
 
 	public static final class FileInfoWrapper
 	{
-		public static enum OpenMode
+		public enum OpenMode
 		{
 			READONLY, WRITEONLY, READWRITE;
 			public final static OpenMode fromBits(int bits)
 			{
 				bits = bits & openMask;
-				switch (bits) {
-					case O_RDONLY:
-						return READONLY;
-					case O_WRONLY:
-						return WRITEONLY;
-					case O_RDWR:
-						return READWRITE;
-					default:
-						return null;
-				}
+                return switch (bits) {
+                    case O_RDONLY -> READONLY;
+                    case O_WRONLY -> WRITEONLY;
+                    case O_RDWR -> READWRITE;
+                    default -> null;
+                };
 			}
 
 			public final int getBits()
 			{
-				switch (this) {
-					case READONLY:
-						return O_RDONLY;
-					case WRITEONLY:
-						return O_WRONLY;
-					case READWRITE:
-						return O_RDWR;
-					default:
-						return 0;
-				}
+                return switch (this) {
+                    case READONLY -> O_RDONLY;
+                    case WRITEONLY -> O_WRONLY;
+                    case READWRITE -> O_RDWR;
+                    default -> 0;
+                };
 			}
 		}
 
@@ -58,48 +50,48 @@ public class StructFuseFileInfo extends Structure
 		private final StructFuseFileInfo fileinfo;
 		private final String path;
 
-		FileInfoWrapper(final String path, final StructFuseFileInfo fileinfo)
+		FileInfoWrapper(String path, StructFuseFileInfo fileinfo)
 		{
 			this.path = path;
 			this.fileinfo = fileinfo;
 			flags = fileinfo.flags;
 		}
 
-		FileInfoWrapper(final StructFuseFileInfo fileinfo)
+		FileInfoWrapper(StructFuseFileInfo fileinfo)
 		{
 			this(null, fileinfo);
 		}
 
-		public final boolean append()
+		public boolean append()
 		{
 			return (flags & O_APPEND) != 0;
 		}
 
-		public final FileInfoWrapper append(final boolean append)
+		public FileInfoWrapper append(boolean append)
 		{
 			modified = true;
 			flags = (flags & ~O_APPEND) | (append ? O_APPEND : 0);
 			return this;
 		}
 
-		public final boolean create()
+		public boolean create()
 		{
 			return (flags & O_CREAT) != 0;
 		}
 
-		public final FileInfoWrapper create(final boolean create)
+		public FileInfoWrapper create(boolean create)
 		{
 			modified = true;
 			flags = (flags & ~O_CREAT) | (create ? O_CREAT : 0);
 			return this;
 		}
 
-		public final boolean direct_io()
+		public boolean direct_io()
 		{
 			return (fileinfo.flags_bitfield & BIT_DIRECT_IO) != 0;
 		}
 
-		public final FileInfoWrapper direct_io(final boolean direct_io)
+		public FileInfoWrapper direct_io(boolean direct_io)
 		{
 			modified = true;
 
@@ -112,48 +104,48 @@ public class StructFuseFileInfo extends Structure
 			return this;
 		}
 
-		public final long fh()
+		public long fh()
 		{
 			return fileinfo.fh.longValue();
 		}
 
-		public final FileInfoWrapper fh(final long fh)
+		public FileInfoWrapper fh(long fh)
 		{
 			modified = true;
 			fileinfo.fh.setValue(fh);
 			return this;
 		}
 
-		public final long fh_old()
+		public long fh_old()
 		{
 			return fileinfo.fh_old.longValue();
 		}
 
-		public final FileInfoWrapper fh_old(final long fh_old)
+		public FileInfoWrapper fh_old(long fh_old)
 		{
 			modified = true;
 			fileinfo.fh_old.setValue(fh_old);
 			return this;
 		}
 
-		public final int flags()
+		public int flags()
 		{
 			return flags;
 		}
 
-		public final FileInfoWrapper flags(final int flags)
+		public FileInfoWrapper flags(int flags)
 		{
 			modified = true;
 			this.flags = flags;
 			return this;
 		}
 
-		public final boolean flockrelease()
+		public boolean flockrelease()
 		{
 			return (fileinfo.flags_bitfield & BIT_FLOCKRELEASE) != 0;
 		}
 
-		public final FileInfoWrapper flockrelease(final boolean flockrelease)
+		public FileInfoWrapper flockrelease(boolean flockrelease)
 		{
 			modified = true;
 
@@ -165,12 +157,12 @@ public class StructFuseFileInfo extends Structure
 			return this;
 		}
 
-		public final boolean flush()
+		public boolean flush()
 		{
 			return (fileinfo.flags_bitfield & BIT_FLUSH) != 0;
 		}
 
-		public final FileInfoWrapper flush(final boolean flush)
+		public FileInfoWrapper flush(boolean flush)
 		{
 			modified = true;
 
@@ -183,12 +175,12 @@ public class StructFuseFileInfo extends Structure
 			return this;
 		}
 
-		public final boolean keep_cache()
+		public boolean keep_cache()
 		{
 			return (fileinfo.flags_bitfield & BIT_KEEP_CACHE) != 0;
 		}
 
-		public final FileInfoWrapper keep_cache(final boolean keep_cache)
+		public FileInfoWrapper keep_cache(boolean keep_cache)
 		{
 			modified = true;
 
@@ -201,24 +193,24 @@ public class StructFuseFileInfo extends Structure
 			return this;
 		}
 
-		public final long lock_owner()
+		public long lock_owner()
 		{
 			return fileinfo.lock_owner.longValue();
 		}
 
-		public final FileInfoWrapper lock_owner(final long lock_owner)
+		public FileInfoWrapper lock_owner(long lock_owner)
 		{
 			modified = true;
 			fileinfo.lock_owner.setValue(lock_owner);
 			return this;
 		}
 
-		public final boolean nonseekable()
+		public boolean nonseekable()
 		{
 			return (fileinfo.flags_bitfield & BIT_NONSEEKABLE) != 0;
 		}
 
-		public final FileInfoWrapper nonseekable(final boolean nonseekable)
+		public FileInfoWrapper nonseekable(boolean nonseekable)
 		{
 			modified = true;
 
@@ -230,12 +222,12 @@ public class StructFuseFileInfo extends Structure
 			return this;
 		}
 
-		public final OpenMode openMode()
+		public OpenMode openMode()
 		{
 			return OpenMode.fromBits(flags);
 		}
 
-		public final FileInfoWrapper openMode(final OpenMode openMode)
+		public FileInfoWrapper openMode(OpenMode openMode)
 		{
 			modified = true;
 			flags = (flags & ~openMask) | openMode.getBits();
@@ -243,7 +235,7 @@ public class StructFuseFileInfo extends Structure
 		}
 
 		@Override
-		public final String toString()
+		public String toString()
 		{
 			if (path != null) {
 				return path + "\n" + fileinfo;
@@ -251,19 +243,19 @@ public class StructFuseFileInfo extends Structure
 			return fileinfo.toString();
 		}
 
-		public final boolean truncate()
+		public boolean truncate()
 		{
 			return (flags & O_TRUNC) != 0;
 		}
 
-		public final FileInfoWrapper truncate(final boolean truncate)
+		public FileInfoWrapper truncate(boolean truncate)
 		{
 			modified = true;
 			flags = (flags & ~O_TRUNC) | (truncate ? O_TRUNC : 0);
 			return this;
 		}
 
-		final void write()
+		void write()
 		{
 			if (modified) {
 				fileinfo.flags = flags;
@@ -272,12 +264,12 @@ public class StructFuseFileInfo extends Structure
 			modified = false;
 		}
 
-		public final boolean writepage()
+		public boolean writepage()
 		{
 			return fileinfo.writepage != 0;
 		}
 
-		public final FileInfoWrapper writepage(final boolean writepage)
+		public FileInfoWrapper writepage(boolean writepage)
 		{
 			modified = true;
 			fileinfo.writepage = writepage ? 1 : 0;

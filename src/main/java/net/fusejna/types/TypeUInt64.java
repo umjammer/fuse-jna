@@ -12,7 +12,7 @@ public class TypeUInt64 extends IntegerType
 		super(size);
 	}
 
-	public TypeUInt64(final long value)
+	public TypeUInt64(long value)
 	{
 		super(size, value);
 	}

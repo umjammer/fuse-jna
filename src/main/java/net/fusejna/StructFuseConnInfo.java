@@ -32,7 +32,7 @@ public abstract class StructFuseConnInfo extends Structure
 		return FIELD_ORDER;
 	}
 
-	public final void setOptions(final boolean setVolumeName, final boolean caseInsensitive)
+	public final void setOptions(boolean setVolumeName, boolean caseInsensitive)
 	{
 		want = (setVolumeName ? 0x2 : 0x0) | (caseInsensitive ? 0x1 : 0x0);
 		write();

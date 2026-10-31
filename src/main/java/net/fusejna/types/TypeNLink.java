@@ -34,7 +34,7 @@ public class TypeNLink extends IntegerType
 		super(size);
 	}
 
-	public TypeNLink(final long value)
+	public TypeNLink(long value)
 	{
 		super(size, value);
 	}

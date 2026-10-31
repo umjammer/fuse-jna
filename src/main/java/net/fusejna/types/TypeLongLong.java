@@ -12,7 +12,7 @@ public class TypeLongLong extends IntegerType
 		super(size);
 	}
 
-	public TypeLongLong(final long value)
+	public TypeLongLong(long value)
 	{
 		super(size, value);
 	}

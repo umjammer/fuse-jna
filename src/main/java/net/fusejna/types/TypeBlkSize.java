@@ -32,7 +32,7 @@ public class TypeBlkSize extends IntegerType
 		super(size);
 	}
 
-	public TypeBlkSize(final long value)
+	public TypeBlkSize(long value)
 	{
 		super(size, value);
 	}

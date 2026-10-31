@@ -32,7 +32,7 @@ public class TypeFsFilCnt extends IntegerType
 		super(size);
 	}
 
-	public TypeFsFilCnt(final long value)
+	public TypeFsFilCnt(long value)
 	{
 		super(size, value);
 	}

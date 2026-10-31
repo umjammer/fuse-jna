@@ -12,7 +12,7 @@ public class TypeQspare extends IntegerType
 		super(size);
 	}
 
-	public TypeQspare(final long value)
+	public TypeQspare(long value)
 	{
 		super(size, value);
 	}

@@ -1,13 +1,16 @@
 package net.fusejna;
 
 import java.io.File;
+import java.io.Serial;
+
 
 public abstract class InvalidMountpointException extends IllegalArgumentException
 {
-	private static final long serialVersionUID = -4067651016257829200L;
+	@Serial
+    private static final long serialVersionUID = -4067651016257829200L;
 	private final File mountpoint;
 
-	InvalidMountpointException(final String error, final File mountpoint)
+	InvalidMountpointException(String error, File mountpoint)
 	{
 		super(error + ": " + mountpoint);
 		this.mountpoint = mountpoint;

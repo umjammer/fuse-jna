@@ -23,7 +23,7 @@ public final class DirectoryFillerImpl implements DirectoryFiller
 	private final Function nativeFunction;
 	private final Set<String> addedFiles = new HashSet<>();
 
-	DirectoryFillerImpl(final Pointer buf, final Function nativeFunction)
+	DirectoryFillerImpl(Pointer buf, Function nativeFunction)
 	{
 		this.buf = buf;
 		this.nativeFunction = nativeFunction;
@@ -34,7 +34,7 @@ public final class DirectoryFillerImpl implements DirectoryFiller
 	 * {@inheritDoc}
 	 */
 	@Override
-	public final boolean add(final Iterable<String> files)
+	public boolean add(Iterable<String> files)
 	{
 		int result;
 		for (String file : files) {
@@ -49,7 +49,7 @@ public final class DirectoryFillerImpl implements DirectoryFiller
 				return false;
 			}
 			if (addedFiles.add(file)) {
-				final Object[] args = { buf, file, null, new TypeOff(0L) };
+				Object[] args = { buf, file, null, new TypeOff(0L) };
 				result = nativeFunction.invokeInt(args);
 				if (result != 0) {
 					return false;
@@ -63,7 +63,7 @@ public final class DirectoryFillerImpl implements DirectoryFiller
 	 * {@inheritDoc}
 	 */
 	@Override
-	public final boolean add(final String... files)
+	public boolean add(String... files)
 	{
 		return add(Arrays.asList(files));
 	}
@@ -74,9 +74,9 @@ public final class DirectoryFillerImpl implements DirectoryFiller
 	@Override
 	public String toString()
 	{
-		final StringBuilder output = new StringBuilder();
+		StringBuilder output = new StringBuilder();
 		int count = 0;
-		for (final String file : addedFiles) {
+		for (String file : addedFiles) {
 			output.append(file);
 			if (count < addedFiles.size() - 1) {
 				output.append(", ");

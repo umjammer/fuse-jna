@@ -31,7 +31,7 @@ public class TypeOff extends IntegerType
 		super(size);
 	}
 
-	public TypeOff(final long value)
+	public TypeOff(long value)
 	{
 		super(size, value);
 	}

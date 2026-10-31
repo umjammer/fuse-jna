@@ -36,7 +36,7 @@ public class TypeIno extends IntegerType
 		super(size);
 	}
 
-	public TypeIno(final long value)
+	public TypeIno(long value)
 	{
 		super(size, value);
 	}

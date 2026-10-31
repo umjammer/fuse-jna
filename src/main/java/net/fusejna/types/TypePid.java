@@ -31,7 +31,7 @@ public class TypePid extends IntegerType
 		super(size);
 	}
 
-	public TypePid(final long value)
+	public TypePid(long value)
 	{
 		super(size, value);
 	}

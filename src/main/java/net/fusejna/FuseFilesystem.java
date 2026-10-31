@@ -29,11 +29,11 @@ import com.sun.jna.Pointer;
 
 public abstract class FuseFilesystem
 {
-	static @interface FuseMethod
+	@interface FuseMethod
 	{
 	}
 
-	private static @interface UserMethod
+	private @interface UserMethod
 	{
 	}
 
@@ -49,9 +49,9 @@ public abstract class FuseFilesystem
 	 * @param userFilesystem
 	 *            The {@link FuseFilesystem} that the user believes is mounted (the one that the user called .mount on)
 	 */
-	final static void _destroy(final FuseFilesystem mountedFilesystem, final FuseFilesystem userFilesystem)
+	final static void _destroy(FuseFilesystem mountedFilesystem, FuseFilesystem userFilesystem)
 	{
-		final File oldMountPoint;
+		File oldMountPoint;
 		mountedFilesystem.mountLock.lock();
 		userFilesystem.mountLock.lock();
 		try {
@@ -76,37 +76,37 @@ public abstract class FuseFilesystem
 	private Logger logger = null;
 
 	@FuseMethod
-	final int _access(final String path, final int access)
+	final int _access(String path, int access)
 	{
 		return access(path, access);
 	}
 
 	@FuseMethod
-	final int _bmap(final String path, final StructFuseFileInfo info)
+	final int _bmap(String path, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = bmap(path, wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = bmap(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _chmod(final String path, final TypeMode mode)
+	final int _chmod(String path, TypeMode mode)
 	{
 		return chmod(path, new ModeWrapper(mode));
 	}
 
 	@FuseMethod
-	final int _chown(final String path, final TypeUid uid, final TypeGid gid)
+	final int _chown(String path, TypeUid uid, TypeGid gid)
 	{
 		return chown(path, uid.longValue(), gid.longValue());
 	}
 
 	@FuseMethod
-	final int _create(final String path, final TypeMode mode, final StructFuseFileInfo info)
+	final int _create(String path, TypeMode mode, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = create(path, new ModeWrapper(mode), wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = create(path, new ModeWrapper(mode), wrapper);
 		wrapper.write();
 		return result;
 	}
@@ -119,278 +119,278 @@ public abstract class FuseFilesystem
 	}
 
 	@FuseMethod
-	final int _fgetattr(final String path, final StructStat stat, final StructFuseFileInfo info)
+	final int _fgetattr(String path, StructStat stat, StructFuseFileInfo info)
 	{
-		final StatWrapper swrapper = new StatWrapper(path, stat);
+		StatWrapper swrapper = new StatWrapper(path, stat);
 		defaultStat(swrapper, FuseJna.getUid(), FuseJna.getGid());
-		final FileInfoWrapper fwrapper = new FileInfoWrapper(path, info);
-		final int result = fgetattr(path, swrapper, fwrapper);
+		FileInfoWrapper fwrapper = new FileInfoWrapper(path, info);
+		int result = fgetattr(path, swrapper, fwrapper);
 		swrapper.write();
 		fwrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _flush(final String path, final StructFuseFileInfo info)
+	final int _flush(String path, StructFuseFileInfo info)
 	{
 		return flush(path, new FileInfoWrapper(path, info));
 	}
 
 	@FuseMethod
-	final int _fsync(final String path, final int datasync, final StructFuseFileInfo info)
+	final int _fsync(String path, int datasync, StructFuseFileInfo info)
 	{
 		return fsync(path, datasync, new FileInfoWrapper(path, info));
 	}
 
 	@FuseMethod
-	final int _fsyncdir(final String path, final int datasync, final StructFuseFileInfo info)
+	final int _fsyncdir(String path, int datasync, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = fsyncdir(path, datasync, wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = fsyncdir(path, datasync, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _ftruncate(final String path, final TypeOff offset, final StructFuseFileInfo info)
+	final int _ftruncate(String path, TypeOff offset, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = ftruncate(path, offset.longValue(), wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = ftruncate(path, offset.longValue(), wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _getattr(final String path, final StructStat stat)
+	final int _getattr(String path, StructStat stat)
 	{
-		final StatWrapper wrapper = new StatWrapper(path, stat);
+		StatWrapper wrapper = new StatWrapper(path, stat);
 		defaultStat(wrapper, FuseJna.getUid(), FuseJna.getGid());
-		final int result = getattr(path, wrapper);
+		int result = getattr(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _getxattr(final String path, final String xattr, final Pointer buffer, final TypeSize size,
-			final TypeUInt32 position)
+	final int _getxattr(String path, String xattr, Pointer buffer, TypeSize size,
+                        TypeUInt32 position)
 	{
-		final long sizeValue = size.longValue();
-		final int positionValue = position == null ? 0 : position.intValue();
-		final XattrFiller filler = new XattrFiller(buffer == null ? null : buffer.getByteBuffer(0, sizeValue), sizeValue,
+		long sizeValue = size.longValue();
+		int positionValue = position == null ? 0 : position.intValue();
+		XattrFiller filler = new XattrFiller(buffer == null ? null : buffer.getByteBuffer(0, sizeValue), sizeValue,
 				positionValue);
-		final int result = getxattr(path, xattr, filler, sizeValue, position == null ? 0L : position.longValue());
+		int result = getxattr(path, xattr, filler, sizeValue, position == null ? 0L : position.longValue());
 		return result < 0 ? result : (int) filler.getSize();
 	}
 
 	@FuseMethod
-	final void _init(final StructFuseConnInfo conn)
+	final void _init(StructFuseConnInfo conn)
 	{
 		init();
 	}
 
 	@FuseMethod
-	final int _link(final String path, final String target)
+	final int _link(String path, String target)
 	{
 		return link(path, target);
 	}
 
 	@FuseMethod
-	final int _listxattr(final String path, final Pointer buffer, final TypeSize size)
+	final int _listxattr(String path, Pointer buffer, TypeSize size)
 	{
-		final long sizeValue = size.longValue();
-		final XattrListFiller filler = new XattrListFiller(buffer == null ? null : buffer.getByteBuffer(0, sizeValue),
+		long sizeValue = size.longValue();
+		XattrListFiller filler = new XattrListFiller(buffer == null ? null : buffer.getByteBuffer(0, sizeValue),
 				sizeValue);
-		final int result = listxattr(path, filler);
+		int result = listxattr(path, filler);
 		return result < 0 ? result : (int) filler.requiredSize();
 	}
 
 	@FuseMethod
-	final int _lock(final String path, final StructFuseFileInfo info, final int cmd, final StructFlock flock)
+	final int _lock(String path, StructFuseFileInfo info, int cmd, StructFlock flock)
 	{
-		final FileInfoWrapper fileWrapper = new FileInfoWrapper(path, info);
-		final FlockWrapper flockWrapper = new FlockWrapper(path, flock);
-		final int result = lock(path, fileWrapper, FlockCommand.fromBits(cmd), flockWrapper);
+		FileInfoWrapper fileWrapper = new FileInfoWrapper(path, info);
+		FlockWrapper flockWrapper = new FlockWrapper(path, flock);
+		int result = lock(path, fileWrapper, FlockCommand.fromBits(cmd), flockWrapper);
 		fileWrapper.write();
 		flockWrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _mkdir(final String path, final TypeMode mode)
+	final int _mkdir(String path, TypeMode mode)
 	{
 		return mkdir(path, new ModeWrapper(mode));
 	}
 
 	@FuseMethod
-	final int _mknod(final String path, final TypeMode mode, final TypeDev dev)
+	final int _mknod(String path, TypeMode mode, TypeDev dev)
 	{
 		return mknod(path, new ModeWrapper(mode), dev.longValue());
 	}
 
 	@FuseMethod
-	final int _open(final String path, final StructFuseFileInfo info)
+	final int _open(String path, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = open(path, wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = open(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _opendir(final String path, final StructFuseFileInfo info)
+	final int _opendir(String path, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = opendir(path, wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = opendir(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _read(final String path, final Pointer buffer, final TypeSize size, final TypeOff offset,
-			final StructFuseFileInfo info)
+	final int _read(String path, Pointer buffer, TypeSize size, TypeOff offset,
+                    StructFuseFileInfo info)
 	{
-		final long bufSize = size.longValue();
-		final long readOffset = offset.longValue();
-		final ByteBuffer buf = buffer.getByteBuffer(0, bufSize);
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = read(path, buf, bufSize, readOffset, wrapper);
+		long bufSize = size.longValue();
+		long readOffset = offset.longValue();
+		ByteBuffer buf = buffer.getByteBuffer(0, bufSize);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = read(path, buf, bufSize, readOffset, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _readdir(final String path, final Pointer buf, final Pointer fillFunction, final TypeOff offset,
-			final StructFuseFileInfo info)
+	final int _readdir(String path, Pointer buf, Pointer fillFunction, TypeOff offset,
+                       StructFuseFileInfo info)
 	{
 		return readdir(path, new DirectoryFillerImpl(buf, Function.getFunction(fillFunction)));
 	}
 
 	@FuseMethod
-	final int _readlink(final String path, final Pointer buffer, final TypeSize size)
+	final int _readlink(String path, Pointer buffer, TypeSize size)
 	{
-		final long bufSize = size.longValue();
-		final ByteBuffer buf = buffer.getByteBuffer(0, bufSize);
-		final int result = readlink(path, buf, bufSize);
+		long bufSize = size.longValue();
+		ByteBuffer buf = buffer.getByteBuffer(0, bufSize);
+		int result = readlink(path, buf, bufSize);
 		if (result == 0) {
 			try {
 				buf.put((byte) 0);
 			}
-			catch (final BufferOverflowException e) {
-				((ByteBuffer) buf.position(buf.limit() - 1)).put((byte) 0);
+			catch (BufferOverflowException e) {
+				buf.position(buf.limit() - 1).put((byte) 0);
 			}
 		}
 		return result;
 	}
 
 	@FuseMethod
-	final int _release(final String path, final StructFuseFileInfo info)
+	final int _release(String path, StructFuseFileInfo info)
 	{
 		return release(path, new FileInfoWrapper(path, info));
 	}
 
 	@FuseMethod
-	final int _releasedir(final String path, final StructFuseFileInfo info)
+	final int _releasedir(String path, StructFuseFileInfo info)
 	{
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = releasedir(path, wrapper);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = releasedir(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _removexattr(final String path, final String xattr)
+	final int _removexattr(String path, String xattr)
 	{
 		return removexattr(path, xattr);
 	}
 
 	@FuseMethod
-	final int _rename(final String path, final String newName)
+	final int _rename(String path, String newName)
 	{
 		return rename(path, newName);
 	}
 
 	@FuseMethod
-	final int _rmdir(final String path)
+	final int _rmdir(String path)
 	{
 		return rmdir(path);
 	}
 
 	@FuseMethod
-	final int _setxattr(final String path, final String xattr, final Pointer value, final TypeSize size, final int flags,
-			final int position)
+	final int _setxattr(String path, String xattr, Pointer value, TypeSize size, int flags,
+                        int position)
 	{
-		final long sizeValue = size.longValue();
-		final ByteBuffer val = value.getByteBuffer(0, sizeValue);
+		long sizeValue = size.longValue();
+		ByteBuffer val = value.getByteBuffer(0, sizeValue);
 		return setxattr(path, xattr, val, sizeValue, flags, position);
 	}
 
 	@FuseMethod
-	final int _statfs(final String path, final StructStatvfs statsvfs)
+	final int _statfs(String path, StructStatvfs statsvfs)
 	{
-		final StatvfsWrapper wrapper = new StatvfsWrapper(path, statsvfs);
-		final int result = statfs(path, wrapper);
+		StatvfsWrapper wrapper = new StatvfsWrapper(path, statsvfs);
+		int result = statfs(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _symlink(final String path, final String target)
+	final int _symlink(String path, String target)
 	{
 		return symlink(path, target);
 	}
 
 	@FuseMethod
-	final int _truncate(final String path, final TypeOff offset)
+	final int _truncate(String path, TypeOff offset)
 	{
 		return truncate(path, offset.longValue());
 	}
 
 	@FuseMethod
-	final int _unlink(final String path)
+	final int _unlink(String path)
 	{
 		return unlink(path);
 	}
 
 	@FuseMethod
-	final int _utimens(final String path, final StructTimeBuffer timebuffer)
+	final int _utimens(String path, StructTimeBuffer timebuffer)
 	{
-		final TimeBufferWrapper wrapper = new TimeBufferWrapper(timebuffer);
-		final int result = utimens(path, wrapper);
+		TimeBufferWrapper wrapper = new TimeBufferWrapper(timebuffer);
+		int result = utimens(path, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@FuseMethod
-	final int _write(final String path, final Pointer buffer, final TypeSize size, final TypeOff offset,
-			final StructFuseFileInfo info)
+	final int _write(String path, Pointer buffer, TypeSize size, TypeOff offset,
+                     StructFuseFileInfo info)
 	{
-		final long bufSize = size.longValue();
-		final long writeOffset = offset.longValue();
-		final ByteBuffer buf = buffer.getByteBuffer(0, bufSize);
-		final FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
-		final int result = write(path, buf, bufSize, writeOffset, wrapper);
+		long bufSize = size.longValue();
+		long writeOffset = offset.longValue();
+		ByteBuffer buf = buffer.getByteBuffer(0, bufSize);
+		FileInfoWrapper wrapper = new FileInfoWrapper(path, info);
+		int result = write(path, buf, bufSize, writeOffset, wrapper);
 		wrapper.write();
 		return result;
 	}
 
 	@UserMethod
-	public abstract int access(final String path, final int access);
+	public abstract int access(String path, int access);
 
-	public abstract void afterUnmount(final File mountPoint);
+	public abstract void afterUnmount(File mountPoint);
 
-	public abstract void beforeMount(final File mountPoint);
-
-	@UserMethod
-	public abstract int bmap(final String path, final FileInfoWrapper info);
+	public abstract void beforeMount(File mountPoint);
 
 	@UserMethod
-	public abstract int chmod(final String path, final ModeWrapper mode);
+	public abstract int bmap(String path, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int chown(final String path, final long uid, final long gid);
+	public abstract int chmod(String path, ModeWrapper mode);
 
 	@UserMethod
-	public abstract int create(final String path, final ModeWrapper mode, final FileInfoWrapper info);
+	public abstract int chown(String path, long uid, long gid);
+
+	@UserMethod
+	public abstract int create(String path, ModeWrapper mode, FileInfoWrapper info);
 
 	/**
 	 * Populates a {@link StatWrapper} with somewhat-sane, usually-better-than-zero values. Subclasses may override this to
@@ -404,7 +404,7 @@ public abstract class FuseFilesystem
 	 * @param gid
 	 *            The GID under which the JVM is running.
 	 */
-	protected void defaultStat(final StatWrapper wrapper, final long uid, final long gid)
+	protected void defaultStat(StatWrapper wrapper, long uid, long gid)
 	{
 		// Set some sensible defaults
 		wrapper.setMode(NodeType.DIRECTORY).setAllTimesMillis(FuseJna.getInitTime()).nlink(1).uid(uid).gid(gid);
@@ -414,22 +414,22 @@ public abstract class FuseFilesystem
 	public abstract void destroy();
 
 	@UserMethod
-	public abstract int fgetattr(final String path, final StatWrapper stat, final FileInfoWrapper info);
+	public abstract int fgetattr(String path, StatWrapper stat, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int flush(final String path, final FileInfoWrapper info);
+	public abstract int flush(String path, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int fsync(final String path, int datasync, final FileInfoWrapper info);
+	public abstract int fsync(String path, int datasync, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int fsyncdir(final String path, int datasync, final FileInfoWrapper info);
+	public abstract int fsyncdir(String path, int datasync, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int ftruncate(final String path, final long offset, final FileInfoWrapper info);
+	public abstract int ftruncate(String path, long offset, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int getattr(final String path, final StatWrapper stat);
+	public abstract int getattr(String path, StatWrapper stat);
 
 	/**
 	 * Returns the raw fuse_context structure. Only valid when called while a filesystem operation is taking place.
@@ -495,7 +495,7 @@ public abstract class FuseFilesystem
 	public final File getMountPoint()
 	{
 		mountLock.lock();
-		final File mountPoint = this.mountPoint;
+		File mountPoint = this.mountPoint;
 		mountLock.unlock();
 		return mountPoint;
 	}
@@ -510,8 +510,8 @@ public abstract class FuseFilesystem
 	}
 
 	@UserMethod
-	public abstract int getxattr(final String path, final String xattr, final XattrFiller filler, final long size,
-			final long position);
+	public abstract int getxattr(String path, String xattr, XattrFiller filler, long size,
+                                 long position);
 
 	@FuseMethod
 	public abstract void init();
@@ -522,20 +522,20 @@ public abstract class FuseFilesystem
 	}
 
 	@UserMethod
-	public abstract int link(final String path, final String target);
+	public abstract int link(String path, String target);
 
 	@UserMethod
-	public abstract int listxattr(final String path, final XattrListFiller filler);
+	public abstract int listxattr(String path, XattrListFiller filler);
 
 	@UserMethod
-	public abstract int lock(final String path, final FileInfoWrapper info, final FlockCommand command, final FlockWrapper flock);
+	public abstract int lock(String path, FileInfoWrapper info, FlockCommand command, FlockWrapper flock);
 
-	protected final FuseFilesystem log(final boolean logging)
+	protected final FuseFilesystem log(boolean logging)
 	{
 		return log(logging ? Logger.getLogger(getClass().getCanonicalName()) : null);
 	}
 
-	protected final FuseFilesystem log(final Logger logger)
+	protected final FuseFilesystem log(Logger logger)
 	{
 		mountLock.lock();
 		if (mountPoint != null) {
@@ -548,17 +548,17 @@ public abstract class FuseFilesystem
 	}
 
 	@UserMethod
-	public abstract int mkdir(final String path, final ModeWrapper mode);
+	public abstract int mkdir(String path, ModeWrapper mode);
 
 	@UserMethod
-	public abstract int mknod(final String path, final ModeWrapper mode, final long dev);
+	public abstract int mknod(String path, ModeWrapper mode, long dev);
 
-	public final void mount(final File mountPoint) throws FuseException
+	public final void mount(File mountPoint) throws FuseException
 	{
 		mount(mountPoint, true);
 	}
 
-	public final void mount(final File mountPoint, final boolean blocking) throws UnsatisfiedLinkError, FuseException
+	public final void mount(File mountPoint, boolean blocking) throws UnsatisfiedLinkError, FuseException
 	{
 		mountLock.lock();
 		if (isMounted()) {
@@ -571,43 +571,43 @@ public abstract class FuseFilesystem
 		FuseJna.mount(this, mountPoint, blocking);
 	}
 
-	public final void mount(final String mountPoint) throws FuseException
+	public final void mount(String mountPoint) throws FuseException
 	{
 		mount(new File(mountPoint), true);
 	}
 
 	@UserMethod
-	public abstract int open(final String path, final FileInfoWrapper info);
+	public abstract int open(String path, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int opendir(final String path, final FileInfoWrapper info);
+	public abstract int opendir(String path, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int read(final String path, final ByteBuffer buffer, final long size, final long offset,
-			final FileInfoWrapper info);
+	public abstract int read(String path, ByteBuffer buffer, long size, long offset,
+                             FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int readdir(final String path, final DirectoryFiller filler);
+	public abstract int readdir(String path, DirectoryFiller filler);
 
 	@UserMethod
-	public abstract int readlink(final String path, final ByteBuffer buffer, final long size);
+	public abstract int readlink(String path, ByteBuffer buffer, long size);
 
 	@UserMethod
-	public abstract int release(final String path, final FileInfoWrapper info);
+	public abstract int release(String path, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int releasedir(final String path, final FileInfoWrapper info);
+	public abstract int releasedir(String path, FileInfoWrapper info);
 
 	@UserMethod
-	public abstract int removexattr(final String path, final String xattr);
+	public abstract int removexattr(String path, String xattr);
 
 	@UserMethod
-	public abstract int rename(final String path, final String newName);
+	public abstract int rename(String path, String newName);
 
 	@UserMethod
-	public abstract int rmdir(final String path);
+	public abstract int rmdir(String path);
 
-	void setFinalMountPoint(final File mountPoint)
+	void setFinalMountPoint(File mountPoint)
 	{
 		mountLock.lock();
 		this.mountPoint = mountPoint;
@@ -615,20 +615,20 @@ public abstract class FuseFilesystem
 	}
 
 	@UserMethod
-	public abstract int setxattr(final String path, final String xattr, final ByteBuffer value, final long size,
-			final int flags, final int position);
+	public abstract int setxattr(String path, String xattr, ByteBuffer value, long size,
+                                 int flags, int position);
 
 	@UserMethod
-	public abstract int statfs(final String path, final StatvfsWrapper wrapper);
+	public abstract int statfs(String path, StatvfsWrapper wrapper);
 
 	@UserMethod
-	public abstract int symlink(final String path, final String target);
+	public abstract int symlink(String path, String target);
 
 	@UserMethod
-	public abstract int truncate(final String path, final long offset);
+	public abstract int truncate(String path, long offset);
 
 	@UserMethod
-	public abstract int unlink(final String path);
+	public abstract int unlink(String path);
 
 	public final void unmount() throws IOException, FuseException
 	{
@@ -639,9 +639,9 @@ public abstract class FuseFilesystem
 	}
 
 	@UserMethod
-	public abstract int utimens(final String path, final TimeBufferWrapper wrapper);
+	public abstract int utimens(String path, TimeBufferWrapper wrapper);
 
 	@UserMethod
-	public abstract int write(final String path, final ByteBuffer buf, final long bufSize, final long writeOffset,
-			final FileInfoWrapper info);
+	public abstract int write(String path, ByteBuffer buf, long bufSize, long writeOffset,
+                              FileInfoWrapper info);
 }

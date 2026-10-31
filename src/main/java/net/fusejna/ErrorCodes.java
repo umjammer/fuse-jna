@@ -5,25 +5,25 @@ public final class ErrorCodes
 	private static final class ErrorCodesBSD implements IErrorCodes
 	{
 		@Override
-		public final int E2BIG()
+		public int E2BIG()
 		{
 			return 7;
 		}
 
 		@Override
-		public final int EACCES()
+		public int EACCES()
 		{
 			return 13;
 		}
 
 		@Override
-		public final int EADDRINUSE()
+		public int EADDRINUSE()
 		{
 			return 48;
 		}
 
 		@Override
-		public final int EADDRNOTAVAIL()
+		public int EADDRNOTAVAIL()
 		{
 			return 49;
 		}
@@ -35,25 +35,25 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EAFNOSUPPORT()
+		public int EAFNOSUPPORT()
 		{
 			return 47;
 		}
 
 		@Override
-		public final int EAGAIN()
+		public int EAGAIN()
 		{
 			return 35;
 		}
 
 		@Override
-		public final int EALREADY()
+		public int EALREADY()
 		{
 			return 37;
 		}
 
 		@Override
-		public final Integer EAUTH()
+		public Integer EAUTH()
 		{
 			return 80;
 		}
@@ -65,7 +65,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EBADF()
+		public int EBADF()
 		{
 			return 9;
 		}
@@ -77,7 +77,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EBADMSG()
+		public int EBADMSG()
 		{
 			return 89;
 		}
@@ -89,7 +89,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer EBADRPC()
+		public Integer EBADRPC()
 		{
 			return 72;
 		}
@@ -113,19 +113,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EBUSY()
+		public int EBUSY()
 		{
 			return 16;
 		}
 
 		@Override
-		public final int ECANCELED()
+		public int ECANCELED()
 		{
 			return 85;
 		}
 
 		@Override
-		public final int ECHILD()
+		public int ECHILD()
 		{
 			return 10;
 		}
@@ -143,25 +143,25 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ECONNABORTED()
+		public int ECONNABORTED()
 		{
 			return 53;
 		}
 
 		@Override
-		public final int ECONNREFUSED()
+		public int ECONNREFUSED()
 		{
 			return 61;
 		}
 
 		@Override
-		public final int ECONNRESET()
+		public int ECONNRESET()
 		{
 			return 54;
 		}
 
 		@Override
-		public final int EDEADLK()
+		public int EDEADLK()
 		{
 			return 11;
 		}
@@ -173,19 +173,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EDESTADDRREQ()
+		public int EDESTADDRREQ()
 		{
 			return 39;
 		}
 
 		@Override
-		public final int EDOM()
+		public int EDOM()
 		{
 			return 33;
 		}
 
 		@Override
-		public final Integer EDOOFUS()
+		public Integer EDOOFUS()
 		{
 			return 88;
 		}
@@ -197,91 +197,91 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EDQUOT()
+		public int EDQUOT()
 		{
 			return 69;
 		}
 
 		@Override
-		public final int EEXIST()
+		public int EEXIST()
 		{
 			return 17;
 		}
 
 		@Override
-		public final int EFAULT()
+		public int EFAULT()
 		{
 			return 14;
 		}
 
 		@Override
-		public final int EFBIG()
+		public int EFBIG()
 		{
 			return 27;
 		}
 
 		@Override
-		public final Integer EFTYPE()
+		public Integer EFTYPE()
 		{
 			return 79;
 		}
 
 		@Override
-		public final int EHOSTDOWN()
+		public int EHOSTDOWN()
 		{
 			return 64;
 		}
 
 		@Override
-		public final int EHOSTUNREACH()
+		public int EHOSTUNREACH()
 		{
 			return 65;
 		}
 
 		@Override
-		public final int EIDRM()
+		public int EIDRM()
 		{
 			return 82;
 		}
 
 		@Override
-		public final int EILSEQ()
+		public int EILSEQ()
 		{
 			return 86;
 		}
 
 		@Override
-		public final int EINPROGRESS()
+		public int EINPROGRESS()
 		{
 			return 36;
 		}
 
 		@Override
-		public final int EINTR()
+		public int EINTR()
 		{
 			return 4;
 		}
 
 		@Override
-		public final int EINVAL()
+		public int EINVAL()
 		{
 			return 22;
 		}
 
 		@Override
-		public final int EIO()
+		public int EIO()
 		{
 			return 5;
 		}
 
 		@Override
-		public final int EISCONN()
+		public int EISCONN()
 		{
 			return 56;
 		}
 
 		@Override
-		public final int EISDIR()
+		public int EISDIR()
 		{
 			return 21;
 		}
@@ -335,7 +335,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer ELAST()
+		public Integer ELAST()
 		{
 			return 93;
 		}
@@ -377,7 +377,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ELOOP()
+		public int ELOOP()
 		{
 			return 62;
 		}
@@ -389,31 +389,31 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EMFILE()
+		public int EMFILE()
 		{
 			return 24;
 		}
 
 		@Override
-		public final int EMLINK()
+		public int EMLINK()
 		{
 			return 31;
 		}
 
 		@Override
-		public final int EMSGSIZE()
+		public int EMSGSIZE()
 		{
 			return 40;
 		}
 
 		@Override
-		public final int EMULTIHOP()
+		public int EMULTIHOP()
 		{
 			return 90;
 		}
 
 		@Override
-		public final int ENAMETOOLONG()
+		public int ENAMETOOLONG()
 		{
 			return 63;
 		}
@@ -425,31 +425,31 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer ENEEDAUTH()
+		public Integer ENEEDAUTH()
 		{
 			return 81;
 		}
 
 		@Override
-		public final int ENETDOWN()
+		public int ENETDOWN()
 		{
 			return 50;
 		}
 
 		@Override
-		public final int ENETRESET()
+		public int ENETRESET()
 		{
 			return 52;
 		}
 
 		@Override
-		public final int ENETUNREACH()
+		public int ENETUNREACH()
 		{
 			return 51;
 		}
 
 		@Override
-		public final int ENFILE()
+		public int ENFILE()
 		{
 			return 23;
 		}
@@ -461,13 +461,13 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer ENOATTR()
+		public Integer ENOATTR()
 		{
 			return 87;
 		}
 
 		@Override
-		public final int ENOBUFS()
+		public int ENOBUFS()
 		{
 			return 55;
 		}
@@ -485,19 +485,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENODEV()
+		public int ENODEV()
 		{
 			return 19;
 		}
 
 		@Override
-		public final int ENOENT()
+		public int ENOENT()
 		{
 			return 2;
 		}
 
 		@Override
-		public final int ENOEXEC()
+		public int ENOEXEC()
 		{
 			return 8;
 		}
@@ -509,13 +509,13 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOLCK()
+		public int ENOLCK()
 		{
 			return 77;
 		}
 
 		@Override
-		public final int ENOLINK()
+		public int ENOLINK()
 		{
 			return 91;
 		}
@@ -527,13 +527,13 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOMEM()
+		public int ENOMEM()
 		{
 			return 12;
 		}
 
 		@Override
-		public final int ENOMSG()
+		public int ENOMSG()
 		{
 			return 83;
 		}
@@ -551,13 +551,13 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOPROTOOPT()
+		public int ENOPROTOOPT()
 		{
 			return 42;
 		}
 
 		@Override
-		public final int ENOSPC()
+		public int ENOSPC()
 		{
 			return 28;
 		}
@@ -575,37 +575,37 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOSYS()
+		public int ENOSYS()
 		{
 			return 78;
 		}
 
 		@Override
-		public final int ENOTBLK()
+		public int ENOTBLK()
 		{
 			return 15;
 		}
 
 		@Override
-		public final Integer ENOTCAPABLE()
+		public Integer ENOTCAPABLE()
 		{
 			return 93;
 		}
 
 		@Override
-		public final int ENOTCONN()
+		public int ENOTCONN()
 		{
 			return 57;
 		}
 
 		@Override
-		public final int ENOTDIR()
+		public int ENOTDIR()
 		{
 			return 20;
 		}
 
 		@Override
-		public final int ENOTEMPTY()
+		public int ENOTEMPTY()
 		{
 			return 66;
 		}
@@ -623,19 +623,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOTSOCK()
+		public int ENOTSOCK()
 		{
 			return 38;
 		}
 
 		@Override
-		public final Integer ENOTSUP()
+		public Integer ENOTSUP()
 		{
 			return EOPNOTSUPP();
 		}
 
 		@Override
-		public final int ENOTTY()
+		public int ENOTTY()
 		{
 			return 25;
 		}
@@ -647,19 +647,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENXIO()
+		public int ENXIO()
 		{
 			return 6;
 		}
 
 		@Override
-		public final int EOPNOTSUPP()
+		public int EOPNOTSUPP()
 		{
 			return 45;
 		}
 
 		@Override
-		public final int EOVERFLOW()
+		public int EOVERFLOW()
 		{
 			return 84;
 		}
@@ -671,67 +671,67 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EPERM()
+		public int EPERM()
 		{
 			return 1;
 		}
 
 		@Override
-		public final int EPFNOSUPPORT()
+		public int EPFNOSUPPORT()
 		{
 			return 46;
 		}
 
 		@Override
-		public final int EPIPE()
+		public int EPIPE()
 		{
 			return 32;
 		}
 
 		@Override
-		public final Integer EPROCLIM()
+		public Integer EPROCLIM()
 		{
 			return 67;
 		}
 
 		@Override
-		public final Integer EPROCUNAVAIL()
+		public Integer EPROCUNAVAIL()
 		{
 			return 76;
 		}
 
 		@Override
-		public final Integer EPROGMISMATCH()
+		public Integer EPROGMISMATCH()
 		{
 			return 75;
 		}
 
 		@Override
-		public final Integer EPROGUNAVAIL()
+		public Integer EPROGUNAVAIL()
 		{
 			return 74;
 		}
 
 		@Override
-		public final int EPROTO()
+		public int EPROTO()
 		{
 			return 92;
 		}
 
 		@Override
-		public final int EPROTONOSUPPORT()
+		public int EPROTONOSUPPORT()
 		{
 			return 43;
 		}
 
 		@Override
-		public final int EPROTOTYPE()
+		public int EPROTOTYPE()
 		{
 			return 41;
 		}
 
 		@Override
-		public final int ERANGE()
+		public int ERANGE()
 		{
 			return 34;
 		}
@@ -743,7 +743,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EREMOTE()
+		public int EREMOTE()
 		{
 			return 71;
 		}
@@ -761,37 +761,37 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EROFS()
+		public int EROFS()
 		{
 			return 30;
 		}
 
 		@Override
-		public final Integer ERPCMISMATCH()
+		public Integer ERPCMISMATCH()
 		{
 			return 73;
 		}
 
 		@Override
-		public final int ESHUTDOWN()
+		public int ESHUTDOWN()
 		{
 			return 58;
 		}
 
 		@Override
-		public final int ESOCKTNOSUPPORT()
+		public int ESOCKTNOSUPPORT()
 		{
 			return 44;
 		}
 
 		@Override
-		public final int ESPIPE()
+		public int ESPIPE()
 		{
 			return 29;
 		}
 
 		@Override
-		public final int ESRCH()
+		public int ESRCH()
 		{
 			return 3;
 		}
@@ -803,7 +803,7 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ESTALE()
+		public int ESTALE()
 		{
 			return 70;
 		}
@@ -821,19 +821,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ETIMEDOUT()
+		public int ETIMEDOUT()
 		{
 			return 60;
 		}
 
 		@Override
-		public final int ETOOMANYREFS()
+		public int ETOOMANYREFS()
 		{
 			return 59;
 		}
 
 		@Override
-		public final int ETXTBSY()
+		public int ETXTBSY()
 		{
 			return 26;
 		}
@@ -851,19 +851,19 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EUSERS()
+		public int EUSERS()
 		{
 			return 68;
 		}
 
 		@Override
-		public final int EWOULDBLOCK()
+		public int EWOULDBLOCK()
 		{
 			return EAGAIN();
 		}
 
 		@Override
-		public final int EXDEV()
+		public int EXDEV()
 		{
 			return 18;
 		}
@@ -878,49 +878,49 @@ public final class ErrorCodes
 	private static final class ErrorCodesLinux implements IErrorCodes
 	{
 		@Override
-		public final int E2BIG()
+		public int E2BIG()
 		{
 			return 7;
 		}
 
 		@Override
-		public final int EACCES()
+		public int EACCES()
 		{
 			return 13;
 		}
 
 		@Override
-		public final int EADDRINUSE()
+		public int EADDRINUSE()
 		{
 			return 98;
 		}
 
 		@Override
-		public final int EADDRNOTAVAIL()
+		public int EADDRNOTAVAIL()
 		{
 			return 99;
 		}
 
 		@Override
-		public final Integer EADV()
+		public Integer EADV()
 		{
 			return 68;
 		}
 
 		@Override
-		public final int EAFNOSUPPORT()
+		public int EAFNOSUPPORT()
 		{
 			return 97;
 		}
 
 		@Override
-		public final int EAGAIN()
+		public int EAGAIN()
 		{
 			return 11;
 		}
 
 		@Override
-		public final int EALREADY()
+		public int EALREADY()
 		{
 			return 114;
 		}
@@ -932,31 +932,31 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer EBADE()
+		public Integer EBADE()
 		{
 			return 52;
 		}
 
 		@Override
-		public final int EBADF()
+		public int EBADF()
 		{
 			return 9;
 		}
 
 		@Override
-		public final Integer EBADFD()
+		public Integer EBADFD()
 		{
 			return 77;
 		}
 
 		@Override
-		public final int EBADMSG()
+		public int EBADMSG()
 		{
 			return 74;
 		}
 
 		@Override
-		public final Integer EBADR()
+		public Integer EBADR()
 		{
 			return 53;
 		}
@@ -968,91 +968,91 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer EBADRQC()
+		public Integer EBADRQC()
 		{
 			return 56;
 		}
 
 		@Override
-		public final Integer EBADSLT()
+		public Integer EBADSLT()
 		{
 			return 57;
 		}
 
 		@Override
-		public final Integer EBFONT()
+		public Integer EBFONT()
 		{
 			return 59;
 		}
 
 		@Override
-		public final int EBUSY()
+		public int EBUSY()
 		{
 			return 16;
 		}
 
 		@Override
-		public final int ECANCELED()
+		public int ECANCELED()
 		{
 			return 125;
 		}
 
 		@Override
-		public final int ECHILD()
+		public int ECHILD()
 		{
 			return 10;
 		}
 
 		@Override
-		public final Integer ECHRNG()
+		public Integer ECHRNG()
 		{
 			return 44;
 		}
 
 		@Override
-		public final Integer ECOMM()
+		public Integer ECOMM()
 		{
 			return 70;
 		}
 
 		@Override
-		public final int ECONNABORTED()
+		public int ECONNABORTED()
 		{
 			return 103;
 		}
 
 		@Override
-		public final int ECONNREFUSED()
+		public int ECONNREFUSED()
 		{
 			return 111;
 		}
 
 		@Override
-		public final int ECONNRESET()
+		public int ECONNRESET()
 		{
 			return 104;
 		}
 
 		@Override
-		public final int EDEADLK()
+		public int EDEADLK()
 		{
 			return 35;
 		}
 
 		@Override
-		public final Integer EDEADLOCK()
+		public Integer EDEADLOCK()
 		{
 			return EDEADLK();
 		}
 
 		@Override
-		public final int EDESTADDRREQ()
+		public int EDESTADDRREQ()
 		{
 			return 89;
 		}
 
 		@Override
-		public final int EDOM()
+		public int EDOM()
 		{
 			return 33;
 		}
@@ -1064,31 +1064,31 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer EDOTDOT()
+		public Integer EDOTDOT()
 		{
 			return 73;
 		}
 
 		@Override
-		public final int EDQUOT()
+		public int EDQUOT()
 		{
 			return 122;
 		}
 
 		@Override
-		public final int EEXIST()
+		public int EEXIST()
 		{
 			return 17;
 		}
 
 		@Override
-		public final int EFAULT()
+		public int EFAULT()
 		{
 			return 14;
 		}
 
 		@Override
-		public final int EFBIG()
+		public int EFBIG()
 		{
 			return 27;
 		}
@@ -1100,109 +1100,109 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EHOSTDOWN()
+		public int EHOSTDOWN()
 		{
 			return 112;
 		}
 
 		@Override
-		public final int EHOSTUNREACH()
+		public int EHOSTUNREACH()
 		{
 			return 113;
 		}
 
 		@Override
-		public final int EIDRM()
+		public int EIDRM()
 		{
 			return 43;
 		}
 
 		@Override
-		public final int EILSEQ()
+		public int EILSEQ()
 		{
 			return 84;
 		}
 
 		@Override
-		public final int EINPROGRESS()
+		public int EINPROGRESS()
 		{
 			return 115;
 		}
 
 		@Override
-		public final int EINTR()
+		public int EINTR()
 		{
 			return 4;
 		}
 
 		@Override
-		public final int EINVAL()
+		public int EINVAL()
 		{
 			return 22;
 		}
 
 		@Override
-		public final int EIO()
+		public int EIO()
 		{
 			return 5;
 		}
 
 		@Override
-		public final int EISCONN()
+		public int EISCONN()
 		{
 			return 106;
 		}
 
 		@Override
-		public final int EISDIR()
+		public int EISDIR()
 		{
 			return 21;
 		}
 
 		@Override
-		public final Integer EISNAM()
+		public Integer EISNAM()
 		{
 			return 120;
 		}
 
 		@Override
-		public final Integer EKEYEXPIRED()
+		public Integer EKEYEXPIRED()
 		{
 			return 127;
 		}
 
 		@Override
-		public final Integer EKEYREJECTED()
+		public Integer EKEYREJECTED()
 		{
 			return 129;
 		}
 
 		@Override
-		public final Integer EKEYREVOKED()
+		public Integer EKEYREVOKED()
 		{
 			return 128;
 		}
 
 		@Override
-		public final Integer EL2HLT()
+		public Integer EL2HLT()
 		{
 			return 51;
 		}
 
 		@Override
-		public final Integer EL2NSYNC()
+		public Integer EL2NSYNC()
 		{
 			return 45;
 		}
 
 		@Override
-		public final Integer EL3HLT()
+		public Integer EL3HLT()
 		{
 			return 46;
 		}
 
 		@Override
-		public final Integer EL3RST()
+		public Integer EL3RST()
 		{
 			return 47;
 		}
@@ -1214,85 +1214,85 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final Integer ELIBACC()
+		public Integer ELIBACC()
 		{
 			return 79;
 		}
 
 		@Override
-		public final Integer ELIBBAD()
+		public Integer ELIBBAD()
 		{
 			return 80;
 		}
 
 		@Override
-		public final Integer ELIBEXEC()
+		public Integer ELIBEXEC()
 		{
 			return 83;
 		}
 
 		@Override
-		public final Integer ELIBMAX()
+		public Integer ELIBMAX()
 		{
 			return 82;
 		}
 
 		@Override
-		public final Integer ELIBSCN()
+		public Integer ELIBSCN()
 		{
 			return 81;
 		}
 
 		@Override
-		public final Integer ELNRNG()
+		public Integer ELNRNG()
 		{
 			return 48;
 		}
 
 		@Override
-		public final int ELOOP()
+		public int ELOOP()
 		{
 			return 40;
 		}
 
 		@Override
-		public final Integer EMEDIUMTYPE()
+		public Integer EMEDIUMTYPE()
 		{
 			return 124;
 		}
 
 		@Override
-		public final int EMFILE()
+		public int EMFILE()
 		{
 			return 24;
 		}
 
 		@Override
-		public final int EMLINK()
+		public int EMLINK()
 		{
 			return 31;
 		}
 
 		@Override
-		public final int EMSGSIZE()
+		public int EMSGSIZE()
 		{
 			return 90;
 		}
 
 		@Override
-		public final int EMULTIHOP()
+		public int EMULTIHOP()
 		{
 			return 72;
 		}
 
 		@Override
-		public final int ENAMETOOLONG()
+		public int ENAMETOOLONG()
 		{
 			return 36;
 		}
 
 		@Override
-		public final Integer ENAVAIL()
+		public Integer ENAVAIL()
 		{
 			return 119;
 		}
@@ -1304,31 +1304,31 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENETDOWN()
+		public int ENETDOWN()
 		{
 			return 100;
 		}
 
 		@Override
-		public final int ENETRESET()
+		public int ENETRESET()
 		{
 			return 102;
 		}
 
 		@Override
-		public final int ENETUNREACH()
+		public int ENETUNREACH()
 		{
 			return 101;
 		}
 
 		@Override
-		public final int ENFILE()
+		public int ENFILE()
 		{
 			return 23;
 		}
 
 		@Override
-		public final Integer ENOANO()
+		public Integer ENOANO()
 		{
 			return 55;
 		}
@@ -1340,121 +1340,121 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOBUFS()
+		public int ENOBUFS()
 		{
 			return 105;
 		}
 
 		@Override
-		public final Integer ENOCSI()
+		public Integer ENOCSI()
 		{
 			return 50;
 		}
 
 		@Override
-		public final Integer ENODATA()
+		public Integer ENODATA()
 		{
 			return 61;
 		}
 
 		@Override
-		public final int ENODEV()
+		public int ENODEV()
 		{
 			return 19;
 		}
 
 		@Override
-		public final int ENOENT()
+		public int ENOENT()
 		{
 			return 2;
 		}
 
 		@Override
-		public final int ENOEXEC()
+		public int ENOEXEC()
 		{
 			return 8;
 		}
 
 		@Override
-		public final Integer ENOKEY()
+		public Integer ENOKEY()
 		{
 			return 126;
 		}
 
 		@Override
-		public final int ENOLCK()
+		public int ENOLCK()
 		{
 			return 37;
 		}
 
 		@Override
-		public final int ENOLINK()
+		public int ENOLINK()
 		{
 			return 67;
 		}
 
 		@Override
-		public final Integer ENOMEDIUM()
+		public Integer ENOMEDIUM()
 		{
 			return 123;
 		}
 
 		@Override
-		public final int ENOMEM()
+		public int ENOMEM()
 		{
 			return 12;
 		}
 
 		@Override
-		public final int ENOMSG()
+		public int ENOMSG()
 		{
 			return 42;
 		}
 
 		@Override
-		public final Integer ENONET()
+		public Integer ENONET()
 		{
 			return 64;
 		}
 
 		@Override
-		public final Integer ENOPKG()
+		public Integer ENOPKG()
 		{
 			return 65;
 		}
 
 		@Override
-		public final int ENOPROTOOPT()
+		public int ENOPROTOOPT()
 		{
 			return 92;
 		}
 
 		@Override
-		public final int ENOSPC()
+		public int ENOSPC()
 		{
 			return 28;
 		}
 
 		@Override
-		public final Integer ENOSR()
+		public Integer ENOSR()
 		{
 			return 63;
 		}
 
 		@Override
-		public final Integer ENOSTR()
+		public Integer ENOSTR()
 		{
 			return 60;
 		}
 
 		@Override
-		public final int ENOSYS()
+		public int ENOSYS()
 		{
 			return 38;
 		}
 
 		@Override
-		public final int ENOTBLK()
+		public int ENOTBLK()
 		{
 			return 15;
 		}
@@ -1466,37 +1466,37 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOTCONN()
+		public int ENOTCONN()
 		{
 			return 107;
 		}
 
 		@Override
-		public final int ENOTDIR()
+		public int ENOTDIR()
 		{
 			return 20;
 		}
 
 		@Override
-		public final int ENOTEMPTY()
+		public int ENOTEMPTY()
 		{
 			return 39;
 		}
 
 		@Override
-		public final Integer ENOTNAM()
+		public Integer ENOTNAM()
 		{
 			return 118;
 		}
 
 		@Override
-		public final Integer ENOTRECOVERABLE()
+		public Integer ENOTRECOVERABLE()
 		{
 			return 131;
 		}
 
 		@Override
-		public final int ENOTSOCK()
+		public int ENOTSOCK()
 		{
 			return 88;
 		}
@@ -1508,55 +1508,55 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ENOTTY()
+		public int ENOTTY()
 		{
 			return 25;
 		}
 
 		@Override
-		public final Integer ENOTUNIQ()
+		public Integer ENOTUNIQ()
 		{
 			return 76;
 		}
 
 		@Override
-		public final int ENXIO()
+		public int ENXIO()
 		{
 			return 6;
 		}
 
 		@Override
-		public final int EOPNOTSUPP()
+		public int EOPNOTSUPP()
 		{
 			return 95;
 		}
 
 		@Override
-		public final int EOVERFLOW()
+		public int EOVERFLOW()
 		{
 			return 75;
 		}
 
 		@Override
-		public final Integer EOWNERDEAD()
+		public Integer EOWNERDEAD()
 		{
 			return 130;
 		}
 
 		@Override
-		public final int EPERM()
+		public int EPERM()
 		{
 			return 1;
 		}
 
 		@Override
-		public final int EPFNOSUPPORT()
+		public int EPFNOSUPPORT()
 		{
 			return 96;
 		}
 
 		@Override
-		public final int EPIPE()
+		public int EPIPE()
 		{
 			return 32;
 		}
@@ -1586,55 +1586,55 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int EPROTO()
+		public int EPROTO()
 		{
 			return 71;
 		}
 
 		@Override
-		public final int EPROTONOSUPPORT()
+		public int EPROTONOSUPPORT()
 		{
 			return 93;
 		}
 
 		@Override
-		public final int EPROTOTYPE()
+		public int EPROTOTYPE()
 		{
 			return 91;
 		}
 
 		@Override
-		public final int ERANGE()
+		public int ERANGE()
 		{
 			return 34;
 		}
 
 		@Override
-		public final Integer EREMCHG()
+		public Integer EREMCHG()
 		{
 			return 78;
 		}
 
 		@Override
-		public final int EREMOTE()
+		public int EREMOTE()
 		{
 			return 66;
 		}
 
 		@Override
-		public final Integer EREMOTEIO()
+		public Integer EREMOTEIO()
 		{
 			return 121;
 		}
 
 		@Override
-		public final Integer ERESTART()
+		public Integer ERESTART()
 		{
 			return 85;
 		}
 
 		@Override
-		public final int EROFS()
+		public int EROFS()
 		{
 			return 30;
 		}
@@ -1646,399 +1646,399 @@ public final class ErrorCodes
 		}
 
 		@Override
-		public final int ESHUTDOWN()
+		public int ESHUTDOWN()
 		{
 			return 108;
 		}
 
 		@Override
-		public final int ESOCKTNOSUPPORT()
+		public int ESOCKTNOSUPPORT()
 		{
 			return 94;
 		}
 
 		@Override
-		public final int ESPIPE()
+		public int ESPIPE()
 		{
 			return 29;
 		}
 
 		@Override
-		public final int ESRCH()
+		public int ESRCH()
 		{
 			return 3;
 		}
 
 		@Override
-		public final Integer ESRMNT()
+		public Integer ESRMNT()
 		{
 			return 69;
 		}
 
 		@Override
-		public final int ESTALE()
+		public int ESTALE()
 		{
 			return 116;
 		}
 
 		@Override
-		public final Integer ESTRPIPE()
+		public Integer ESTRPIPE()
 		{
 			return 86;
 		}
 
 		@Override
-		public final Integer ETIME()
+		public Integer ETIME()
 		{
 			return 62;
 		}
 
 		@Override
-		public final int ETIMEDOUT()
+		public int ETIMEDOUT()
 		{
 			return 110;
 		}
 
 		@Override
-		public final int ETOOMANYREFS()
+		public int ETOOMANYREFS()
 		{
 			return 109;
 		}
 
 		@Override
-		public final int ETXTBSY()
+		public int ETXTBSY()
 		{
 			return 26;
 		}
 
 		@Override
-		public final Integer EUCLEAN()
+		public Integer EUCLEAN()
 		{
 			return 117;
 		}
 
 		@Override
-		public final Integer EUNATCH()
+		public Integer EUNATCH()
 		{
 			return 49;
 		}
 
 		@Override
-		public final int EUSERS()
+		public int EUSERS()
 		{
 			return 87;
 		}
 
 		@Override
-		public final int EWOULDBLOCK()
+		public int EWOULDBLOCK()
 		{
 			return EAGAIN();
 		}
 
 		@Override
-		public final int EXDEV()
+		public int EXDEV()
 		{
 			return 18;
 		}
 
 		@Override
-		public final Integer EXFULL()
+		public Integer EXFULL()
 		{
 			return 54;
 		}
 	}
 
-	private static interface IErrorCodes
+	private interface IErrorCodes
 	{
-		public int E2BIG();
+		int E2BIG();
 
-		public int EACCES();
+		int EACCES();
 
-		public int EADDRINUSE();
+		int EADDRINUSE();
 
-		public int EADDRNOTAVAIL();
+		int EADDRNOTAVAIL();
 
-		public Integer EADV();
+		Integer EADV();
 
-		public int EAFNOSUPPORT();
+		int EAFNOSUPPORT();
 
-		public int EAGAIN();
+		int EAGAIN();
 
-		public int EALREADY();
+		int EALREADY();
 
-		public Integer EAUTH();
+		Integer EAUTH();
 
-		public Integer EBADE();
+		Integer EBADE();
 
-		public int EBADF();
+		int EBADF();
 
-		public Integer EBADFD();
+		Integer EBADFD();
 
-		public int EBADMSG();
+		int EBADMSG();
 
-		public Integer EBADR();
+		Integer EBADR();
 
-		public Integer EBADRPC();
+		Integer EBADRPC();
 
-		public Integer EBADRQC();
+		Integer EBADRQC();
 
-		public Integer EBADSLT();
+		Integer EBADSLT();
 
-		public Integer EBFONT();
+		Integer EBFONT();
 
-		public int EBUSY();
+		int EBUSY();
 
-		public int ECANCELED();
+		int ECANCELED();
 
-		public int ECHILD();
+		int ECHILD();
 
-		public Integer ECHRNG();
+		Integer ECHRNG();
 
-		public Integer ECOMM();
+		Integer ECOMM();
 
-		public int ECONNABORTED();
+		int ECONNABORTED();
 
-		public int ECONNREFUSED();
+		int ECONNREFUSED();
 
-		public int ECONNRESET();
+		int ECONNRESET();
 
-		public int EDEADLK();
+		int EDEADLK();
 
-		public Integer EDEADLOCK();
+		Integer EDEADLOCK();
 
-		public int EDESTADDRREQ();
+		int EDESTADDRREQ();
 
-		public int EDOM();
+		int EDOM();
 
-		public Integer EDOOFUS();
+		Integer EDOOFUS();
 
-		public Integer EDOTDOT();
+		Integer EDOTDOT();
 
-		public int EDQUOT();
+		int EDQUOT();
 
-		public int EEXIST();
+		int EEXIST();
 
-		public int EFAULT();
+		int EFAULT();
 
-		public int EFBIG();
+		int EFBIG();
 
-		public Integer EFTYPE();
+		Integer EFTYPE();
 
-		public int EHOSTDOWN();
+		int EHOSTDOWN();
 
-		public int EHOSTUNREACH();
+		int EHOSTUNREACH();
 
-		public int EIDRM();
+		int EIDRM();
 
-		public int EILSEQ();
+		int EILSEQ();
 
-		public int EINPROGRESS();
+		int EINPROGRESS();
 
-		public int EINTR();
+		int EINTR();
 
-		public int EINVAL();
+		int EINVAL();
 
-		public int EIO();
+		int EIO();
 
-		public int EISCONN();
+		int EISCONN();
 
-		public int EISDIR();
+		int EISDIR();
 
-		public Integer EISNAM();
+		Integer EISNAM();
 
-		public Integer EKEYEXPIRED();
+		Integer EKEYEXPIRED();
 
-		public Integer EKEYREJECTED();
+		Integer EKEYREJECTED();
 
-		public Integer EKEYREVOKED();
+		Integer EKEYREVOKED();
 
-		public Integer EL2HLT();
+		Integer EL2HLT();
 
-		public Integer EL2NSYNC();
+		Integer EL2NSYNC();
 
-		public Integer EL3HLT();
+		Integer EL3HLT();
 
-		public Integer EL3RST();
+		Integer EL3RST();
 
-		public Integer ELAST();
+		Integer ELAST();
 
-		public Integer ELIBACC();
+		Integer ELIBACC();
 
-		public Integer ELIBBAD();
+		Integer ELIBBAD();
 
-		public Integer ELIBEXEC();
+		Integer ELIBEXEC();
 
-		public Integer ELIBMAX();
+		Integer ELIBMAX();
 
-		public Integer ELIBSCN();
+		Integer ELIBSCN();
 
-		public Integer ELNRNG();
+		Integer ELNRNG();
 
-		public int ELOOP();
+		int ELOOP();
 
-		public Integer EMEDIUMTYPE();
+		Integer EMEDIUMTYPE();
 
-		public int EMFILE();
+		int EMFILE();
 
-		public int EMLINK();
+		int EMLINK();
 
-		public int EMSGSIZE();
+		int EMSGSIZE();
 
-		public int EMULTIHOP();
+		int EMULTIHOP();
 
-		public int ENAMETOOLONG();
+		int ENAMETOOLONG();
 
-		public Integer ENAVAIL();
+		Integer ENAVAIL();
 
-		public Integer ENEEDAUTH();
+		Integer ENEEDAUTH();
 
-		public int ENETDOWN();
+		int ENETDOWN();
 
-		public int ENETRESET();
+		int ENETRESET();
 
-		public int ENETUNREACH();
+		int ENETUNREACH();
 
-		public int ENFILE();
+		int ENFILE();
 
-		public Integer ENOANO();
+		Integer ENOANO();
 
-		public Integer ENOATTR();
+		Integer ENOATTR();
 
-		public int ENOBUFS();
+		int ENOBUFS();
 
-		public Integer ENOCSI();
+		Integer ENOCSI();
 
-		public Integer ENODATA();
+		Integer ENODATA();
 
-		public int ENODEV();
+		int ENODEV();
 
-		public int ENOENT();
+		int ENOENT();
 
-		public int ENOEXEC();
+		int ENOEXEC();
 
-		public Integer ENOKEY();
+		Integer ENOKEY();
 
-		public int ENOLCK();
+		int ENOLCK();
 
-		public int ENOLINK();
+		int ENOLINK();
 
-		public Integer ENOMEDIUM();
+		Integer ENOMEDIUM();
 
-		public int ENOMEM();
+		int ENOMEM();
 
-		public int ENOMSG();
+		int ENOMSG();
 
-		public Integer ENONET();
+		Integer ENONET();
 
-		public Integer ENOPKG();
+		Integer ENOPKG();
 
-		public int ENOPROTOOPT();
+		int ENOPROTOOPT();
 
-		public int ENOSPC();
+		int ENOSPC();
 
-		public Integer ENOSR();
+		Integer ENOSR();
 
-		public Integer ENOSTR();
+		Integer ENOSTR();
 
-		public int ENOSYS();
+		int ENOSYS();
 
-		public int ENOTBLK();
+		int ENOTBLK();
 
-		public Integer ENOTCAPABLE();
+		Integer ENOTCAPABLE();
 
-		public int ENOTCONN();
+		int ENOTCONN();
 
-		public int ENOTDIR();
+		int ENOTDIR();
 
-		public int ENOTEMPTY();
+		int ENOTEMPTY();
 
-		public Integer ENOTNAM();
+		Integer ENOTNAM();
 
-		public Integer ENOTRECOVERABLE();
+		Integer ENOTRECOVERABLE();
 
-		public int ENOTSOCK();
+		int ENOTSOCK();
 
-		public Integer ENOTSUP();
+		Integer ENOTSUP();
 
-		public int ENOTTY();
+		int ENOTTY();
 
-		public Integer ENOTUNIQ();
+		Integer ENOTUNIQ();
 
-		public int ENXIO();
+		int ENXIO();
 
-		public int EOPNOTSUPP();
+		int EOPNOTSUPP();
 
-		public int EOVERFLOW();
+		int EOVERFLOW();
 
-		public Integer EOWNERDEAD();
+		Integer EOWNERDEAD();
 
-		public int EPERM();
+		int EPERM();
 
-		public int EPFNOSUPPORT();
+		int EPFNOSUPPORT();
 
-		public int EPIPE();
+		int EPIPE();
 
-		public Integer EPROCLIM();
+		Integer EPROCLIM();
 
-		public Integer EPROCUNAVAIL();
+		Integer EPROCUNAVAIL();
 
-		public Integer EPROGMISMATCH();
+		Integer EPROGMISMATCH();
 
-		public Integer EPROGUNAVAIL();
+		Integer EPROGUNAVAIL();
 
-		public int EPROTO();
+		int EPROTO();
 
-		public int EPROTONOSUPPORT();
+		int EPROTONOSUPPORT();
 
-		public int EPROTOTYPE();
+		int EPROTOTYPE();
 
-		public int ERANGE();
+		int ERANGE();
 
-		public Integer EREMCHG();
+		Integer EREMCHG();
 
-		public int EREMOTE();
+		int EREMOTE();
 
-		public Integer EREMOTEIO();
+		Integer EREMOTEIO();
 
-		public Integer ERESTART();
+		Integer ERESTART();
 
-		public int EROFS();
+		int EROFS();
 
-		public Integer ERPCMISMATCH();
+		Integer ERPCMISMATCH();
 
-		public int ESHUTDOWN();
+		int ESHUTDOWN();
 
-		public int ESOCKTNOSUPPORT();
+		int ESOCKTNOSUPPORT();
 
-		public int ESPIPE();
+		int ESPIPE();
 
-		public int ESRCH();
+		int ESRCH();
 
-		public Integer ESRMNT();
+		Integer ESRMNT();
 
-		public int ESTALE();
+		int ESTALE();
 
-		public Integer ESTRPIPE();
+		Integer ESTRPIPE();
 
-		public Integer ETIME();
+		Integer ETIME();
 
-		public int ETIMEDOUT();
+		int ETIMEDOUT();
 
-		public int ETOOMANYREFS();
+		int ETOOMANYREFS();
 
-		public int ETXTBSY();
+		int ETXTBSY();
 
-		public Integer EUCLEAN();
+		Integer EUCLEAN();
 
-		public Integer EUNATCH();
+		Integer EUNATCH();
 
-		public int EUSERS();
+		int EUSERS();
 
-		public int EWOULDBLOCK();
+		int EWOULDBLOCK();
 
-		public int EXDEV();
+		int EXDEV();
 
-		public Integer EXFULL();
+		Integer EXFULL();
 	}
 
 	private static IErrorCodes platformErrorCodes = null;
@@ -2046,7 +2046,7 @@ public final class ErrorCodes
 	/**
 	 * Argument list too long
 	 */
-	public static final int E2BIG()
+	public static int E2BIG()
 	{
 		return getPlatformErrorCodes().E2BIG();
 	}
@@ -2054,7 +2054,7 @@ public final class ErrorCodes
 	/**
 	 * Permission denied
 	 */
-	public static final int EACCES()
+	public static int EACCES()
 	{
 		return getPlatformErrorCodes().EACCES();
 	}
@@ -2062,7 +2062,7 @@ public final class ErrorCodes
 	/**
 	 * Address already in use
 	 */
-	public static final int EADDRINUSE()
+	public static int EADDRINUSE()
 	{
 		return getPlatformErrorCodes().EADDRINUSE();
 	}
@@ -2070,7 +2070,7 @@ public final class ErrorCodes
 	/**
 	 * Can't assign requested address
 	 */
-	public static final int EADDRNOTAVAIL()
+	public static int EADDRNOTAVAIL()
 	{
 		return getPlatformErrorCodes().EADDRNOTAVAIL();
 	}
@@ -2080,7 +2080,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EADV()
+	public static Integer EADV()
 	{
 		return getPlatformErrorCodes().EADV();
 	}
@@ -2088,7 +2088,7 @@ public final class ErrorCodes
 	/**
 	 * Address family not supported by protocol family
 	 */
-	public static final int EAFNOSUPPORT()
+	public static int EAFNOSUPPORT()
 	{
 		return getPlatformErrorCodes().EAFNOSUPPORT();
 	}
@@ -2096,7 +2096,7 @@ public final class ErrorCodes
 	/**
 	 * Resource temporarily unavailable
 	 */
-	public static final int EAGAIN()
+	public static int EAGAIN()
 	{
 		return getPlatformErrorCodes().EAGAIN();
 	}
@@ -2104,7 +2104,7 @@ public final class ErrorCodes
 	/**
 	 * Operation already in progress
 	 */
-	public static final int EALREADY()
+	public static int EALREADY()
 	{
 		return getPlatformErrorCodes().EALREADY();
 	}
@@ -2114,7 +2114,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EAUTH()
+	public static Integer EAUTH()
 	{
 		return getPlatformErrorCodes().EAUTH();
 	}
@@ -2124,7 +2124,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EBADE()
+	public static Integer EBADE()
 	{
 		return getPlatformErrorCodes().EBADE();
 	}
@@ -2132,7 +2132,7 @@ public final class ErrorCodes
 	/**
 	 * Bad file descriptor
 	 */
-	public static final int EBADF()
+	public static int EBADF()
 	{
 		return getPlatformErrorCodes().EBADF();
 	}
@@ -2142,7 +2142,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EBADFD()
+	public static Integer EBADFD()
 	{
 		return getPlatformErrorCodes().EBADFD();
 	}
@@ -2150,7 +2150,7 @@ public final class ErrorCodes
 	/**
 	 * Bad message
 	 */
-	public static final int EBADMSG()
+	public static int EBADMSG()
 	{
 		return getPlatformErrorCodes().EBADMSG();
 	}
@@ -2160,7 +2160,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EBADR()
+	public static Integer EBADR()
 	{
 		return getPlatformErrorCodes().EBADR();
 	}
@@ -2170,7 +2170,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EBADRPC()
+	public static Integer EBADRPC()
 	{
 		return getPlatformErrorCodes().EBADRPC();
 	}
@@ -2180,7 +2180,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EBADRQC()
+	public static Integer EBADRQC()
 	{
 		return getPlatformErrorCodes().EBADRQC();
 	}
@@ -2190,7 +2190,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EBADSLT()
+	public static Integer EBADSLT()
 	{
 		return getPlatformErrorCodes().EBADSLT();
 	}
@@ -2200,7 +2200,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EBFONT()
+	public static Integer EBFONT()
 	{
 		return getPlatformErrorCodes().EBFONT();
 	}
@@ -2208,7 +2208,7 @@ public final class ErrorCodes
 	/**
 	 * Device busy
 	 */
-	public static final int EBUSY()
+	public static int EBUSY()
 	{
 		return getPlatformErrorCodes().EBUSY();
 	}
@@ -2216,7 +2216,7 @@ public final class ErrorCodes
 	/**
 	 * Operation canceled
 	 */
-	public static final int ECANCELED()
+	public static int ECANCELED()
 	{
 		return getPlatformErrorCodes().ECANCELED();
 	}
@@ -2224,7 +2224,7 @@ public final class ErrorCodes
 	/**
 	 * No child processes
 	 */
-	public static final int ECHILD()
+	public static int ECHILD()
 	{
 		return getPlatformErrorCodes().ECHILD();
 	}
@@ -2234,7 +2234,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ECHRNG()
+	public static Integer ECHRNG()
 	{
 		return getPlatformErrorCodes().ECHRNG();
 	}
@@ -2244,7 +2244,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ECOMM()
+	public static Integer ECOMM()
 	{
 		return getPlatformErrorCodes().ECOMM();
 	}
@@ -2252,7 +2252,7 @@ public final class ErrorCodes
 	/**
 	 * Software caused connection abort
 	 */
-	public static final int ECONNABORTED()
+	public static int ECONNABORTED()
 	{
 		return getPlatformErrorCodes().ECONNABORTED();
 	}
@@ -2260,7 +2260,7 @@ public final class ErrorCodes
 	/**
 	 * Connection refused
 	 */
-	public static final int ECONNREFUSED()
+	public static int ECONNREFUSED()
 	{
 		return getPlatformErrorCodes().ECONNREFUSED();
 	}
@@ -2268,7 +2268,7 @@ public final class ErrorCodes
 	/**
 	 * Connection reset by peer
 	 */
-	public static final int ECONNRESET()
+	public static int ECONNRESET()
 	{
 		return getPlatformErrorCodes().ECONNRESET();
 	}
@@ -2276,7 +2276,7 @@ public final class ErrorCodes
 	/**
 	 * Resource deadlock avoided
 	 */
-	public static final int EDEADLK()
+	public static int EDEADLK()
 	{
 		return getPlatformErrorCodes().EDEADLK();
 	}
@@ -2286,7 +2286,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EDEADLOCK()
+	public static Integer EDEADLOCK()
 	{
 		return getPlatformErrorCodes().EDEADLOCK();
 	}
@@ -2294,7 +2294,7 @@ public final class ErrorCodes
 	/**
 	 * Destination address required
 	 */
-	public static final int EDESTADDRREQ()
+	public static int EDESTADDRREQ()
 	{
 		return getPlatformErrorCodes().EDESTADDRREQ();
 	}
@@ -2302,7 +2302,7 @@ public final class ErrorCodes
 	/**
 	 * Numerical argument out of domain
 	 */
-	public static final int EDOM()
+	public static int EDOM()
 	{
 		return getPlatformErrorCodes().EDOM();
 	}
@@ -2312,7 +2312,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EDOOFUS()
+	public static Integer EDOOFUS()
 	{
 		return getPlatformErrorCodes().EDOOFUS();
 	}
@@ -2322,7 +2322,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EDOTDOT()
+	public static Integer EDOTDOT()
 	{
 		return getPlatformErrorCodes().EDOTDOT();
 	}
@@ -2330,7 +2330,7 @@ public final class ErrorCodes
 	/**
 	 * Disc quota exceeded
 	 */
-	public static final int EDQUOT()
+	public static int EDQUOT()
 	{
 		return getPlatformErrorCodes().EDQUOT();
 	}
@@ -2338,7 +2338,7 @@ public final class ErrorCodes
 	/**
 	 * File exists
 	 */
-	public static final int EEXIST()
+	public static int EEXIST()
 	{
 		return getPlatformErrorCodes().EEXIST();
 	}
@@ -2346,7 +2346,7 @@ public final class ErrorCodes
 	/**
 	 * Bad address
 	 */
-	public static final int EFAULT()
+	public static int EFAULT()
 	{
 		return getPlatformErrorCodes().EFAULT();
 	}
@@ -2354,7 +2354,7 @@ public final class ErrorCodes
 	/**
 	 * File too large
 	 */
-	public static final int EFBIG()
+	public static int EFBIG()
 	{
 		return getPlatformErrorCodes().EFBIG();
 	}
@@ -2364,7 +2364,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EFTYPE()
+	public static Integer EFTYPE()
 	{
 		return getPlatformErrorCodes().EFTYPE();
 	}
@@ -2372,7 +2372,7 @@ public final class ErrorCodes
 	/**
 	 * Host is down
 	 */
-	public static final int EHOSTDOWN()
+	public static int EHOSTDOWN()
 	{
 		return getPlatformErrorCodes().EHOSTDOWN();
 	}
@@ -2380,7 +2380,7 @@ public final class ErrorCodes
 	/**
 	 * No route to host
 	 */
-	public static final int EHOSTUNREACH()
+	public static int EHOSTUNREACH()
 	{
 		return getPlatformErrorCodes().EHOSTUNREACH();
 	}
@@ -2388,7 +2388,7 @@ public final class ErrorCodes
 	/**
 	 * Identifier removed
 	 */
-	public static final int EIDRM()
+	public static int EIDRM()
 	{
 		return getPlatformErrorCodes().EIDRM();
 	}
@@ -2396,7 +2396,7 @@ public final class ErrorCodes
 	/**
 	 * Illegal byte sequence
 	 */
-	public static final int EILSEQ()
+	public static int EILSEQ()
 	{
 		return getPlatformErrorCodes().EILSEQ();
 	}
@@ -2404,7 +2404,7 @@ public final class ErrorCodes
 	/**
 	 * Operation now in progress
 	 */
-	public static final int EINPROGRESS()
+	public static int EINPROGRESS()
 	{
 		return getPlatformErrorCodes().EINPROGRESS();
 	}
@@ -2412,7 +2412,7 @@ public final class ErrorCodes
 	/**
 	 * Interrupted system call
 	 */
-	public static final int EINTR()
+	public static int EINTR()
 	{
 		return getPlatformErrorCodes().EINTR();
 	}
@@ -2420,7 +2420,7 @@ public final class ErrorCodes
 	/**
 	 * Invalid argument
 	 */
-	public static final int EINVAL()
+	public static int EINVAL()
 	{
 		return getPlatformErrorCodes().EINVAL();
 	}
@@ -2428,7 +2428,7 @@ public final class ErrorCodes
 	/**
 	 * Input/output error
 	 */
-	public static final int EIO()
+	public static int EIO()
 	{
 		return getPlatformErrorCodes().EIO();
 	}
@@ -2436,7 +2436,7 @@ public final class ErrorCodes
 	/**
 	 * Socket is already connected
 	 */
-	public static final int EISCONN()
+	public static int EISCONN()
 	{
 		return getPlatformErrorCodes().EISCONN();
 	}
@@ -2444,7 +2444,7 @@ public final class ErrorCodes
 	/**
 	 * Is a directory
 	 */
-	public static final int EISDIR()
+	public static int EISDIR()
 	{
 		return getPlatformErrorCodes().EISDIR();
 	}
@@ -2454,7 +2454,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EISNAM()
+	public static Integer EISNAM()
 	{
 		return getPlatformErrorCodes().EISNAM();
 	}
@@ -2464,7 +2464,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EKEYEXPIRED()
+	public static Integer EKEYEXPIRED()
 	{
 		return getPlatformErrorCodes().EKEYEXPIRED();
 	}
@@ -2474,7 +2474,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EKEYREJECTED()
+	public static Integer EKEYREJECTED()
 	{
 		return getPlatformErrorCodes().EKEYREJECTED();
 	}
@@ -2484,7 +2484,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EKEYREVOKED()
+	public static Integer EKEYREVOKED()
 	{
 		return getPlatformErrorCodes().EKEYREVOKED();
 	}
@@ -2494,7 +2494,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EL2HLT()
+	public static Integer EL2HLT()
 	{
 		return getPlatformErrorCodes().EL2HLT();
 	}
@@ -2504,7 +2504,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EL2NSYNC()
+	public static Integer EL2NSYNC()
 	{
 		return getPlatformErrorCodes().EL2NSYNC();
 	}
@@ -2514,7 +2514,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EL3HLT()
+	public static Integer EL3HLT()
 	{
 		return getPlatformErrorCodes().EL3HLT();
 	}
@@ -2524,7 +2524,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EL3RST()
+	public static Integer EL3RST()
 	{
 		return getPlatformErrorCodes().EL3RST();
 	}
@@ -2534,7 +2534,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer ELAST()
+	public static Integer ELAST()
 	{
 		return getPlatformErrorCodes().ELAST();
 	}
@@ -2544,7 +2544,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ELIBACC()
+	public static Integer ELIBACC()
 	{
 		return getPlatformErrorCodes().ELIBACC();
 	}
@@ -2554,7 +2554,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ELIBBAD()
+	public static Integer ELIBBAD()
 	{
 		return getPlatformErrorCodes().ELIBBAD();
 	}
@@ -2564,7 +2564,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ELIBEXEC()
+	public static Integer ELIBEXEC()
 	{
 		return getPlatformErrorCodes().ELIBEXEC();
 	}
@@ -2574,7 +2574,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ELIBMAX()
+	public static Integer ELIBMAX()
 	{
 		return getPlatformErrorCodes().ELIBMAX();
 	}
@@ -2584,7 +2584,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ELIBSCN()
+	public static Integer ELIBSCN()
 	{
 		return getPlatformErrorCodes().ELIBSCN();
 	}
@@ -2594,7 +2594,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ELNRNG()
+	public static Integer ELNRNG()
 	{
 		return getPlatformErrorCodes().ELNRNG();
 	}
@@ -2602,7 +2602,7 @@ public final class ErrorCodes
 	/**
 	 * Too many levels of symbolic links
 	 */
-	public static final int ELOOP()
+	public static int ELOOP()
 	{
 		return getPlatformErrorCodes().ELOOP();
 	}
@@ -2612,7 +2612,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EMEDIUMTYPE()
+	public static Integer EMEDIUMTYPE()
 	{
 		return getPlatformErrorCodes().EMEDIUMTYPE();
 	}
@@ -2620,7 +2620,7 @@ public final class ErrorCodes
 	/**
 	 * Too many open files
 	 */
-	public static final int EMFILE()
+	public static int EMFILE()
 	{
 		return getPlatformErrorCodes().EMFILE();
 	}
@@ -2628,7 +2628,7 @@ public final class ErrorCodes
 	/**
 	 * Too many links
 	 */
-	public static final int EMLINK()
+	public static int EMLINK()
 	{
 		return getPlatformErrorCodes().EMLINK();
 	}
@@ -2636,7 +2636,7 @@ public final class ErrorCodes
 	/**
 	 * Message too long
 	 */
-	public static final int EMSGSIZE()
+	public static int EMSGSIZE()
 	{
 		return getPlatformErrorCodes().EMSGSIZE();
 	}
@@ -2644,7 +2644,7 @@ public final class ErrorCodes
 	/**
 	 * Multihop attempted
 	 */
-	public static final int EMULTIHOP()
+	public static int EMULTIHOP()
 	{
 		return getPlatformErrorCodes().EMULTIHOP();
 	}
@@ -2652,7 +2652,7 @@ public final class ErrorCodes
 	/**
 	 * File name too long
 	 */
-	public static final int ENAMETOOLONG()
+	public static int ENAMETOOLONG()
 	{
 		return getPlatformErrorCodes().ENAMETOOLONG();
 	}
@@ -2662,7 +2662,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENAVAIL()
+	public static Integer ENAVAIL()
 	{
 		return getPlatformErrorCodes().ENAVAIL();
 	}
@@ -2672,7 +2672,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer ENEEDAUTH()
+	public static Integer ENEEDAUTH()
 	{
 		return getPlatformErrorCodes().ENEEDAUTH();
 	}
@@ -2680,7 +2680,7 @@ public final class ErrorCodes
 	/**
 	 * Network is down
 	 */
-	public static final int ENETDOWN()
+	public static int ENETDOWN()
 	{
 		return getPlatformErrorCodes().ENETDOWN();
 	}
@@ -2688,7 +2688,7 @@ public final class ErrorCodes
 	/**
 	 * Network dropped connection on reset
 	 */
-	public static final int ENETRESET()
+	public static int ENETRESET()
 	{
 		return getPlatformErrorCodes().ENETRESET();
 	}
@@ -2696,7 +2696,7 @@ public final class ErrorCodes
 	/**
 	 * Network is unreachable
 	 */
-	public static final int ENETUNREACH()
+	public static int ENETUNREACH()
 	{
 		return getPlatformErrorCodes().ENETUNREACH();
 	}
@@ -2704,7 +2704,7 @@ public final class ErrorCodes
 	/**
 	 * Too many open files in system
 	 */
-	public static final int ENFILE()
+	public static int ENFILE()
 	{
 		return getPlatformErrorCodes().ENFILE();
 	}
@@ -2714,7 +2714,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOANO()
+	public static Integer ENOANO()
 	{
 		return getPlatformErrorCodes().ENOANO();
 	}
@@ -2724,7 +2724,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer ENOATTR()
+	public static Integer ENOATTR()
 	{
 		return getPlatformErrorCodes().ENOATTR();
 	}
@@ -2732,7 +2732,7 @@ public final class ErrorCodes
 	/**
 	 * No buffer space available
 	 */
-	public static final int ENOBUFS()
+	public static int ENOBUFS()
 	{
 		return getPlatformErrorCodes().ENOBUFS();
 	}
@@ -2742,7 +2742,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOCSI()
+	public static Integer ENOCSI()
 	{
 		return getPlatformErrorCodes().ENOCSI();
 	}
@@ -2752,7 +2752,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENODATA()
+	public static Integer ENODATA()
 	{
 		return getPlatformErrorCodes().ENODATA();
 	}
@@ -2760,7 +2760,7 @@ public final class ErrorCodes
 	/**
 	 * Operation not supported by device
 	 */
-	public static final int ENODEV()
+	public static int ENODEV()
 	{
 		return getPlatformErrorCodes().ENODEV();
 	}
@@ -2768,7 +2768,7 @@ public final class ErrorCodes
 	/**
 	 * No such file or directory
 	 */
-	public static final int ENOENT()
+	public static int ENOENT()
 	{
 		return getPlatformErrorCodes().ENOENT();
 	}
@@ -2776,7 +2776,7 @@ public final class ErrorCodes
 	/**
 	 * Exec format error
 	 */
-	public static final int ENOEXEC()
+	public static int ENOEXEC()
 	{
 		return getPlatformErrorCodes().ENOEXEC();
 	}
@@ -2786,7 +2786,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOKEY()
+	public static Integer ENOKEY()
 	{
 		return getPlatformErrorCodes().ENOKEY();
 	}
@@ -2794,7 +2794,7 @@ public final class ErrorCodes
 	/**
 	 * No locks available
 	 */
-	public static final int ENOLCK()
+	public static int ENOLCK()
 	{
 		return getPlatformErrorCodes().ENOLCK();
 	}
@@ -2802,7 +2802,7 @@ public final class ErrorCodes
 	/**
 	 * Link has been severed
 	 */
-	public static final int ENOLINK()
+	public static int ENOLINK()
 	{
 		return getPlatformErrorCodes().ENOLINK();
 	}
@@ -2812,7 +2812,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOMEDIUM()
+	public static Integer ENOMEDIUM()
 	{
 		return getPlatformErrorCodes().ENOMEDIUM();
 	}
@@ -2820,7 +2820,7 @@ public final class ErrorCodes
 	/**
 	 * Cannot allocate memory
 	 */
-	public static final int ENOMEM()
+	public static int ENOMEM()
 	{
 		return getPlatformErrorCodes().ENOMEM();
 	}
@@ -2828,7 +2828,7 @@ public final class ErrorCodes
 	/**
 	 * No message of desired type
 	 */
-	public static final int ENOMSG()
+	public static int ENOMSG()
 	{
 		return getPlatformErrorCodes().ENOMSG();
 	}
@@ -2838,7 +2838,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENONET()
+	public static Integer ENONET()
 	{
 		return getPlatformErrorCodes().ENONET();
 	}
@@ -2848,7 +2848,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOPKG()
+	public static Integer ENOPKG()
 	{
 		return getPlatformErrorCodes().ENOPKG();
 	}
@@ -2856,7 +2856,7 @@ public final class ErrorCodes
 	/**
 	 * Protocol not available
 	 */
-	public static final int ENOPROTOOPT()
+	public static int ENOPROTOOPT()
 	{
 		return getPlatformErrorCodes().ENOPROTOOPT();
 	}
@@ -2864,7 +2864,7 @@ public final class ErrorCodes
 	/**
 	 * No space left on device
 	 */
-	public static final int ENOSPC()
+	public static int ENOSPC()
 	{
 		return getPlatformErrorCodes().ENOSPC();
 	}
@@ -2874,7 +2874,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOSR()
+	public static Integer ENOSR()
 	{
 		return getPlatformErrorCodes().ENOSR();
 	}
@@ -2884,7 +2884,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOSTR()
+	public static Integer ENOSTR()
 	{
 		return getPlatformErrorCodes().ENOSTR();
 	}
@@ -2892,7 +2892,7 @@ public final class ErrorCodes
 	/**
 	 * Function not implemented
 	 */
-	public static final int ENOSYS()
+	public static int ENOSYS()
 	{
 		return getPlatformErrorCodes().ENOSYS();
 	}
@@ -2900,7 +2900,7 @@ public final class ErrorCodes
 	/**
 	 * Block device required
 	 */
-	public static final int ENOTBLK()
+	public static int ENOTBLK()
 	{
 		return getPlatformErrorCodes().ENOTBLK();
 	}
@@ -2910,7 +2910,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer ENOTCAPABLE()
+	public static Integer ENOTCAPABLE()
 	{
 		return getPlatformErrorCodes().ENOTCAPABLE();
 	}
@@ -2918,7 +2918,7 @@ public final class ErrorCodes
 	/**
 	 * Socket is not connected
 	 */
-	public static final int ENOTCONN()
+	public static int ENOTCONN()
 	{
 		return getPlatformErrorCodes().ENOTCONN();
 	}
@@ -2926,7 +2926,7 @@ public final class ErrorCodes
 	/**
 	 * Not a directory
 	 */
-	public static final int ENOTDIR()
+	public static int ENOTDIR()
 	{
 		return getPlatformErrorCodes().ENOTDIR();
 	}
@@ -2934,7 +2934,7 @@ public final class ErrorCodes
 	/**
 	 * Directory not empty
 	 */
-	public static final int ENOTEMPTY()
+	public static int ENOTEMPTY()
 	{
 		return getPlatformErrorCodes().ENOTEMPTY();
 	}
@@ -2944,7 +2944,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOTNAM()
+	public static Integer ENOTNAM()
 	{
 		return getPlatformErrorCodes().ENOTNAM();
 	}
@@ -2954,7 +2954,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOTRECOVERABLE()
+	public static Integer ENOTRECOVERABLE()
 	{
 		return getPlatformErrorCodes().ENOTRECOVERABLE();
 	}
@@ -2962,7 +2962,7 @@ public final class ErrorCodes
 	/**
 	 * Socket operation on non-socket
 	 */
-	public static final int ENOTSOCK()
+	public static int ENOTSOCK()
 	{
 		return getPlatformErrorCodes().ENOTSOCK();
 	}
@@ -2972,7 +2972,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer ENOTSUP()
+	public static Integer ENOTSUP()
 	{
 		return getPlatformErrorCodes().ENOTSUP();
 	}
@@ -2980,7 +2980,7 @@ public final class ErrorCodes
 	/**
 	 * Inappropriate ioctl for device
 	 */
-	public static final int ENOTTY()
+	public static int ENOTTY()
 	{
 		return getPlatformErrorCodes().ENOTTY();
 	}
@@ -2990,7 +2990,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ENOTUNIQ()
+	public static Integer ENOTUNIQ()
 	{
 		return getPlatformErrorCodes().ENOTUNIQ();
 	}
@@ -2998,7 +2998,7 @@ public final class ErrorCodes
 	/**
 	 * Device not configured
 	 */
-	public static final int ENXIO()
+	public static int ENXIO()
 	{
 		return getPlatformErrorCodes().ENXIO();
 	}
@@ -3006,7 +3006,7 @@ public final class ErrorCodes
 	/**
 	 * Operation not supported
 	 */
-	public static final int EOPNOTSUPP()
+	public static int EOPNOTSUPP()
 	{
 		return getPlatformErrorCodes().EOPNOTSUPP();
 	}
@@ -3014,7 +3014,7 @@ public final class ErrorCodes
 	/**
 	 * Value too large to be stored in data type
 	 */
-	public static final int EOVERFLOW()
+	public static int EOVERFLOW()
 	{
 		return getPlatformErrorCodes().EOVERFLOW();
 	}
@@ -3024,7 +3024,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EOWNERDEAD()
+	public static Integer EOWNERDEAD()
 	{
 		return getPlatformErrorCodes().EOWNERDEAD();
 	}
@@ -3032,7 +3032,7 @@ public final class ErrorCodes
 	/**
 	 * Operation not permitted
 	 */
-	public static final int EPERM()
+	public static int EPERM()
 	{
 		return getPlatformErrorCodes().EPERM();
 	}
@@ -3040,7 +3040,7 @@ public final class ErrorCodes
 	/**
 	 * Protocol family not supported
 	 */
-	public static final int EPFNOSUPPORT()
+	public static int EPFNOSUPPORT()
 	{
 		return getPlatformErrorCodes().EPFNOSUPPORT();
 	}
@@ -3048,7 +3048,7 @@ public final class ErrorCodes
 	/**
 	 * Broken pipe
 	 */
-	public static final int EPIPE()
+	public static int EPIPE()
 	{
 		return getPlatformErrorCodes().EPIPE();
 	}
@@ -3058,7 +3058,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EPROCLIM()
+	public static Integer EPROCLIM()
 	{
 		return getPlatformErrorCodes().EPROCLIM();
 	}
@@ -3068,7 +3068,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EPROCUNAVAIL()
+	public static Integer EPROCUNAVAIL()
 	{
 		return getPlatformErrorCodes().EPROCUNAVAIL();
 	}
@@ -3078,7 +3078,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EPROGMISMATCH()
+	public static Integer EPROGMISMATCH()
 	{
 		return getPlatformErrorCodes().EPROGMISMATCH();
 	}
@@ -3088,7 +3088,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer EPROGUNAVAIL()
+	public static Integer EPROGUNAVAIL()
 	{
 		return getPlatformErrorCodes().EPROGUNAVAIL();
 	}
@@ -3096,7 +3096,7 @@ public final class ErrorCodes
 	/**
 	 * Protocol error
 	 */
-	public static final int EPROTO()
+	public static int EPROTO()
 	{
 		return getPlatformErrorCodes().EPROTO();
 	}
@@ -3104,7 +3104,7 @@ public final class ErrorCodes
 	/**
 	 * Protocol not supported
 	 */
-	public static final int EPROTONOSUPPORT()
+	public static int EPROTONOSUPPORT()
 	{
 		return getPlatformErrorCodes().EPROTONOSUPPORT();
 	}
@@ -3112,7 +3112,7 @@ public final class ErrorCodes
 	/**
 	 * Protocol wrong type for socket
 	 */
-	public static final int EPROTOTYPE()
+	public static int EPROTOTYPE()
 	{
 		return getPlatformErrorCodes().EPROTOTYPE();
 	}
@@ -3120,7 +3120,7 @@ public final class ErrorCodes
 	/**
 	 * Result too large
 	 */
-	public static final int ERANGE()
+	public static int ERANGE()
 	{
 		return getPlatformErrorCodes().ERANGE();
 	}
@@ -3130,7 +3130,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EREMCHG()
+	public static Integer EREMCHG()
 	{
 		return getPlatformErrorCodes().EREMCHG();
 	}
@@ -3138,7 +3138,7 @@ public final class ErrorCodes
 	/**
 	 * Too many levels of remote in path
 	 */
-	public static final int EREMOTE()
+	public static int EREMOTE()
 	{
 		return getPlatformErrorCodes().EREMOTE();
 	}
@@ -3148,7 +3148,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EREMOTEIO()
+	public static Integer EREMOTEIO()
 	{
 		return getPlatformErrorCodes().EREMOTEIO();
 	}
@@ -3158,7 +3158,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ERESTART()
+	public static Integer ERESTART()
 	{
 		return getPlatformErrorCodes().ERESTART();
 	}
@@ -3166,7 +3166,7 @@ public final class ErrorCodes
 	/**
 	 * Read-only file system
 	 */
-	public static final int EROFS()
+	public static int EROFS()
 	{
 		return getPlatformErrorCodes().EROFS();
 	}
@@ -3176,7 +3176,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on Linux (not defined)
 	 */
-	public static final Integer ERPCMISMATCH()
+	public static Integer ERPCMISMATCH()
 	{
 		return getPlatformErrorCodes().ERPCMISMATCH();
 	}
@@ -3184,7 +3184,7 @@ public final class ErrorCodes
 	/**
 	 * Can't send after socket shutdown
 	 */
-	public static final int ESHUTDOWN()
+	public static int ESHUTDOWN()
 	{
 		return getPlatformErrorCodes().ESHUTDOWN();
 	}
@@ -3192,7 +3192,7 @@ public final class ErrorCodes
 	/**
 	 * Socket type not supported
 	 */
-	public static final int ESOCKTNOSUPPORT()
+	public static int ESOCKTNOSUPPORT()
 	{
 		return getPlatformErrorCodes().ESOCKTNOSUPPORT();
 	}
@@ -3200,7 +3200,7 @@ public final class ErrorCodes
 	/**
 	 * Illegal seek
 	 */
-	public static final int ESPIPE()
+	public static int ESPIPE()
 	{
 		return getPlatformErrorCodes().ESPIPE();
 	}
@@ -3208,7 +3208,7 @@ public final class ErrorCodes
 	/**
 	 * No such process
 	 */
-	public static final int ESRCH()
+	public static int ESRCH()
 	{
 		return getPlatformErrorCodes().ESRCH();
 	}
@@ -3218,7 +3218,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ESRMNT()
+	public static Integer ESRMNT()
 	{
 		return getPlatformErrorCodes().ESRMNT();
 	}
@@ -3226,7 +3226,7 @@ public final class ErrorCodes
 	/**
 	 * Stale NFS file handle
 	 */
-	public static final int ESTALE()
+	public static int ESTALE()
 	{
 		return getPlatformErrorCodes().ESTALE();
 	}
@@ -3236,7 +3236,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ESTRPIPE()
+	public static Integer ESTRPIPE()
 	{
 		return getPlatformErrorCodes().ESTRPIPE();
 	}
@@ -3246,7 +3246,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer ETIME()
+	public static Integer ETIME()
 	{
 		return getPlatformErrorCodes().ETIME();
 	}
@@ -3254,7 +3254,7 @@ public final class ErrorCodes
 	/**
 	 * Operation timed out
 	 */
-	public static final int ETIMEDOUT()
+	public static int ETIMEDOUT()
 	{
 		return getPlatformErrorCodes().ETIMEDOUT();
 	}
@@ -3262,7 +3262,7 @@ public final class ErrorCodes
 	/**
 	 * Too many references: can't splice
 	 */
-	public static final int ETOOMANYREFS()
+	public static int ETOOMANYREFS()
 	{
 		return getPlatformErrorCodes().ETOOMANYREFS();
 	}
@@ -3270,7 +3270,7 @@ public final class ErrorCodes
 	/**
 	 * Text file busy
 	 */
-	public static final int ETXTBSY()
+	public static int ETXTBSY()
 	{
 		return getPlatformErrorCodes().ETXTBSY();
 	}
@@ -3280,7 +3280,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EUCLEAN()
+	public static Integer EUCLEAN()
 	{
 		return getPlatformErrorCodes().EUCLEAN();
 	}
@@ -3290,7 +3290,7 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EUNATCH()
+	public static Integer EUNATCH()
 	{
 		return getPlatformErrorCodes().EUNATCH();
 	}
@@ -3298,7 +3298,7 @@ public final class ErrorCodes
 	/**
 	 * Too many users
 	 */
-	public static final int EUSERS()
+	public static int EUSERS()
 	{
 		return getPlatformErrorCodes().EUSERS();
 	}
@@ -3306,7 +3306,7 @@ public final class ErrorCodes
 	/**
 	 * Operation would block
 	 */
-	public static final int EWOULDBLOCK()
+	public static int EWOULDBLOCK()
 	{
 		return getPlatformErrorCodes().EWOULDBLOCK();
 	}
@@ -3314,7 +3314,7 @@ public final class ErrorCodes
 	/**
 	 * Cross-device link
 	 */
-	public static final int EXDEV()
+	public static int EXDEV()
 	{
 		return getPlatformErrorCodes().EXDEV();
 	}
@@ -3324,14 +3324,14 @@ public final class ErrorCodes
 	 * 
 	 * @return null on BSD (not defined)
 	 */
-	public static final Integer EXFULL()
+	public static Integer EXFULL()
 	{
 		return getPlatformErrorCodes().EXFULL();
 	}
 
-	public static final Integer firstNonNull(final Integer... errorCodes)
+	public static Integer firstNonNull(Integer... errorCodes)
 	{
-		for (final Integer i : errorCodes) {
+		for (Integer i : errorCodes) {
 			if (i != null) {
 				return i;
 			}
@@ -3339,7 +3339,7 @@ public final class ErrorCodes
 		return null;
 	}
 
-	private static final IErrorCodes getPlatformErrorCodes()
+	private static IErrorCodes getPlatformErrorCodes()
 	{
 		if (platformErrorCodes == null) {
 			switch (Platform.platform()) {

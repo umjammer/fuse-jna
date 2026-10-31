@@ -40,7 +40,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_bavail(final long f_bavail)
+		final void f_bavail(long f_bavail)
 		{
 			this.f_bavail.setValue(f_bavail);
 		}
@@ -52,7 +52,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_bfree(final long f_bfree)
+		final void f_bfree(long f_bfree)
 		{
 			this.f_bfree.setValue(f_bfree);
 		}
@@ -64,7 +64,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_blocks(final long f_blocks)
+		final void f_blocks(long f_blocks)
 		{
 			this.f_blocks.setValue(f_blocks);
 		}
@@ -76,7 +76,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_bsize(final long f_bsize)
+		final void f_bsize(long f_bsize)
 		{
 			this.f_bsize.setValue(f_bsize);
 		}
@@ -88,7 +88,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_favail(final long f_favail)
+		final void f_favail(long f_favail)
 		{
 			this.f_favail.setValue(f_favail);
 		}
@@ -100,7 +100,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_ffree(final long f_ffree)
+		final void f_ffree(long f_ffree)
 		{
 			this.f_ffree.setValue(f_ffree);
 		}
@@ -112,7 +112,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_files(final long f_files)
+		final void f_files(long f_files)
 		{
 			this.f_files.setValue(f_files);
 		}
@@ -124,7 +124,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_frsize(final long f_frsize)
+		final void f_frsize(long f_frsize)
 		{
 			this.f_frsize.setValue(f_frsize);
 		}
@@ -164,7 +164,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_bavail(final long f_bavail)
+		final void f_bavail(long f_bavail)
 		{
 			this.f_bavail.setValue(f_bavail);
 		}
@@ -176,7 +176,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_bfree(final long f_bfree)
+		final void f_bfree(long f_bfree)
 		{
 			this.f_bfree.setValue(f_bfree);
 		}
@@ -188,7 +188,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_blocks(final long f_blocks)
+		final void f_blocks(long f_blocks)
 		{
 			this.f_blocks.setValue(f_blocks);
 		}
@@ -200,7 +200,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_bsize(final long f_bsize)
+		final void f_bsize(long f_bsize)
 		{
 			this.f_bsize.setValue(f_bsize);
 		}
@@ -212,7 +212,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_favail(final long f_favail)
+		final void f_favail(long f_favail)
 		{
 			this.f_favail.setValue(f_favail);
 		}
@@ -224,7 +224,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_ffree(final long f_ffree)
+		final void f_ffree(long f_ffree)
 		{
 			this.f_ffree.setValue(f_ffree);
 		}
@@ -236,7 +236,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_files(final long f_files)
+		final void f_files(long f_files)
 		{
 			this.f_files.setValue(f_files);
 		}
@@ -248,7 +248,7 @@ public abstract class StructStatvfs extends Structure
 		}
 
 		@Override
-		final void f_frsize(final long f_frsize)
+		final void f_frsize(long f_frsize)
 		{
 			this.f_frsize.setValue(f_frsize);
 		}
@@ -265,130 +265,130 @@ public abstract class StructStatvfs extends Structure
 		private final StructStatvfs structStatvfs;
 		private final String path;
 
-		StatvfsWrapper(final String path, final StructStatvfs structStatvfs)
+		StatvfsWrapper(String path, StructStatvfs structStatvfs)
 		{
 			this.path = path;
 			this.structStatvfs = structStatvfs;
 		}
 
-		StatvfsWrapper(final StructStatvfs structStatvfs)
+		StatvfsWrapper(StructStatvfs structStatvfs)
 		{
 			this(null, structStatvfs);
 		}
 
-		public final long bavail()
+		public long bavail()
 		{
 			return structStatvfs.f_bavail();
 		}
 
-		public final StatvfsWrapper bavail(final long f_bavail)
+		public StatvfsWrapper bavail(long f_bavail)
 		{
 			structStatvfs.f_bavail(f_bavail);
 			return this;
 		}
 
-		public final long bfree()
+		public long bfree()
 		{
 			return structStatvfs.f_bfree();
 		}
 
-		public final StatvfsWrapper bfree(final long f_bfree)
+		public StatvfsWrapper bfree(long f_bfree)
 		{
 			structStatvfs.f_bfree(f_bfree);
 			return this;
 		}
 
-		public final long blocks()
+		public long blocks()
 		{
 			return structStatvfs.f_blocks();
 		}
 
-		public final StatvfsWrapper blocks(final long f_blocks)
+		public StatvfsWrapper blocks(long f_blocks)
 		{
 			structStatvfs.f_blocks(f_blocks);
 			return this;
 		}
 
-		public final long bsize()
+		public long bsize()
 		{
 			return structStatvfs.f_bsize();
 		}
 
-		public final StatvfsWrapper bsize(final long f_bsize)
+		public StatvfsWrapper bsize(long f_bsize)
 		{
 			structStatvfs.f_bsize(f_bsize);
 			return this;
 		}
 
-		public final long favail()
+		public long favail()
 		{
 			return structStatvfs.f_favail();
 		}
 
-		public final StatvfsWrapper favail(final long f_favail)
+		public StatvfsWrapper favail(long f_favail)
 		{
 			structStatvfs.f_favail(f_favail);
 			return this;
 		}
 
-		public final long ffree()
+		public long ffree()
 		{
 			return structStatvfs.f_ffree();
 		}
 
-		public final StatvfsWrapper ffree(final long f_ffree)
+		public StatvfsWrapper ffree(long f_ffree)
 		{
 			structStatvfs.f_ffree(f_ffree);
 			return this;
 		}
 
-		public final long files()
+		public long files()
 		{
 			return structStatvfs.f_files();
 		}
 
-		public final StatvfsWrapper files(final long f_files)
+		public StatvfsWrapper files(long f_files)
 		{
 			structStatvfs.f_files(f_files);
 			return this;
 		}
 
-		public final long frsize()
+		public long frsize()
 		{
 			return structStatvfs.f_frsize();
 		}
 
-		public final StatvfsWrapper frsize(final long f_frsize)
+		public StatvfsWrapper frsize(long f_frsize)
 		{
 			structStatvfs.f_frsize(f_frsize);
 			return this;
 		}
 
-		public final StatvfsWrapper set(final long blockSize, final long fragmentSize, final long freeBlocks,
-				final long availBlocks, final long totalBlocks, final long freeFiles, final long availFiles,
-				final long totalFiles)
+		public StatvfsWrapper set(long blockSize, long fragmentSize, long freeBlocks,
+                                  long availBlocks, long totalBlocks, long freeFiles, long availFiles,
+                                  long totalFiles)
 		{
 			return setSizes(blockSize, fragmentSize).setBlockInfo(freeBlocks, availBlocks, totalBlocks).setFileInfo(freeFiles,
 					availFiles, totalFiles);
 		}
 
-		public final StatvfsWrapper setBlockInfo(final long freeBlocks, final long availBlocks, final long totalBlocks)
+		public StatvfsWrapper setBlockInfo(long freeBlocks, long availBlocks, long totalBlocks)
 		{
 			return bfree(freeBlocks).bavail(availBlocks).blocks(totalBlocks);
 		}
 
-		public final StatvfsWrapper setFileInfo(final long freeFiles, final long availFiles, final long totalFiles)
+		public StatvfsWrapper setFileInfo(long freeFiles, long availFiles, long totalFiles)
 		{
 			return ffree(freeFiles).favail(availFiles).files(totalFiles);
 		}
 
-		public final StatvfsWrapper setSizes(final long blockSize, final long fragmentSize)
+		public StatvfsWrapper setSizes(long blockSize, long fragmentSize)
 		{
 			return bsize(blockSize).frsize(fragmentSize);
 		}
 
 		@Override
-		public final String toString()
+		public String toString()
 		{
 			if (path != null) {
 				return path + "\n" + structStatvfs;
@@ -396,7 +396,7 @@ public abstract class StructStatvfs extends Structure
 			return structStatvfs.toString();
 		}
 
-		final void write()
+		void write()
 		{
 			structStatvfs.write();
 		}

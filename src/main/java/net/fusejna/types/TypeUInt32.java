@@ -12,7 +12,7 @@ public class TypeUInt32 extends IntegerType
 		super(size);
 	}
 
-	public TypeUInt32(final long value)
+	public TypeUInt32(long value)
 	{
 		super(size, value);
 	}

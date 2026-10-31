@@ -36,24 +36,24 @@ public class StructTimespec extends Structure
 		return tv_sec.longValue();
 	}
 
-	public final void set(final double time)
+	public final void set(double time)
 	{
 		set((long) time, (long) (time * 1000000000d));
 	}
 
-	public final void set(final long sec, final long nsec)
+	public final void set(long sec, long nsec)
 	{
 		tv_sec.setValue(sec);
 		tv_nsec.setValue(nsec);
 		write();
 	}
 
-	public final void setMillis(final long millis)
+	public final void setMillis(long millis)
 	{
 		set(millis / 1000L, (millis % 1000L) * 1000000L);
 	}
 
-	public final void setSeconds(final long seconds)
+	public final void setSeconds(long seconds)
 	{
 		set(seconds);
 	}

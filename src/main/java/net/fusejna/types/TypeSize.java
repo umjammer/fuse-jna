@@ -34,12 +34,12 @@ public class TypeSize extends IntegerType
 		super(size);
 	}
 
-	public TypeSize(final long value)
+	public TypeSize(long value)
 	{
 		super(size, value);
 	}
 
-	public TypeSize(final Structure struct)
+	public TypeSize(Structure struct)
 	{
 		this(struct.size());
 	}

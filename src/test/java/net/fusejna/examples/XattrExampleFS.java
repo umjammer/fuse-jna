@@ -12,7 +12,7 @@ import net.fusejna.XattrListFiller;
 
 public final class XattrExampleFS extends HelloFS
 {
-	public static void main(final String... args) throws FuseException
+	public static void main(String... args) throws FuseException
 	{
 		if (args.length != 1) {
 			System.err.println("Usage: XattrExampleFS <mountpoint>");
@@ -24,7 +24,7 @@ public final class XattrExampleFS extends HelloFS
 	private final Map<String, byte[]> helloTxtAttrs = new HashMap<>();
 
 	@Override
-	public int getxattr(final String path, final String xattr, final XattrFiller filler, final long size, final long position)
+	public int getxattr(String path, String xattr, XattrFiller filler, long size, long position)
 	{
 		if (!path.equals(filename)) {
 			return -ErrorCodes.firstNonNull(ErrorCodes.ENOATTR(), ErrorCodes.ENOATTR(), ErrorCodes.ENODATA());
@@ -34,10 +34,10 @@ public final class XattrExampleFS extends HelloFS
 		}
 		filler.set(helloTxtAttrs.get(xattr));
 		return 0;
-	};
+	}
 
-	@Override
-	public int listxattr(final String path, final XattrListFiller filler)
+    @Override
+	public int listxattr(String path, XattrListFiller filler)
 	{
 		if (!path.equals(filename)) {
 			return -ErrorCodes.ENOTSUP();
@@ -47,7 +47,7 @@ public final class XattrExampleFS extends HelloFS
 	}
 
 	@Override
-	public int removexattr(final String path, final String xattr)
+	public int removexattr(String path, String xattr)
 	{
 		if (!path.equals(filename)) {
 			return -ErrorCodes.ENOTSUP();
@@ -60,8 +60,8 @@ public final class XattrExampleFS extends HelloFS
 	}
 
 	@Override
-	public int setxattr(final String path, final String xattr, final ByteBuffer buf, final long size, final int flags,
-			final int position)
+	public int setxattr(String path, String xattr, ByteBuffer buf, long size, int flags,
+                        int position)
 	{
 		if (!path.equals(filename)) {
 			return -ErrorCodes.ENOTSUP();

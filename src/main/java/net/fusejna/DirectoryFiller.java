@@ -12,7 +12,7 @@ public interface DirectoryFiller
 	 *            A list of filenames without directory.
 	 * @return true if the operation succeeds, false if a problem happens when passing any of the files to FUSE.
 	 */
-	public boolean add(Iterable<String> files);
+    boolean add(Iterable<String> files);
 
 	/**
 	 * Pass the given files to the FUSE interfaces.
@@ -21,5 +21,5 @@ public interface DirectoryFiller
 	 *            A vararg-array of filenames without directory.
 	 * @return true if the operation succeeds, false if a problem happens when passing any of the files to FUSE.
 	 */
-	public boolean add(String... files);
+    boolean add(String... files);
 }

@@ -10,7 +10,7 @@ import com.sun.jna.Native;
 
 public final class Platform
 {
-	public static enum PlatformEnum
+	public enum PlatformEnum
 	{
 		LINUX_X86_64, LINUX_I686, LINUX_PPC, MAC, MAC_MACFUSE, FREEBSD, LINUX_ARM
 	}
@@ -18,9 +18,9 @@ public final class Platform
 	private static final String[] osxFuseLibraries = { "fuse4x", "osxfuse", "macfuse", "fuse" };
 	private static PlatformEnum platform = null;
 	private static LibFuse libFuse = null;
-	private static Lock initLock = new ReentrantLock();
+	private static final Lock initLock = new ReentrantLock();
 
-	static final LibFuse fuse()
+	static LibFuse fuse()
 	{
 		if (libFuse == null) {
 			init();
@@ -28,7 +28,7 @@ public final class Platform
 		return libFuse;
 	}
 
-	private static final void init()
+	private static void init()
 	{
 		if (libFuse != null) {
 			return;
@@ -39,34 +39,34 @@ public final class Platform
 			switch (com.sun.jna.Platform.getOSType()) {
 				case com.sun.jna.Platform.FREEBSD:
 					platform = PlatformEnum.FREEBSD;
-					libFuse = (LibFuse) Native.loadLibrary("fuse", LibFuse.class);
+					libFuse = Native.loadLibrary("fuse", LibFuse.class);
 					break;
 				case com.sun.jna.Platform.MAC:
 					// First, need to load iconv
-					final LibDl dl = (LibDl) Native.loadLibrary("iconv", LibDl.class);
+					LibDl dl = Native.loadLibrary("iconv", LibDl.class);
 					dl.dlopen("iconv", LibDl.RTLD_LAZY | LibDl.RTLD_GLOBAL);
 					libFuse = null;
 					LibFuseProbe probe;
-					for (final String library : osxFuseLibraries) {
+					for (String library : osxFuseLibraries) {
 						try {
-							probe = (LibMacFuseProbe) Native.loadLibrary(library, LibMacFuseProbe.class);
+							probe = Native.loadLibrary(library, LibMacFuseProbe.class);
 							((LibMacFuseProbe) probe).macfuse_version();
 							// MacFUSE-compatible fuse library
 							platform = PlatformEnum.MAC_MACFUSE;
-							libFuse = (LibFuse) Native.loadLibrary(library, LibFuse.class);
+							libFuse = Native.loadLibrary(library, LibFuse.class);
 							break;
 						}
-						catch (final Throwable e) {
+						catch (Throwable e) {
 							// Carry on
 						}
 						try {
-							probe = (LibFuseProbe) Native.loadLibrary(library, LibFuseProbe.class);
+							probe = Native.loadLibrary(library, LibFuseProbe.class);
 							// Regular FUSE-compatible fuse library
 							platform = PlatformEnum.MAC;
-							libFuse = (LibFuse) Native.loadLibrary(library, LibFuse.class);
+							libFuse = Native.loadLibrary(library, LibFuse.class);
 							break;
 						}
-						catch (final Throwable e) {
+						catch (Throwable e) {
 							// Carry on
 						}
 					}
@@ -74,7 +74,7 @@ public final class Platform
 						// Everything failed. Do a last-ditch attempt.
 						// Worst-case scenario, this causes an exception
 						// which will be more meaningful to the user than a NullPointerException on libFuse.
-						libFuse = (LibFuse) Native.loadLibrary("fuse", LibFuse.class);
+						libFuse = Native.loadLibrary("fuse", LibFuse.class);
 					}
 					break;
 				default:
@@ -87,14 +87,14 @@ public final class Platform
 					else {
 						platform = PlatformEnum.LINUX_PPC;
 					}
-					libFuse = (LibFuse) Native.loadLibrary("fuse", LibFuse.class);
+					libFuse = Native.loadLibrary("fuse", LibFuse.class);
 					break;
 			}
 		}
 		initLock.unlock();
 	}
 
-	public static final PlatformEnum platform()
+	public static PlatformEnum platform()
 	{
 		if (platform == null) {
 			init();
@@ -102,7 +102,7 @@ public final class Platform
 		return platform;
 	}
 
-	public static final int size(@SuppressWarnings("rawtypes") final Class cls)
+	public static int size(@SuppressWarnings("rawtypes") Class cls)
 	{
 		return Native.getNativeSize(cls);
 	}

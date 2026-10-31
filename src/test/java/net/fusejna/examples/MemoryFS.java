@@ -1,7 +1,7 @@
 package net.fusejna.examples;
 
-import java.io.UnsupportedEncodingException;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,23 +20,23 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	{
 		private final List<MemoryPath> contents = new ArrayList<>();
 
-		private MemoryDirectory(final String name)
+		private MemoryDirectory(String name)
 		{
 			super(name);
 		}
 
-		private MemoryDirectory(final String name, final MemoryDirectory parent)
+		private MemoryDirectory(String name, MemoryDirectory parent)
 		{
 			super(name, parent);
 		}
 
-		public synchronized void add(final MemoryPath p)
+		public synchronized void add(MemoryPath p)
 		{
 			contents.add(p);
 			p.parent = this;
 		}
 
-		private synchronized void deleteChild(final MemoryPath child)
+		private synchronized void deleteChild(MemoryPath child)
 		{
 			contents.remove(child);
 		}
@@ -52,16 +52,16 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 			}
 			synchronized (this) {
 				if (!path.contains("/")) {
-					for (final MemoryPath p : contents) {
+					for (MemoryPath p : contents) {
 						if (p.name.equals(path)) {
 							return p;
 						}
 					}
 					return null;
 				}
-				final String nextName = path.substring(0, path.indexOf("/"));
-				final String rest = path.substring(path.indexOf("/"));
-				for (final MemoryPath p : contents) {
+				String nextName = path.substring(0, path.indexOf("/"));
+				String rest = path.substring(path.indexOf("/"));
+				for (MemoryPath p : contents) {
 					if (p.name.equals(nextName)) {
 						return p.find(rest);
 					}
@@ -71,24 +71,24 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 		}
 
 		@Override
-		protected void getattr(final StatWrapper stat)
+		protected void getattr(StatWrapper stat)
 		{
 			stat.setMode(NodeType.DIRECTORY);
 		}
 
-		private synchronized void mkdir(final String lastComponent)
+		private synchronized void mkdir(String lastComponent)
 		{
 			contents.add(new MemoryDirectory(lastComponent, this));
 		}
 
-		public synchronized void mkfile(final String lastComponent)
+		public synchronized void mkfile(String lastComponent)
 		{
 			contents.add(new MemoryFile(lastComponent, this));
 		}
 
-		public synchronized void read(final DirectoryFiller filler)
+		public synchronized void read(DirectoryFiller filler)
 		{
-			for (final MemoryPath p : contents) {
+			for (MemoryPath p : contents) {
 				filler.add(p.name);
 			}
 		}
@@ -98,38 +98,33 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	{
 		private ByteBuffer contents = ByteBuffer.allocate(0);
 
-		private MemoryFile(final String name)
+		private MemoryFile(String name)
 		{
 			super(name);
 		}
 
-		private MemoryFile(final String name, final MemoryDirectory parent)
+		private MemoryFile(String name, MemoryDirectory parent)
 		{
 			super(name, parent);
 		}
 
-		public MemoryFile(final String name, final String text)
+		public MemoryFile(String name, String text)
 		{
 			super(name);
-			try {
-				final byte[] contentBytes = text.getBytes("UTF-8");
-				contents = ByteBuffer.wrap(contentBytes);
-			}
-			catch (final UnsupportedEncodingException e) {
-				// Not going to happen
-			}
-		}
+            final byte[] contentBytes = text.getBytes(StandardCharsets.UTF_8);
+            contents = ByteBuffer.wrap(contentBytes);
+        }
 
 		@Override
-		protected void getattr(final StatWrapper stat)
+		protected void getattr(StatWrapper stat)
 		{
 			stat.setMode(NodeType.FILE).size(contents.capacity());
 		}
 
-		private int read(final ByteBuffer buffer, final long size, final long offset)
+		private int read(ByteBuffer buffer, long size, long offset)
 		{
-			final int bytesToRead = (int) Math.min(contents.capacity() - offset, size);
-			final byte[] bytesRead = new byte[bytesToRead];
+			int bytesToRead = (int) Math.min(contents.capacity() - offset, size);
+			byte[] bytesRead = new byte[bytesToRead];
 			synchronized (this) {
 				contents.position((int) offset);
 				contents.get(bytesRead, 0, bytesToRead);
@@ -139,26 +134,26 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 			return bytesToRead;
 		}
 
-		private synchronized void truncate(final long size)
+		private synchronized void truncate(long size)
 		{
 			if (size < contents.capacity()) {
 				// Need to create a new, smaller buffer
-				final ByteBuffer newContents = ByteBuffer.allocate((int) size);
-				final byte[] bytesRead = new byte[(int) size];
+				ByteBuffer newContents = ByteBuffer.allocate((int) size);
+				byte[] bytesRead = new byte[(int) size];
 				contents.get(bytesRead);
 				newContents.put(bytesRead);
 				contents = newContents;
 			}
 		}
 
-		private int write(final ByteBuffer buffer, final long bufSize, final long writeOffset)
+		private int write(ByteBuffer buffer, long bufSize, long writeOffset)
 		{
-			final int maxWriteIndex = (int) (writeOffset + bufSize);
-			final byte[] bytesToWrite = new byte[(int) bufSize];
+			int maxWriteIndex = (int) (writeOffset + bufSize);
+			byte[] bytesToWrite = new byte[(int) bufSize];
 			synchronized (this) {
 				if (maxWriteIndex > contents.capacity()) {
 					// Need to create a new, larger buffer
-					final ByteBuffer newContents = ByteBuffer.allocate(maxWriteIndex);
+					ByteBuffer newContents = ByteBuffer.allocate(maxWriteIndex);
 					newContents.put(contents);
 					contents = newContents;
 				}
@@ -176,12 +171,12 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 		private String name;
 		private MemoryDirectory parent;
 
-		private MemoryPath(final String name)
+		private MemoryPath(String name)
 		{
 			this(name, null);
 		}
 
-		private MemoryPath(final String name, final MemoryDirectory parent)
+		private MemoryPath(String name, MemoryDirectory parent)
 		{
 			this.name = name;
 			this.parent = parent;
@@ -217,7 +212,7 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 		}
 	}
 
-	public static void main(final String... args) throws FuseException
+	public static void main(String... args) throws FuseException
 	{
 		if (args.length != 1) {
 			System.err.println("Usage: MemoryFS <mountpoint>");
@@ -233,28 +228,28 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 		// Sprinkle some files around
 		rootDirectory.add(new MemoryFile("Sample file.txt", "Hello there, feel free to look around.\n"));
 		rootDirectory.add(new MemoryDirectory("Sample directory"));
-		final MemoryDirectory dirWithFiles = new MemoryDirectory("Directory with files");
+		MemoryDirectory dirWithFiles = new MemoryDirectory("Directory with files");
 		rootDirectory.add(dirWithFiles);
 		dirWithFiles.add(new MemoryFile("hello.txt", "This is some sample text.\n"));
 		dirWithFiles.add(new MemoryFile("hello again.txt", "This another file with text in it! Oh my!\n"));
-		final MemoryDirectory nestedDirectory = new MemoryDirectory("Sample nested directory");
+		MemoryDirectory nestedDirectory = new MemoryDirectory("Sample nested directory");
 		dirWithFiles.add(nestedDirectory);
 		nestedDirectory.add(new MemoryFile("So deep.txt", "Man, I'm like, so deep in this here file structure.\n"));
 	}
 
 	@Override
-	public int access(final String path, final int access)
+	public int access(String path, int access)
 	{
 		return 0;
 	}
 
 	@Override
-	public int create(final String path, final ModeWrapper mode, final FileInfoWrapper info)
+	public int create(String path, ModeWrapper mode, FileInfoWrapper info)
 	{
 		if (getPath(path) != null) {
 			return -ErrorCodes.EEXIST();
 		}
-		final MemoryPath parent = getParentPath(path);
+		MemoryPath parent = getParentPath(path);
 		if (parent instanceof MemoryDirectory) {
 			((MemoryDirectory) parent).mkfile(getLastComponent(path));
 			return 0;
@@ -263,9 +258,9 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int getattr(final String path, final StatWrapper stat)
+	public int getattr(String path, StatWrapper stat)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p != null) {
 			p.getattr(stat);
 			return 0;
@@ -273,9 +268,9 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 		return -ErrorCodes.ENOENT();
 	}
 
-	private String getLastComponent(String path)
+	private static String getLastComponent(String path)
 	{
-		while (path.substring(path.length() - 1).equals("/")) {
+		while (path.endsWith("/")) {
 			path = path.substring(0, path.length() - 1);
 		}
 		if (path.isEmpty()) {
@@ -284,23 +279,23 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 		return path.substring(path.lastIndexOf("/") + 1);
 	}
 
-	private MemoryPath getParentPath(final String path)
+	private MemoryPath getParentPath(String path)
 	{
 		return rootDirectory.find(path.substring(0, path.lastIndexOf("/")));
 	}
 
-	private MemoryPath getPath(final String path)
+	private MemoryPath getPath(String path)
 	{
 		return rootDirectory.find(path);
 	}
 
 	@Override
-	public int mkdir(final String path, final ModeWrapper mode)
+	public int mkdir(String path, ModeWrapper mode)
 	{
 		if (getPath(path) != null) {
 			return -ErrorCodes.EEXIST();
 		}
-		final MemoryPath parent = getParentPath(path);
+		MemoryPath parent = getParentPath(path);
 		if (parent instanceof MemoryDirectory) {
 			((MemoryDirectory) parent).mkdir(getLastComponent(path));
 			return 0;
@@ -309,15 +304,15 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int open(final String path, final FileInfoWrapper info)
+	public int open(String path, FileInfoWrapper info)
 	{
 		return 0;
 	}
 
 	@Override
-	public int read(final String path, final ByteBuffer buffer, final long size, final long offset, final FileInfoWrapper info)
+	public int read(String path, ByteBuffer buffer, long size, long offset, FileInfoWrapper info)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}
@@ -328,9 +323,9 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int readdir(final String path, final DirectoryFiller filler)
+	public int readdir(String path, DirectoryFiller filler)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}
@@ -342,13 +337,13 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int rename(final String path, final String newName)
+	public int rename(String path, String newName)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}
-		final MemoryPath newParent = getParentPath(newName);
+		MemoryPath newParent = getParentPath(newName);
 		if (newParent == null) {
 			return -ErrorCodes.ENOENT();
 		}
@@ -362,9 +357,9 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int rmdir(final String path)
+	public int rmdir(String path)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}
@@ -376,9 +371,9 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int truncate(final String path, final long offset)
+	public int truncate(String path, long offset)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}
@@ -390,9 +385,9 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int unlink(final String path)
+	public int unlink(String path)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}
@@ -401,10 +396,10 @@ public class MemoryFS extends FuseFilesystemAdapterAssumeImplemented
 	}
 
 	@Override
-	public int write(final String path, final ByteBuffer buf, final long bufSize, final long writeOffset,
-			final FileInfoWrapper wrapper)
+	public int write(String path, ByteBuffer buf, long bufSize, long writeOffset,
+                     FileInfoWrapper wrapper)
 	{
-		final MemoryPath p = getPath(path);
+		MemoryPath p = getPath(path);
 		if (p == null) {
 			return -ErrorCodes.ENOENT();
 		}

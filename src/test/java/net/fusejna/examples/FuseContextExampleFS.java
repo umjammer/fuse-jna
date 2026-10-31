@@ -10,8 +10,8 @@ public final class FuseContextExampleFS
 	private static class FuseContextFS extends HelloFS
 	{
 		@Override
-		public int read(final String path, final ByteBuffer buffer, final long size, final long offset,
-				final FileInfoWrapper info)
+		public int read(String path, ByteBuffer buffer, long size, long offset,
+                        FileInfoWrapper info)
 		{
 			System.out.println(path + " is being read by pid=" + getFuseContextPid() + " uid=" + getFuseContextUid() + " gid="
 					+ getFuseContextGid());
@@ -19,7 +19,7 @@ public final class FuseContextExampleFS
 		}
 	}
 
-	public static void main(final String[] args) throws FuseException
+	public static void main(String[] args) throws FuseException
 	{
 		if (args.length != 1) {
 			System.err.println("Usage: FuseContextExampleFS <mountpoint>");

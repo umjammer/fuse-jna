@@ -12,18 +12,18 @@ public final class XattrListFiller
 	private long currentSize = 0;
 	private final Set<String> addedXattrs = new HashSet<>();
 
-	XattrListFiller(final ByteBuffer buffer, final long size)
+	XattrListFiller(ByteBuffer buffer, long size)
 	{
 		this.buffer = buffer;
 		maxSize = size;
 	}
 
-	public final boolean add(final Iterable<String> xattrs)
+	public boolean add(Iterable<String> xattrs)
 	{
 		byte[] bytes;
 		int size;
 		boolean hasNullByte;
-		for (final String xattr : xattrs) {
+		for (String xattr : xattrs) {
 			if (addedXattrs.contains(xattr)) {
 				continue;
 			}
@@ -48,12 +48,12 @@ public final class XattrListFiller
 		return true;
 	}
 
-	public final boolean add(final String... xattrs)
+	public boolean add(String... xattrs)
 	{
 		return add(Arrays.asList(xattrs));
 	}
 
-	public final long requiredSize()
+	public long requiredSize()
 	{
 		return currentSize;
 	}
@@ -61,9 +61,9 @@ public final class XattrListFiller
 	@Override
 	public String toString()
 	{
-		final StringBuilder output = new StringBuilder();
+		StringBuilder output = new StringBuilder();
 		int count = 0;
-		for (final String xattr : addedXattrs) {
+		for (String xattr : addedXattrs) {
 			output.append(xattr);
 			if (count < addedXattrs.size() - 1) {
 				output.append(", ");

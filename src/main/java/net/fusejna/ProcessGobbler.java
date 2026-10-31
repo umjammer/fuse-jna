@@ -16,13 +16,13 @@ final class ProcessGobbler
 		private String contents = null;
 		private boolean failed = false;
 
-		Gobbler(final InputStream stream)
+		Gobbler(InputStream stream)
 		{
 			this.stream = stream;
 			start();
 		}
 
-		private final String getContents()
+		private String getContents()
 		{
 			if (failed) {
 				return null;
@@ -31,17 +31,17 @@ final class ProcessGobbler
 		}
 
 		@Override
-		public final void run()
+		public void run()
 		{
-			final BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
-			final StringBuilder contents = new StringBuilder();
+			BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
+			StringBuilder contents = new StringBuilder();
 			String line;
 			try {
 				while ((line = reader.readLine()) != null) {
 					contents.append(line);
 				}
 			}
-			catch (final IOException e) {
+			catch (IOException e) {
 				failed = true;
 				return;
 			}
@@ -54,7 +54,7 @@ final class ProcessGobbler
 	private final Gobbler stderr;
 	private Integer returnCode = null;
 
-	ProcessGobbler(final String... args) throws IOException
+	ProcessGobbler(String... args) throws IOException
 	{
 		process = new ProcessBuilder(args).start();
 		stdout = new Gobbler(process.getInputStream());
@@ -66,7 +66,7 @@ final class ProcessGobbler
 		try {
 			returnCode = process.waitFor();
 		}
-		catch (final InterruptedException e) {
+		catch (InterruptedException e) {
 			// Too bad
 		}
 		return returnCode;
@@ -77,7 +77,7 @@ final class ProcessGobbler
 		try {
 			stderr.join();
 		}
-		catch (final InterruptedException e) {
+		catch (InterruptedException e) {
 			return null;
 		}
 		return stderr.getContents();
@@ -88,7 +88,7 @@ final class ProcessGobbler
 		try {
 			stdout.join();
 		}
-		catch (final InterruptedException e) {
+		catch (InterruptedException e) {
 			return null;
 		}
 		return stdout.getContents();

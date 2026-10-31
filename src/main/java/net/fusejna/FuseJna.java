@@ -21,8 +21,8 @@ public final class FuseJna
 		private final LibFuse fuse;
 		private final File mountPoint;
 
-		private MountThread(final String filesystemName, final LibFuse fuse, final String[] args, final File mountPoint,
-				final StructFuseOperations operations)
+		private MountThread(String filesystemName, LibFuse fuse, String[] args, File mountPoint,
+                            StructFuseOperations operations)
 		{
 			super(filesystemName + "-fuse");
 			this.fuse = fuse;
@@ -32,13 +32,13 @@ public final class FuseJna
 			start();
 		}
 
-		private final Integer getResult()
+		private Integer getResult()
 		{
 			return result;
 		}
 
 		@Override
-		public final void run()
+		public void run()
 		{
 			result = fuse.fuse_main_real(args.length, args, operations, new TypeSize(operations), null);
 			unregisterFilesystemName(mountPoint);
@@ -47,8 +47,8 @@ public final class FuseJna
 
 	private static LibFuse libFuse = null;
 	private static long initTime;
-	private static Lock initLock = new ReentrantLock();
-	private static Lock filesystemNameLock = new ReentrantLock();
+	private static final Lock initLock = new ReentrantLock();
+	private static final Lock filesystemNameLock = new ReentrantLock();
 	private static final Random defaultFilesystemRandom = new Random();
 	private static final Map<File, String> filesystemNames = new HashMap<>();
 	private static final long errorSleepDuration = 750;
@@ -57,20 +57,20 @@ public final class FuseJna
 	private static int currentUid = 0;
 	private static int currentGid = 0;
 
-	static void destroyed(final FuseFilesystem fuseFilesystem)
+	static void destroyed(FuseFilesystem fuseFilesystem)
 	{
 		if (handleShutdownHooks()) {
 			try {
 				Runtime.getRuntime().removeShutdownHook(fuseFilesystem.getUnmountHook());
 			}
-			catch (final IllegalStateException e) {
+			catch (IllegalStateException e) {
 				// Already shutting down; this is fine and expected, ignore the exception.
 			}
 		}
 		unregisterFilesystemName(fuseFilesystem.getMountPoint());
 	}
 
-	private static final String getFilesystemName(final File mountPoint, final String fuseName)
+	private static String getFilesystemName(File mountPoint, String fuseName)
 	{
 		filesystemNameLock.lock();
 		if (filesystemNames.put(mountPoint, fuseName) == null) {
@@ -91,7 +91,7 @@ public final class FuseJna
 		return init().fuse_get_context();
 	}
 
-	static final int getGid()
+	static int getGid()
 	{
 		return currentGid;
 	}
@@ -102,14 +102,14 @@ public final class FuseJna
 		return initTime;
 	}
 
-	static final int getUid()
+	static int getUid()
 	{
 		return currentUid;
 	}
 
-	private static final boolean handleShutdownHooks()
+	private static boolean handleShutdownHooks()
 	{
-		final SecurityManager security = System.getSecurityManager();
+		SecurityManager security = System.getSecurityManager();
 		if (security == null) {
 			return true;
 		}
@@ -117,12 +117,12 @@ public final class FuseJna
 			security.checkPermission(new RuntimePermission("shutdownHooks"));
 			return true;
 		}
-		catch (final SecurityException e) {
+		catch (SecurityException e) {
 			return false;
 		}
 	}
 
-	static final LibFuse init() throws UnsatisfiedLinkError
+	static LibFuse init() throws UnsatisfiedLinkError
 	{
 		if (libFuse != null) {
 			// No need to lock if everything is fine already
@@ -137,20 +137,20 @@ public final class FuseJna
 			currentUid = Integer.parseInt(new ProcessGobbler("id", "-u").getStdout());
 			currentGid = Integer.parseInt(new ProcessGobbler("id", "-g").getStdout());
 		}
-		catch (final Exception e) {
+		catch (Exception e) {
 			// Oh well, keep default values
 		}
 		initLock.unlock();
 		return libFuse;
 	}
 
-	static final void mount(FuseFilesystem filesystem, File mountPoint, final boolean blocking) throws FuseException
+	static void mount(FuseFilesystem filesystem, File mountPoint, boolean blocking) throws FuseException
 	{
 		mountPoint = mountPoint.getAbsoluteFile();
 		try {
 			mountPoint = mountPoint.getCanonicalFile();
 		}
-		catch (final IOException e) {
+		catch (IOException e) {
 			throw new NotADirectoryMountpointException(mountPoint);
 		}
 		if (!mountPoint.isDirectory()) {
@@ -163,21 +163,21 @@ public final class FuseJna
 				successful = mountPoint.setWritable(true) && successful;
 				successful = mountPoint.setExecutable(true) && successful;
 			}
-			catch (final Exception e) {
+			catch (Exception e) {
 				throw new InvalidPermissionsMountpointException(mountPoint);
 			}
 			if (!successful) {
 				throw new InvalidPermissionsMountpointException(mountPoint);
 			}
 		}
-		final Logger logger = filesystem.getLogger();
+		Logger logger = filesystem.getLogger();
 		if (logger != null) {
 			filesystem = new LoggedFuseFilesystem(filesystem, logger);
 		}
 		filesystem.setFinalMountPoint(mountPoint);
-		final String filesystemName = getFilesystemName(mountPoint, filesystem.getFuseName());
-		final String[] options = filesystem.getOptions();
-		final String[] argv;
+		String filesystemName = getFilesystemName(mountPoint, filesystem.getFuseName());
+		String[] options = filesystem.getOptions();
+		String[] argv;
 		if (options == null) {
 			argv = new String[3];
 		}
@@ -190,9 +190,9 @@ public final class FuseJna
 		argv[0] = filesystemName;
 		argv[1] = "-f";
 		argv[argv.length - 1] = mountPoint.getAbsolutePath();
-		final LibFuse fuse = init();
-		final StructFuseOperations operations = new StructFuseOperations(filesystem);
-		final Integer result;
+		LibFuse fuse = init();
+		StructFuseOperations operations = new StructFuseOperations(filesystem);
+		Integer result;
 		if (handleShutdownHooks()) {
 			Runtime.getRuntime().addShutdownHook(filesystem.getUnmountHook());
 		}
@@ -201,11 +201,11 @@ public final class FuseJna
 			unregisterFilesystemName(mountPoint);
 		}
 		else {
-			final MountThread mountThread = new MountThread(filesystemName, fuse, argv, mountPoint, operations);
+			MountThread mountThread = new MountThread(filesystemName, fuse, argv, mountPoint, operations);
 			try {
 				Thread.sleep(errorSleepDuration);
 			}
-			catch (final InterruptedException e) {
+			catch (InterruptedException e) {
 				// Carry on
 			}
 			result = mountThread.getResult();
@@ -215,12 +215,12 @@ public final class FuseJna
 		}
 	}
 
-	public static final void setFusermount(final String fusermount)
+	public static void setFusermount(String fusermount)
 	{
 		FuseJna.fusermount = fusermount;
 	}
 
-	public static final void setUmount(final String umount)
+	public static void setUmount(String umount)
 	{
 		FuseJna.umount = umount;
 	}
@@ -238,28 +238,28 @@ public final class FuseJna
 	 * @throws IOException
 	 *             thrown if an error occurs while starting the external process.
 	 */
-	public static int unmount(final File mountPoint) throws IOException
+	public static int unmount(File mountPoint) throws IOException
 	{
 		ProcessGobbler process;
 		try {
 			process = new ProcessGobbler(FuseJna.fusermount, "-z", "-u", mountPoint.toString());
 		}
-		catch (final IOException e) {
+		catch (IOException e) {
 			process = new ProcessGobbler(FuseJna.umount, "-f", mountPoint.toString());
 		}
 		return process.getReturnCode();
 	}
 
-	static void unmount(final FuseFilesystem fuseFilesystem) throws IOException, FuseException
+	static void unmount(FuseFilesystem fuseFilesystem) throws IOException, FuseException
 	{
-		final File mountPoint = fuseFilesystem.getMountPoint();
-		final int result = unmount(mountPoint);
+		File mountPoint = fuseFilesystem.getMountPoint();
+		int result = unmount(mountPoint);
 		if (result != 0) {
 			throw new FuseException(result);
 		}
 	}
 
-	private static final void unregisterFilesystemName(final File mountPoint)
+	private static void unregisterFilesystemName(File mountPoint)
 	{
 		filesystemNameLock.lock();
 		filesystemNames.remove(mountPoint);

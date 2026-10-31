@@ -31,7 +31,7 @@ public class TypeDev extends IntegerType
 		super(size);
 	}
 
-	public TypeDev(final long value)
+	public TypeDev(long value)
 	{
 		super(size, value);
 	}

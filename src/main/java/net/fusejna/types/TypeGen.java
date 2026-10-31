@@ -12,7 +12,7 @@ public class TypeGen extends IntegerType
 		super(size);
 	}
 
-	public TypeGen(final long value)
+	public TypeGen(long value)
 	{
 		super(size, value);
 	}

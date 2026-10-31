@@ -19,114 +19,114 @@ public class StructTimeBuffer extends Structure
 	{
 		private final StructTimeBuffer timeBuffer;
 
-		TimeBufferWrapper(final StructTimeBuffer timeBuffer)
+		TimeBufferWrapper(StructTimeBuffer timeBuffer)
 		{
 			this.timeBuffer = timeBuffer;
 		}
 
-		public final long ac_nsec()
+		public long ac_nsec()
 		{
 			return timeBuffer.actime.nsec();
 		}
 
-		public final long ac_sec()
+		public long ac_sec()
 		{
 			return timeBuffer.actime.sec();
 		}
 
-		public final TimeBufferWrapper ac_set(final double time)
+		public TimeBufferWrapper ac_set(double time)
 		{
 			timeBuffer.actime.set(time);
 			return this;
 		}
 
-		public final TimeBufferWrapper ac_set(final long sec, final long nsec)
+		public TimeBufferWrapper ac_set(long sec, long nsec)
 		{
 			timeBuffer.actime.set(sec, nsec);
 			return this;
 		}
 
-		public final TimeBufferWrapper ac_setMillis(final long millis)
+		public TimeBufferWrapper ac_setMillis(long millis)
 		{
 			timeBuffer.actime.setMillis(millis);
 			return this;
 		}
 
-		public final TimeBufferWrapper ac_setSeconds(final long seconds)
+		public TimeBufferWrapper ac_setSeconds(long seconds)
 		{
 			timeBuffer.actime.setSeconds(seconds);
 			return this;
 		}
 
-		public final TimeBufferWrapper both_set(final double time)
+		public TimeBufferWrapper both_set(double time)
 		{
 			ac_set(time);
 			mod_set(time);
 			return this;
 		}
 
-		public final TimeBufferWrapper both_set(final long sec, final long nsec)
+		public TimeBufferWrapper both_set(long sec, long nsec)
 		{
 			ac_set(sec, nsec);
 			mod_set(sec, nsec);
 			return this;
 		}
 
-		public final TimeBufferWrapper both_setMillis(final long millis)
+		public TimeBufferWrapper both_setMillis(long millis)
 		{
 			ac_setMillis(millis);
 			mod_setMillis(millis);
 			return this;
 		}
 
-		public final TimeBufferWrapper both_setSeconds(final long seconds)
+		public TimeBufferWrapper both_setSeconds(long seconds)
 		{
 			ac_setSeconds(seconds);
 			mod_setSeconds(seconds);
 			return this;
 		}
 
-		public final long mod_nsec()
+		public long mod_nsec()
 		{
 			return timeBuffer.modtime.nsec();
 		}
 
-		public final long mod_sec()
+		public long mod_sec()
 		{
 			return timeBuffer.modtime.sec();
 		}
 
-		public final TimeBufferWrapper mod_set(final double time)
+		public TimeBufferWrapper mod_set(double time)
 		{
 			timeBuffer.modtime.set(time);
 			return this;
 		}
 
-		public final TimeBufferWrapper mod_set(final long sec, final long nsec)
+		public TimeBufferWrapper mod_set(long sec, long nsec)
 		{
 			timeBuffer.modtime.set(sec, nsec);
 			return this;
 		}
 
-		public final TimeBufferWrapper mod_setMillis(final long millis)
+		public TimeBufferWrapper mod_setMillis(long millis)
 		{
 			timeBuffer.modtime.setMillis(millis);
 			return this;
 		}
 
-		public final TimeBufferWrapper mod_setSeconds(final long seconds)
+		public TimeBufferWrapper mod_setSeconds(long seconds)
 		{
 			timeBuffer.modtime.setSeconds(seconds);
 			return this;
 		}
 
 		@Override
-		public final String toString()
+		public String toString()
 		{
 			return timeBuffer.toString();
 		}
 
-		final void write()
+		void write()
 		{
 			timeBuffer.write();
 		}

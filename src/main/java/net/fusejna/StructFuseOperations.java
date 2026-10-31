@@ -19,7 +19,7 @@ public class StructFuseOperations extends Structure
 {
 	public static final class ByReference extends StructFuseOperations implements Structure.ByReference
 	{
-		public ByReference(final FuseFilesystem filesystem)
+		public ByReference(FuseFilesystem filesystem)
 		{
 			super(filesystem);
 		}
@@ -27,7 +27,7 @@ public class StructFuseOperations extends Structure
 
 	public static final class ByValue extends StructFuseOperations implements Structure.ByValue
 	{
-		public ByValue(final FuseFilesystem filesystem)
+		public ByValue(FuseFilesystem filesystem)
 		{
 			super(filesystem);
 		}
@@ -39,60 +39,60 @@ public class StructFuseOperations extends Structure
 					"getxattr", "listxattr", "removexattr", "opendir", "readdir", "releasedir", "fsyncdir", "init", "destroy",
 					"access", "create", "ftruncate", "fgetattr", "lock", "utimens", "bmap");
 	public Callback getattr;
-	public Callback readlink;
+	public final Callback readlink;
 	public Pointer getdir = null;
-	public Callback mknod;
-	public Callback mkdir;
-	public Callback unlink;
-	public Callback rmdir;
-	public Callback symlink;
-	public Callback rename;
-	public Callback link;
-	public Callback chmod;
-	public Callback chown;
-	public Callback truncate;
+	public final Callback mknod;
+	public final Callback mkdir;
+	public final Callback unlink;
+	public final Callback rmdir;
+	public final Callback symlink;
+	public final Callback rename;
+	public final Callback link;
+	public final Callback chmod;
+	public final Callback chown;
+	public final Callback truncate;
 	public Pointer utime = null;
-	public Callback open;
-	public Callback read;
-	public Callback write;
-	public Callback statfs;
-	public Callback flush;
-	public Callback release;
-	public Callback fsync;
-	public Callback setxattr;
-	public Callback getxattr;
-	public Callback listxattr;
-	public Callback removexattr;
-	public Callback opendir;
-	public Callback readdir;
-	public Callback releasedir;
-	public Callback fsyncdir;
-	public Callback init;
-	public Callback destroy;
-	public Callback access;
-	public Callback create;
-	public Callback ftruncate;
+	public final Callback open;
+	public final Callback read;
+	public final Callback write;
+	public final Callback statfs;
+	public final Callback flush;
+	public final Callback release;
+	public final Callback fsync;
+	public final Callback setxattr;
+	public final Callback getxattr;
+	public final Callback listxattr;
+	public final Callback removexattr;
+	public final Callback opendir;
+	public final Callback readdir;
+	public final Callback releasedir;
+	public final Callback fsyncdir;
+	public final Callback init;
+	public final Callback destroy;
+	public final Callback access;
+	public final Callback create;
+	public final Callback ftruncate;
 	public Callback fgetattr;
-	public Callback lock;
-	public Callback utimens;
-	public Callback bmap;
+	public final Callback lock;
+	public final Callback utimens;
+	public final Callback bmap;
 
 	@SuppressWarnings("unused")
-	public StructFuseOperations(final FuseFilesystem filesystem)
+	public StructFuseOperations(FuseFilesystem filesystem)
 	{
 		switch (Platform.platform()) {
 			case LINUX_X86_64:
 				getattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.X86_64.ByReference stat)
+					public int callback(String path, StructStat.X86_64.ByReference stat)
 					{
 						return filesystem._getattr(path, stat);
 					}
 				};
 				fgetattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.X86_64.ByReference stat,
-							final StructFuseFileInfo.ByReference info)
+					public int callback(String path, StructStat.X86_64.ByReference stat,
+                                        StructFuseFileInfo.ByReference info)
 					{
 						return filesystem._fgetattr(path, stat, info);
 					}
@@ -102,15 +102,15 @@ public class StructFuseOperations extends Structure
 			case LINUX_I686:
 				getattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.I686.ByReference stat)
+					public int callback(String path, StructStat.I686.ByReference stat)
 					{
 						return filesystem._getattr(path, stat);
 					}
 				};
 				fgetattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.I686.ByReference stat,
-							final StructFuseFileInfo.ByReference info)
+					public int callback(String path, StructStat.I686.ByReference stat,
+                                        StructFuseFileInfo.ByReference info)
 					{
 						return filesystem._fgetattr(path, stat, info);
 					}
@@ -119,15 +119,15 @@ public class StructFuseOperations extends Structure
 			case LINUX_PPC:
 				getattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.PowerPC.ByReference stat)
+					public int callback(String path, StructStat.PowerPC.ByReference stat)
 					{
 						return filesystem._getattr(path, stat);
 					}
 				};
 				fgetattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.PowerPC.ByReference stat,
-							final StructFuseFileInfo.ByReference info)
+					public int callback(String path, StructStat.PowerPC.ByReference stat,
+                                        StructFuseFileInfo.ByReference info)
 					{
 						return filesystem._fgetattr(path, stat, info);
 					}
@@ -136,15 +136,15 @@ public class StructFuseOperations extends Structure
 			case MAC:
 				getattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.Mac.ByReference stat)
+					public int callback(String path, StructStat.Mac.ByReference stat)
 					{
 						return filesystem._getattr(path, stat);
 					}
 				};
 				fgetattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.Mac.ByReference stat,
-							final StructFuseFileInfo.ByReference info)
+					public int callback(String path, StructStat.Mac.ByReference stat,
+                                        StructFuseFileInfo.ByReference info)
 					{
 						return filesystem._fgetattr(path, stat, info);
 					}
@@ -154,15 +154,15 @@ public class StructFuseOperations extends Structure
 			case MAC_MACFUSE:
 				getattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.BSD.ByReference stat)
+					public int callback(String path, StructStat.BSD.ByReference stat)
 					{
 						return filesystem._getattr(path, stat);
 					}
 				};
 				fgetattr = new Callback()
 				{
-					public final int callback(final String path, final StructStat.BSD.ByReference stat,
-							final StructFuseFileInfo.ByReference info)
+					public int callback(String path, StructStat.BSD.ByReference stat,
+                                        StructFuseFileInfo.ByReference info)
 					{
 						return filesystem._fgetattr(path, stat, info);
 					}
@@ -171,100 +171,100 @@ public class StructFuseOperations extends Structure
 		}
 		readlink = new Callback()
 		{
-			public final int callback(final String path, final Pointer buffer, final TypeSize size)
+			public int callback(String path, Pointer buffer, TypeSize size)
 			{
 				return filesystem._readlink(path, buffer, size);
 			}
 		};
 		mknod = new Callback()
 		{
-			public final int callback(final String path, final TypeMode mode, final TypeDev dev)
+			public int callback(String path, TypeMode mode, TypeDev dev)
 			{
 				return filesystem._mknod(path, mode, dev);
 			}
 		};
 		mkdir = new Callback()
 		{
-			public final int callback(final String path, final TypeMode mode)
+			public int callback(String path, TypeMode mode)
 			{
 				return filesystem._mkdir(path, mode);
 			}
 		};
 		unlink = new Callback()
 		{
-			public final int callback(final String path)
+			public int callback(String path)
 			{
 				return filesystem._unlink(path);
 			}
 		};
 		rmdir = new Callback()
 		{
-			public final int callback(final String path)
+			public int callback(String path)
 			{
 				return filesystem._rmdir(path);
 			}
 		};
 		symlink = new Callback()
 		{
-			public final int callback(final String path, final String target)
+			public int callback(String path, String target)
 			{
 				return filesystem._symlink(path, target);
 			}
 		};
 		rename = new Callback()
 		{
-			public final int callback(final String path, final String newName)
+			public int callback(String path, String newName)
 			{
 				return filesystem._rename(path, newName);
 			}
 		};
 		link = new Callback()
 		{
-			public final int callback(final String path, final String target)
+			public int callback(String path, String target)
 			{
 				return filesystem._link(path, target);
 			}
 		};
 		chmod = new Callback()
 		{
-			public final int callback(final String path, final TypeMode mode)
+			public int callback(String path, TypeMode mode)
 			{
 				return filesystem._chmod(path, mode);
 			}
 		};
 		chown = new Callback()
 		{
-			public final int callback(final String path, final TypeUid uid, final TypeGid gid)
+			public int callback(String path, TypeUid uid, TypeGid gid)
 			{
 				return filesystem._chown(path, uid, gid);
 			}
 		};
 		truncate = new Callback()
 		{
-			public final int callback(final String path, final TypeOff offset)
+			public int callback(String path, TypeOff offset)
 			{
 				return filesystem._truncate(path, offset);
 			}
 		};
 		open = new Callback()
 		{
-			public final int callback(final String path, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._open(path, info);
 			}
 		};
 		read = new Callback()
 		{
-			public final int callback(final String path, final Pointer buffer, final TypeSize size, final TypeOff offset,
-					final StructFuseFileInfo.ByReference info)
+			public int callback(String path, Pointer buffer, TypeSize size, TypeOff offset,
+                                StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._read(path, buffer, size, offset, info);
 			}
 		};
 		write = new Callback()
 		{
-			public final int callback(final String path, final Pointer buffer, final TypeSize size, final TypeOff offset,
-					final StructFuseFileInfo.ByReference info)
+			public int callback(String path, Pointer buffer, TypeSize size, TypeOff offset,
+                                StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._write(path, buffer, size, offset, info);
 			}
@@ -273,7 +273,7 @@ public class StructFuseOperations extends Structure
 			case FREEBSD:
 				statfs = new Callback()
 				{
-					public final int callback(final String path, final StructStatvfs.FreeBSD.ByReference statsvfs)
+					public int callback(String path, StructStatvfs.FreeBSD.ByReference statsvfs)
 					{
 						return filesystem._statfs(path, statsvfs);
 					}
@@ -282,7 +282,7 @@ public class StructFuseOperations extends Structure
 			default:
 				statfs = new Callback()
 				{
-					public final int callback(final String path, final StructStatvfs.NotFreeBSD.ByReference statsvfs)
+					public int callback(String path, StructStatvfs.NotFreeBSD.ByReference statsvfs)
 					{
 						return filesystem._statfs(path, statsvfs);
 					}
@@ -291,21 +291,21 @@ public class StructFuseOperations extends Structure
 		}
 		flush = new Callback()
 		{
-			public final int callback(final String path, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._flush(path, info);
 			}
 		};
 		release = new Callback()
 		{
-			public final int callback(final String path, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._release(path, info);
 			}
 		};
 		fsync = new Callback()
 		{
-			public final int callback(final String path, final int datasync, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, int datasync, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._fsync(path, datasync, info);
 			}
@@ -315,16 +315,16 @@ public class StructFuseOperations extends Structure
 			case MAC_MACFUSE:
 				setxattr = new Callback()
 				{
-					public final int callback(final String path, final String xattr, final Pointer value, final TypeSize size,
-							final int flags, final int position)
+					public int callback(String path, String xattr, Pointer value, TypeSize size,
+                                        int flags, int position)
 					{
 						return filesystem._setxattr(path, xattr, value, size, flags, position);
 					}
 				};
 				getxattr = new Callback()
 				{
-					public final int callback(final String path, final String xattr, final Pointer buffer, final TypeSize size,
-							final TypeUInt32 position)
+					public int callback(String path, String xattr, Pointer buffer, TypeSize size,
+                                        TypeUInt32 position)
 					{
 						return filesystem._getxattr(path, xattr, buffer, size, position);
 					}
@@ -333,15 +333,15 @@ public class StructFuseOperations extends Structure
 			default:
 				setxattr = new Callback()
 				{
-					public final int callback(final String path, final String xattr, final Pointer value, final TypeSize size,
-							final int flags)
+					public int callback(String path, String xattr, Pointer value, TypeSize size,
+                                        int flags)
 					{
 						return filesystem._setxattr(path, xattr, value, size, flags, 0);
 					}
 				};
 				getxattr = new Callback()
 				{
-					public final int callback(final String path, final String xattr, final Pointer buffer, final TypeSize size)
+					public int callback(String path, String xattr, Pointer buffer, TypeSize size)
 					{
 						return filesystem._getxattr(path, xattr, buffer, size, null);
 					}
@@ -349,50 +349,50 @@ public class StructFuseOperations extends Structure
 		}
 		listxattr = new Callback()
 		{
-			public final int callback(final String path, final Pointer buffer, final TypeSize size)
+			public int callback(String path, Pointer buffer, TypeSize size)
 			{
 				return filesystem._listxattr(path, buffer, size);
 			}
 		};
 		removexattr = new Callback()
 		{
-			public final int callback(final String path, final String xattr)
+			public int callback(String path, String xattr)
 			{
 				return filesystem._removexattr(path, xattr);
 			}
 		};
 		opendir = new Callback()
 		{
-			public final int callback(final String path, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._opendir(path, info);
 			}
 		};
 		readdir = new Callback()
 		{
-			public final int callback(final String path, final Pointer buf, final Pointer fillFunction, final TypeOff offset,
-					final StructFuseFileInfo.ByReference info)
+			public int callback(String path, Pointer buf, Pointer fillFunction, TypeOff offset,
+                                StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._readdir(path, buf, fillFunction, offset, info);
 			}
 		};
 		releasedir = new Callback()
 		{
-			public final int callback(final String path, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._releasedir(path, info);
 			}
 		};
 		fsyncdir = new Callback()
 		{
-			public final int callback(final String path, final int datasync, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, int datasync, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._fsyncdir(path, datasync, info);
 			}
 		};
 		init = new Callback()
 		{
-			public final Pointer callback(final StructFuseConnInfo.ByReference conn)
+			public Pointer callback(StructFuseConnInfo.ByReference conn)
 			{
 				filesystem._init(conn);
 				return null;
@@ -400,28 +400,28 @@ public class StructFuseOperations extends Structure
 		};
 		destroy = new Callback()
 		{
-			public final void callback(final Pointer user_data)
+			public void callback(Pointer user_data)
 			{
 				filesystem._destroy();
 			}
 		};
 		access = new Callback()
 		{
-			public final int callback(final String path, final int access)
+			public int callback(String path, int access)
 			{
 				return filesystem._access(path, access);
 			}
 		};
 		create = new Callback()
 		{
-			public final int callback(final String path, final TypeMode mode, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, TypeMode mode, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._create(path, mode, info);
 			}
 		};
 		ftruncate = new Callback()
 		{
-			public final int callback(final String path, final TypeOff offset, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, TypeOff offset, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._ftruncate(path, offset, info);
 			}
@@ -432,8 +432,8 @@ public class StructFuseOperations extends Structure
 			case MAC_MACFUSE:
 				lock = new Callback()
 				{
-					public final int callback(final String path, final StructFuseFileInfo.ByReference info, final int cmd,
-							final StructFlock.FreeBSD.ByReference flock)
+					public int callback(String path, StructFuseFileInfo.ByReference info, int cmd,
+                                        StructFlock.FreeBSD.ByReference flock)
 					{
 						return filesystem._lock(path, info, cmd, flock);
 					}
@@ -442,8 +442,8 @@ public class StructFuseOperations extends Structure
 			default:
 				lock = new Callback()
 				{
-					public final int callback(final String path, final StructFuseFileInfo.ByReference info, final int cmd,
-							final StructFlock.NotFreeBSD.ByReference flock)
+					public int callback(String path, StructFuseFileInfo.ByReference info, int cmd,
+                                        StructFlock.NotFreeBSD.ByReference flock)
 					{
 						return filesystem._lock(path, info, cmd, flock);
 					}
@@ -451,14 +451,14 @@ public class StructFuseOperations extends Structure
 		}
 		utimens = new Callback()
 		{
-			public final int callback(final String path, final StructTimeBuffer.ByReference timebuffer)
+			public int callback(String path, StructTimeBuffer.ByReference timebuffer)
 			{
 				return filesystem._utimens(path, timebuffer);
 			}
 		};
 		bmap = new Callback()
 		{
-			public final int callback(final String path, final StructFuseFileInfo.ByReference info)
+			public int callback(String path, StructFuseFileInfo.ByReference info)
 			{
 				return filesystem._bmap(path, info);
 			}

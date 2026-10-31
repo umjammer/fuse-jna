@@ -31,7 +31,7 @@ public class TypeUid extends IntegerType
 		super(size);
 	}
 
-	public TypeUid(final long value)
+	public TypeUid(long value)
 	{
 		super(size, value);
 	}
