@@ -1,13 +1,32 @@
 [![Release](https://jitpack.io/v/umjammer/fuse-jna.svg)](https://jitpack.io/#umjammer/fuse-jna)
 [![Java CI](https://github.com/umjammer/fuse-jna/actions/workflows/maven.yml/badge.svg)](https://github.com/umjammer/fuse-jna/actions/workflows/maven.yml)
 [![CodeQL](https://github.com/umjammer/fuse-jna/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/umjammer/fuse-jna/actions/workflows/codeql-analysis.yml)
+![Java](https://img.shields.io/badge/Java-17-b07219)
 [![Parent](https://img.shields.io/badge/Parent-vavi--apps--fuse-pink)](https://github.com/umjammer/vavi-apps-fuse)
 
 # fuse-jna
 
+## Install
+
+- [maven](https://jitpack.io/#umjammer/fuse-jna)
+
+## Usage
+
+## References
+
+- [original](https://github.com/EtiennePerot/fuse-jna)
+
+## TODO
+
+---
+
+# [Original](https://github.com/EtiennePerot/fuse-jna)
+
 ## Grab it
 
-https://jitpack.io/#umjammer/fuse-jna
+```shell
+git clone git://github.com/EtiennePerot/fuse-jna.git
+```
 
 ## Make your own filesystem
 
