@@ -2,17 +2,21 @@ package net.fusejna;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Logger;
 
 import net.fusejna.types.TypeSize;
 
 
 public final class FuseJna {
+
+    private static final Logger logger = System.getLogger(FuseJna.class.getName());
 
     private static final class MountThread extends Thread {
 
@@ -56,12 +60,10 @@ public final class FuseJna {
     private static int currentGid = 0;
 
     static void destroyed(FuseFilesystem fuseFilesystem) {
-        if (handleShutdownHooks()) {
-            try {
-                Runtime.getRuntime().removeShutdownHook(fuseFilesystem.getUnmountHook());
-            } catch (IllegalStateException e) {
-                // Already shutting down; this is fine and expected, ignore the exception.
-            }
+        try {
+            Runtime.getRuntime().removeShutdownHook(fuseFilesystem.getUnmountHook());
+        } catch (IllegalStateException e) {
+            // Already shutting down; this is fine and expected, ignore the exception.
         }
         unregisterFilesystemName(fuseFilesystem.getMountPoint());
     }
@@ -96,19 +98,6 @@ public final class FuseJna {
 
     static int getUid() {
         return currentUid;
-    }
-
-    private static boolean handleShutdownHooks() {
-        SecurityManager security = System.getSecurityManager();
-        if (security == null) {
-            return true;
-        }
-        try {
-            security.checkPermission(new RuntimePermission("shutdownHooks"));
-            return true;
-        } catch (SecurityException e) {
-            return false;
-        }
     }
 
     static LibFuse init() throws UnsatisfiedLinkError {
@@ -176,14 +165,13 @@ public final class FuseJna {
         LibFuse fuse = init();
         StructFuseOperations operations = new StructFuseOperations(filesystem);
         Integer result;
-        if (handleShutdownHooks()) {
-            Runtime.getRuntime().addShutdownHook(filesystem.getUnmountHook());
-        }
+        Runtime.getRuntime().addShutdownHook(filesystem.getUnmountHook());
+FuseJna.logger.log(Level.INFO, "fuse mount args: " + Arrays.toString(argv));
         if (blocking) {
             result = fuse.fuse_main_real(argv.length, argv, operations, new TypeSize(operations), null);
             unregisterFilesystemName(mountPoint);
         } else {
-            MountThread mountThread = new MountThread(filesystemName, fuse, argv, mountPoint, operations);
+            FuseJna.MountThread mountThread = new MountThread(filesystemName, fuse, argv, mountPoint, operations);
             try {
                 Thread.sleep(errorSleepDuration);
             } catch (InterruptedException e) {

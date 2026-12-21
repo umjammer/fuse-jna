@@ -2,10 +2,10 @@ package net.fusejna;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.System.Logger;
 import java.nio.BufferOverflowException;
 import java.nio.ByteBuffer;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import com.sun.jna.Function;
 import com.sun.jna.Pointer;
@@ -477,7 +477,7 @@ public abstract class FuseFilesystem {
     public abstract int lock(String path, FileInfoWrapper info, FlockCommand command, FlockWrapper flock);
 
     protected final FuseFilesystem log(boolean logging) {
-        return log(logging ? Logger.getLogger(getClass().getCanonicalName()) : null);
+        return log(logging ? System.getLogger(getClass().getCanonicalName()) : null);
     }
 
     protected final FuseFilesystem log(Logger logger) {

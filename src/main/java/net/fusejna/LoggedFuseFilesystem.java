@@ -1,9 +1,10 @@
 package net.fusejna;
 
 import java.io.File;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.nio.ByteBuffer;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.util.Arrays;
 
 import net.fusejna.StructFlock.FlockWrapper;
 import net.fusejna.StructFuseFileInfo.FileInfoWrapper;
@@ -156,10 +157,10 @@ final class LoggedFuseFilesystem extends FuseFilesystem {
 
     private void log(String methodName, LoggedVoidMethod method, String path, Object... args) {
         try {
-            actualLogger.entering(className, methodName, args);
+            actualLogger.log(Level.TRACE, "%s %s::%s: %s".formatted("entering", className, methodName, Arrays.toString(args)));
             method.invoke();
-            actualLogger.logp(Level.INFO, className, methodName, (path == null ? "" : "[" + path + "] ") + methodSuccess, args);
-            actualLogger.exiting(className, methodName, args);
+            actualLogger.log(Level.INFO, "%s::%s: %s %s".formatted(className, methodName, (path == null ? "" : "[" + path + "] ") + methodSuccess, Arrays.toString(args)));
+            actualLogger.log(Level.TRACE, "%s %s::%s: %s".formatted("exiting", className, methodName, Arrays.toString(args)));
         } catch (Throwable e) {
             logException(e, methodName, null, args);
         }
@@ -169,14 +170,13 @@ final class LoggedFuseFilesystem extends FuseFilesystem {
         return log(methodName, defaultValue, method, null, (Object[]) null);
     }
 
-    private <T> T log(String methodName, T defaultValue, LoggedMethod<T> method, String path,
-                      Object... args) {
+    private <T> T log(String methodName, T defaultValue, LoggedMethod<T> method, String path, Object... args) {
         try {
-            actualLogger.entering(className, methodName, args);
+            actualLogger.log(Level.TRACE, "%s %s::%s: %s".formatted("entering", className, methodName, Arrays.toString(args)));
             T result = method.invoke();
-            actualLogger.logp(Level.INFO, className, methodName, (path == null ? "" : "[" + path + "] ") + methodSuccess
-                    + methodResult + result, args);
-            actualLogger.exiting(className, methodName, args);
+            actualLogger.log(Level.INFO, "%s::%s: %s %s".formatted(className, methodName, (path == null ? "" : "[" + path + "] ") + methodSuccess
+                    + methodResult + result, Arrays.toString(args)));
+            actualLogger.log(Level.TRACE, "%s %s::%s: %s".formatted("exiting", className, methodName, Arrays.toString(args)));
             return result;
         } catch (Throwable e) {
             return logException(e, methodName, defaultValue, args);
@@ -189,7 +189,7 @@ final class LoggedFuseFilesystem extends FuseFilesystem {
         for (StackTraceElement element : stack) {
             builder.append("\n").append(element);
         }
-        actualLogger.logp(Level.SEVERE, className, methodName, methodFailure + e + builder, args);
+        actualLogger.log(Level.ERROR, "%s::%s: %s %s".formatted(className, methodName, methodFailure + e + builder, Arrays.toString(args)));
         return defaultValue;
     }
 
