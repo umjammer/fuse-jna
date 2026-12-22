@@ -2,18 +2,17 @@ package net.fusejna.types;
 
 import com.sun.jna.IntegerType;
 
+
 @SuppressWarnings("serial")
-public class TypeGen extends IntegerType
-{
-	private static final int size = 4;
+public class TypeGen extends IntegerType {
 
-	public TypeGen()
-	{
-		super(size);
-	}
+    private static final int size = 4;
 
-	public TypeGen(final long value)
-	{
-		super(size, value);
-	}
+    public TypeGen() {
+        super(size);
+    }
+
+    public TypeGen(long value) {
+        super(size, value);
+    }
 }

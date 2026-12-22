@@ -2,18 +2,17 @@ package net.fusejna.types;
 
 import com.sun.jna.IntegerType;
 
+
 @SuppressWarnings("serial")
-public class TypeLongLong extends IntegerType
-{
-	private static final int size = 8;
+public class TypeLongLong extends IntegerType {
 
-	public TypeLongLong()
-	{
-		super(size);
-	}
+    private static final int size = 8;
 
-	public TypeLongLong(final long value)
-	{
-		super(size, value);
-	}
+    public TypeLongLong() {
+        super(size);
+    }
+
+    public TypeLongLong(long value) {
+        super(size, value);
+    }
 }

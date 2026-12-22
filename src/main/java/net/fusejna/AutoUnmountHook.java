@@ -1,24 +1,21 @@
 package net.fusejna;
 
-final class AutoUnmountHook extends Thread
-{
-	private FuseFilesystem filesystem = null;
+final class AutoUnmountHook extends Thread {
 
-	AutoUnmountHook(final FuseFilesystem filesystem)
-	{
-		this.filesystem = filesystem;
-	}
+    private FuseFilesystem filesystem = null;
 
-	@Override
-	public final void run()
-	{
-		if (filesystem != null) {
-			try {
-				filesystem.unmount();
-			}
-			catch (final Exception e) {
-				// Can't do much here in a shutdown hook. Silently ignore.
-			}
-		}
-	}
+    AutoUnmountHook(FuseFilesystem filesystem) {
+        this.filesystem = filesystem;
+    }
+
+    @Override
+    public void run() {
+        if (filesystem != null) {
+            try {
+                filesystem.unmount();
+            } catch (Exception e) {
+                // Can't do much here in a shutdown hook. Silently ignore.
+            }
+        }
+    }
 }
